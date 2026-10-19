@@ -510,6 +510,28 @@
           </p>
         </div>
 
+        <!-- Card Traktir Batagor / Donasi Komunitas Bobotoh -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/40 shadow-lg shadow-cyan-950/40 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-black text-cyan-300 flex items-center gap-1.5 tracking-wide uppercase">
+              <span>🥟</span> Traktir Kopi & Batagor
+            </span>
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 font-bold">
+              Bebas Nominal
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+            Suka dengan web ini? Traktir admin batagor & kopi biar makin rajin ngupdate jadwal & info Persib tanpa iklan mengganggu!
+          </p>
+          <button onclick="openQrisModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
+            <span class="text-base">🥟</span>
+            <span>Traktir Batagor Kuah (QRIS)</span>
+            <svg class="w-4 h-4 text-slate-950 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+
         <!-- Sumber Data -->
         <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
           <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -543,6 +565,82 @@
             © 2026 JadwalPersib • Dibuat dengan bangga untuk Bobotoh 🔵⚪
           </p>
           <button onclick="closeAboutModal()" class="mt-3.5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 text-white font-bold text-xs transition-all border border-slate-700">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Pop-up QRIS (Traktir Batagor) -->
+  <div id="qris-modal-backdrop" onclick="handleQrisBackdropClick(event)" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md transition-opacity duration-300 flex items-center justify-center opacity-0 pointer-events-none p-4">
+    <div id="qris-modal-card" class="w-full max-w-[380px] bg-[#0A1329] border border-cyan-400/40 rounded-3xl p-5 shadow-2xl transition-all duration-300 transform scale-95 opacity-0 max-h-[90vh] overflow-y-auto text-center">
+      
+      <!-- Header Pop-up QRIS -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2 text-left">
+          <span class="text-2xl">🥟</span>
+          <div>
+            <h3 class="font-black text-sm text-white tracking-wide">Traktir Batagor & Kopi</h3>
+            <p class="text-[10px] text-cyan-300 font-semibold">Saweran Sukarela Bobotoh</p>
+          </div>
+        </div>
+        <button onclick="closeQrisModal()" aria-label="Tutup QRIS" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-90 shadow">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Wadah Gambar QRIS -->
+      <div class="mt-4">
+        <div class="bg-white rounded-2xl p-4 shadow-xl inline-block mx-auto border-2 border-slate-200">
+          <!-- Header QRIS Badge -->
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3 px-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-red-600 text-xs tracking-wider">QRIS</span>
+              <span class="text-[9px] text-slate-600 font-bold uppercase tracking-tight">Pembayaran Nasional</span>
+            </div>
+            <span class="text-[8px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-black border border-slate-300">GPN</span>
+          </div>
+
+          <!-- QR Code Image -->
+          <picture class="w-56 h-56 mx-auto flex items-center justify-center">
+            <source srcset="assets/qris.avif" type="image/avif">
+            <img src="assets/qris.png" alt="QRIS JadwalPersib" class="w-56 h-56 object-contain" />
+          </picture>
+
+          <!-- Label Bawah QR -->
+          <div class="mt-3 pt-2 border-t border-slate-200 text-center">
+            <p class="font-black text-xs text-slate-900 tracking-wide">JADWALPERSIB</p>
+            <p class="text-[9px] text-slate-500 font-medium mt-0.5">NMID: ID1024345678901 (Dummy)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Pendukung untuk Pengguna Mobile -->
+      <div class="mt-4 space-y-2.5 text-left text-xs">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300">
+          <p class="text-[11px] leading-relaxed">
+            📱 <strong class="text-white">Buka di ponsel yang sama?</strong><br>
+            Tinggal <em>screenshot</em> layar ini atau klik tombol simpan di bawah, lalu buka aplikasi BCA, Livin, GoPay, OVO, Dana, atau ShopeePay dan pilih opsi <strong class="text-cyan-300">"Scan dari Galeri"</strong>.
+          </p>
+        </div>
+
+        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+          Hatur nuhun pisan sadayana! Berapapun saweran Anda sangat membantu kelangsungan & biaya server web ini. 🙏💙
+        </p>
+
+        <!-- Tombol Aksi Unduh & Tutup -->
+        <div class="flex items-center gap-2 pt-1">
+          <a href="assets/qris.png" download="QRIS-JadwalPersib.png" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-700 transition-all text-center">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Simpan QR</span>
+          </a>
+          <button onclick="closeQrisModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 active:scale-95 text-slate-950 font-black text-xs transition-all text-center shadow-md shadow-cyan-400/20">
             Tutup
           </button>
         </div>
@@ -591,8 +689,38 @@
       }
     }
 
+    // Modal QRIS (Traktir Batagor)
+    function openQrisModal() {
+      const backdrop = document.getElementById('qris-modal-backdrop');
+      const card = document.getElementById('qris-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      card.classList.remove('scale-95', 'opacity-0');
+      card.classList.add('scale-100', 'opacity-100');
+    }
+
+    function closeQrisModal() {
+      const backdrop = document.getElementById('qris-modal-backdrop');
+      const card = document.getElementById('qris-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+    }
+
+    function handleQrisBackdropClick(e) {
+      if (e.target.id === 'qris-modal-backdrop') {
+        closeQrisModal();
+      }
+    }
+
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeAboutModal();
+      if (e.key === 'Escape') {
+        closeQrisModal();
+        closeAboutModal();
+      }
     });
 
     // Ganti Tab Utama (Dikendalikan sepenuhnya dari Bottom Nav Bar)
