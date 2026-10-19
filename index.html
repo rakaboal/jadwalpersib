@@ -77,14 +77,23 @@
         </div>
       </div>
 
-      <!-- Sisi Kanan: Musim & Terakhir Update -->
-      <div class="flex flex-col items-end shrink-0">
-        <span class="text-[9px] font-bold text-slate-300 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-800">
-          2026/27
-        </span>
-        <span class="text-[9px] text-slate-400 mt-0.5 font-medium">
-          update <span class="text-slate-200 font-semibold" id="last-update-time">--:--:--</span>
-        </span>
+      <!-- Sisi Kanan: Musim, Terakhir Update & Tombol Info -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-col items-end">
+          <span class="text-[9px] font-bold text-slate-300 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-800">
+            2026/27
+          </span>
+          <span class="text-[9px] text-slate-400 mt-0.5 font-medium">
+            update <span class="text-slate-200 font-semibold" id="last-update-time">--:--:--</span>
+          </span>
+        </div>
+
+        <!-- Tombol Info About Us -->
+        <button onclick="openAboutModal()" aria-label="Tentang JadwalPersib" class="w-8 h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-neon-cyan flex items-center justify-center transition-all active:scale-90 shadow-sm" title="Tentang JadwalPersib">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -465,6 +474,83 @@
 
   </div>
 
+  <!-- Modal About Us / Info Portal Bobotoh -->
+  <div id="about-modal-backdrop" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
+    <div id="about-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[85vh] overflow-y-auto">
+      
+      <!-- Drag handle for mobile sheet -->
+      <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <picture class="w-10 h-10 flex items-center justify-center shrink-0">
+            <source srcset="assets/logos/logo.avif" type="image/avif">
+            <img src="assets/logos/logo.png" alt="JadwalPersib" class="w-10 h-10 object-contain" />
+          </picture>
+          <div>
+            <h3 class="font-bold text-base text-white tracking-wide">JadwalPersib</h3>
+            <p class="text-[11px] text-neon-cyan font-medium">Fan Portal Independen Persib Bandung</p>
+          </div>
+        </div>
+        <button onclick="closeAboutModal()" aria-label="Tutup Modal" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-90 shadow">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Isi Konten About Us -->
+      <div class="mt-4 space-y-3 text-xs text-slate-300 leading-relaxed">
+        
+        <!-- Tentang Portal -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/80">
+          <p class="text-slate-200 leading-relaxed">
+            <strong class="text-white font-bold">JadwalPersib</strong> adalah web fan portal independen Persib Bandung.
+          </p>
+        </div>
+
+        <!-- Sumber Data -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7M4 7c0-2 1.5-3 3.5-3h9c2 0 3.5 1 3.5 3M4 7h16" />
+            </svg>
+            Sumber Data
+          </h4>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Data jadwal & klasemen didukung oleh <strong class="text-white font-semibold">FotMob</strong>.<br>
+            Data skuad & nilai pasar oleh <strong class="text-white font-semibold">Transfermarkt</strong>.
+          </p>
+        </div>
+
+        <!-- Hak Cipta & Merek -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-neon-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Hak Cipta & Merek
+          </h4>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Seluruh logo dan hak cipta klub adalah milik <strong class="text-slate-300 font-semibold">PT Persib Bandung Bermartabat</strong> dan masing-masing federasi.
+          </p>
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="pt-2 text-center">
+          <p class="text-[11px] text-slate-400 font-medium">
+            © 2026 JadwalPersib • Dibuat dengan bangga untuk Bobotoh 🔵⚪
+          </p>
+          <button onclick="closeAboutModal()" class="mt-3.5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 text-white font-bold text-xs transition-all border border-slate-700">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- SCRIPT LOGIKA UTAMA (Data Fetching + Countdown + UI Render) -->
   <script>
     let currentData = null;
@@ -475,6 +561,39 @@
         lucide.createIcons();
       }
     }
+
+    // Modal About Us / Info Portal Bobotoh
+    function openAboutModal() {
+      const backdrop = document.getElementById('about-modal-backdrop');
+      const card = document.getElementById('about-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      card.classList.remove('translate-y-full', 'sm:translate-y-4');
+      card.classList.add('translate-y-0');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAboutModal() {
+      const backdrop = document.getElementById('about-modal-backdrop');
+      const card = document.getElementById('about-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      card.classList.add('translate-y-full', 'sm:translate-y-4');
+      card.classList.remove('translate-y-0');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'about-modal-backdrop') {
+        closeAboutModal();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAboutModal();
+    });
 
     // Ganti Tab Utama (Dikendalikan sepenuhnya dari Bottom Nav Bar)
     function switchTab(tabName) {
