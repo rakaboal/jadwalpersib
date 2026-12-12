@@ -1,0 +1,377 @@
+// src/worker.js
+// Cloudflare Worker untuk JadwalPersib:
+// 1. Melayani file statis dari ./dist (env.ASSETS)
+// 2. API Web Push Subscribe / Unsubscribe / Status (Cloudflare D1)
+// 3. Cron Otomatis (tiap 5 menit) mengirim Web Push 1 jam sebelum kick-off Persib (RFC 8291 + RFC 8292)
+
+const enc = new TextEncoder();
+
+function base64UrlToUint8Array(base64Url) {
+  const padding = '='.repeat((4 - (base64Url.length % 4)) % 4);
+  const base64 = (base64Url + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  const output = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) {
+    output[i] = raw.charCodeAt(i);
+  }
+  return output;
+}
+
+function uint8ArrayToBase64Url(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function concatBytes(...arrays) {
+  const total = arrays.reduce((acc, a) => acc + a.length, 0);
+  const result = new Uint8Array(total);
+  let offset = 0;
+  for (const a of arrays) {
+    result.set(a, offset);
+    offset += a.length;
+  }
+  return result;
+}
+
+async function hmacSha256(keyBytes, dataBytes) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    keyBytes,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, dataBytes);
+  return new Uint8Array(sig);
+}
+
+// Buat VAPID JWT (RFC 8292) menggunakan Web Crypto ECDSA P-256
+async function createVapidAuthHeader(endpoint, env) {
+  const origin = new URL(endpoint).origin;
+  const header = uint8ArrayToBase64Url(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const claims = uint8ArrayToBase64Url(
+    enc.encode(
+      JSON.stringify({
+        aud: origin,
+        exp: Math.floor(Date.now() / 1000) + 12 * 3600,
+        sub: env.VAPID_SUBJECT || 'mailto:admin@jadwalpersib.com'
+      })
+    )
+  );
+  const signingInput = `${header}.${claims}`;
+
+  const privateJwk = JSON.parse(env.VAPID_PRIVATE_JWK);
+  const privateKey = await crypto.subtle.importKey(
+    'jwk',
+    privateJwk,
+    { name: 'ECDSA', namedCurve: 'P-256' },
+    false,
+    ['sign']
+  );
+
+  const signature = new Uint8Array(
+    await crypto.subtle.sign(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      privateKey,
+      enc.encode(signingInput)
+    )
+  );
+
+  const jwt = `${signingInput}.${uint8ArrayToBase64Url(signature)}`;
+  return `vapid t=${jwt}, k=${env.VAPID_PUBLIC_KEY}`;
+}
+
+// Enkripsi Payload Web Push sesuai standar aes128gcm (RFC 8291 + RFC 8188)
+async function encryptWebPushPayload(subscription, payloadObj) {
+  const uaPublicBytes = base64UrlToUint8Array(subscription.p256dh);
+  const authSecretBytes = base64UrlToUint8Array(subscription.auth);
+
+  const uaPublicKey = await crypto.subtle.importKey(
+    'raw',
+    uaPublicBytes,
+    { name: 'ECDH', namedCurve: 'P-256' },
+    true,
+    []
+  );
+
+  const asKeyPair = await crypto.subtle.generateKey(
+    { name: 'ECDH', namedCurve: 'P-256' },
+    true,
+    ['deriveBits']
+  );
+
+  const asPublicBytes = new Uint8Array(await crypto.subtle.exportKey('raw', asKeyPair.publicKey));
+  const ecdhSecret = new Uint8Array(
+    await crypto.subtle.deriveBits(
+      { name: 'ECDH', public: uaPublicKey },
+      asKeyPair.privateKey,
+      256
+    )
+  );
+
+  // HKDF-Extract & Expand untuk IKM (RFC 8291 Section 3.3)
+  const prkKey = await hmacSha256(authSecretBytes, ecdhSecret);
+  const keyInfo = concatBytes(enc.encode('WebPush: info\0'), uaPublicBytes, asPublicBytes);
+  const ikm = await hmacSha256(prkKey, concatBytes(keyInfo, new Uint8Array([1])));
+
+  // Salt acak 16 byte & HKDF untuk CEK + Nonce
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const prk = await hmacSha256(salt, ikm);
+  const cek = (
+    await hmacSha256(prk, concatBytes(enc.encode('Content-Encoding: aes128gcm\0'), new Uint8Array([1])))
+  ).slice(0, 16);
+  const nonce = (
+    await hmacSha256(prk, concatBytes(enc.encode('Content-Encoding: nonce\0'), new Uint8Array([1])))
+  ).slice(0, 12);
+
+  // Plaintext + padding delimiter 0x02 (last record)
+  const plaintext = enc.encode(JSON.stringify(payloadObj));
+  const padded = concatBytes(plaintext, new Uint8Array([2]));
+
+  const aesKey = await crypto.subtle.importKey('raw', cek, { name: 'AES-GCM' }, false, ['encrypt']);
+  const ciphertext = new Uint8Array(
+    await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, aesKey, padded)
+  );
+
+  // Header RFC 8188: salt (16) || rs (4, 4096 BE) || idlen (1, 65) || asPublic (65) || ciphertext
+  const rsBytes = new Uint8Array([0x00, 0x00, 0x10, 0x00]);
+  const idLenByte = new Uint8Array([asPublicBytes.length]);
+  return concatBytes(salt, rsBytes, idLenByte, asPublicBytes, ciphertext);
+}
+
+// Kirim 1 notifikasi Web Push ke endpoint subscriber
+async function sendPushNotification(subscription, payloadObj, env) {
+  const body = await encryptWebPushPayload(subscription, payloadObj);
+  const authHeader = await createVapidAuthHeader(subscription.endpoint, env);
+
+  const response = await fetch(subscription.endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': authHeader,
+      'Content-Encoding': 'aes128gcm',
+      'Content-Type': 'application/octet-stream',
+      'TTL': '3600',
+      'Urgency': 'high'
+    },
+    body
+  });
+
+  return {
+    ok: response.ok,
+    status: response.status,
+    gone: response.status === 404 || response.status === 410
+  };
+}
+
+// Auto-inisialisasi tabel D1 (tidak perlu jalankan SQL manual)
+async function ensureSchema(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS push_subscriptions (
+        endpoint TEXT PRIMARY KEY,
+        p256dh TEXT NOT NULL,
+        auth TEXT NOT NULL,
+        user_agent TEXT,
+        last_notified_match TEXT,
+        created_at TEXT NOT NULL
+      )`
+    )
+    .run();
+}
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store'
+    }
+  });
+}
+
+// Proses pengiriman batch notifikasi 1 jam sebelum kick-off (dipanggil oleh Cron)
+async function processMatchReminders(env) {
+  if (!env.PUSH_DB || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_JWK) {
+    console.log('Push skipped: PUSH_DB or VAPID secrets not configured.');
+    return;
+  }
+
+  await ensureSchema(env.PUSH_DB);
+
+  // Ambil data jadwal terbaru langsung dari static assets
+  const dataRes = await env.ASSETS.fetch(new Request('https://assets.local/data/persib_data.json'));
+  if (!dataRes.ok) {
+    console.error('Failed to read persib_data.json from ASSETS');
+    return;
+  }
+
+  const data = await dataRes.json();
+  const nm = data && data.next_match;
+  if (!nm || !nm.kickoff_utc) return;
+
+  const kickoffMs = new Date(nm.kickoff_utc).getTime();
+  if (Number.isNaN(kickoffMs)) return;
+
+  const minutesUntil = (kickoffMs - Date.now()) / 60000;
+  // Kirim saat 1 jam (65 menit hingga 1 menit) sebelum kick-off
+  if (minutesUntil <= 0 || minutesUntil > 65) {
+    return;
+  }
+
+  const matchKey = `${nm.id || 'match'}_${nm.kickoff_utc}`;
+  const homeName = (nm.home_team && nm.home_team.name) || 'Persib Bandung';
+  const awayName = (nm.away_team && nm.away_team.name) || 'Lawan';
+  const comp = nm.competition || 'Persib Matchday';
+  const kickoffWib = nm.kickoff_wib || '';
+  const stadium = nm.stadium || '';
+  const channels = (nm.broadcasts || []).map((b) => b.channel).join(' / ');
+
+  const approxMins = Math.max(1, Math.round(minutesUntil));
+  const timePhrase = approxMins >= 50 ? '1 Jam Lagi Kick-off!' : `${approxMins} Menit Lagi Kick-off!`;
+
+  const payload = {
+    title: `🔥 ${timePhrase} (${comp})`,
+    body: `${homeName} vs ${awayName} • ${kickoffWib}${stadium ? ` di ${stadium}` : ''}${channels ? ` | Live: ${channels}` : ''}`,
+    url: '/',
+    tag: `match-${matchKey}`
+  };
+
+  // Ambil maksimal 40 subscriber per siklus Cron (aman di batas 50 subrequest paket Free Cloudflare)
+  const { results } = await env.PUSH_DB.prepare(
+    `SELECT endpoint, p256dh, auth
+     FROM push_subscriptions
+     WHERE last_notified_match IS NULL OR last_notified_match != ?
+     LIMIT 40`
+  )
+    .bind(matchKey)
+    .all();
+
+  if (!results || results.length === 0) return;
+
+  await Promise.all(
+    results.map(async (sub) => {
+      try {
+        const res = await sendPushNotification(sub, payload, env);
+        if (res.gone) {
+          await env.PUSH_DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?')
+            .bind(sub.endpoint)
+            .run();
+        } else if (res.ok) {
+          await env.PUSH_DB.prepare(
+            'UPDATE push_subscriptions SET last_notified_match = ? WHERE endpoint = ?'
+          )
+            .bind(matchKey, sub.endpoint)
+            .run();
+        }
+      } catch (err) {
+        console.error('Push send error:', err);
+      }
+    })
+  );
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    // 1. Status & Public Key VAPID
+    if (url.pathname === '/api/push/status' && request.method === 'GET') {
+      const hasDb = Boolean(env.PUSH_DB);
+      const hasVapid = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK);
+      return jsonResponse({
+        configured: hasDb && hasVapid,
+        hasDb,
+        hasVapid,
+        publicKey: env.VAPID_PUBLIC_KEY || null
+      });
+    }
+
+    // 2. Subscribe Push Notification + kirim Welcome Push sebagai verifikasi instan
+    if (url.pathname === '/api/push/subscribe' && request.method === 'POST') {
+      if (!env.PUSH_DB || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_JWK) {
+        return jsonResponse(
+          { ok: false, error: 'Server Push belum selesai dikonfigurasi (D1 / VAPID).' },
+          503
+        );
+      }
+
+      try {
+        const body = await request.json();
+        const endpoint = body && body.endpoint;
+        const p256dh = body && body.keys && body.keys.p256dh;
+        const auth = body && body.keys && body.keys.auth;
+
+        if (!endpoint || !p256dh || !auth) {
+          return jsonResponse({ ok: false, error: 'Data subscription tidak lengkap.' }, 400);
+        }
+
+        await ensureSchema(env.PUSH_DB);
+        const ua = (request.headers.get('user-agent') || '').slice(0, 200);
+        const nowIso = new Date().toISOString();
+
+        await env.PUSH_DB.prepare(
+          `INSERT INTO push_subscriptions (endpoint, p256dh, auth, user_agent, created_at)
+           VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(endpoint) DO UPDATE SET
+             p256dh = excluded.p256dh,
+             auth = excluded.auth,
+             user_agent = excluded.user_agent`
+        )
+          .bind(endpoint, p256dh, auth, ua, nowIso)
+          .run();
+
+        // Kirim notifikasi sambutan agar pengguna langsung melihat notif berhasil jalan
+        let welcomeSent = false;
+        try {
+          const pushRes = await sendPushNotification(
+            { endpoint, p256dh, auth },
+            {
+              title: '🔔 Pengingat JadwalPersib Aktif!',
+              body: 'Mantap Bobotoh! Kamu akan otomatis diingatkan 1 jam sebelum Persib bertanding. 🔵⚪',
+              url: '/',
+              tag: 'jadwalpersib-welcome'
+            },
+            env
+          );
+          welcomeSent = pushRes.ok;
+        } catch (pushErr) {
+          console.error('Welcome push error:', pushErr);
+        }
+
+        return jsonResponse({ ok: true, welcomeSent });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || 'Gagal menyimpan subscription.' }, 500);
+      }
+    }
+
+    // 3. Unsubscribe Push Notification
+    if (url.pathname === '/api/push/unsubscribe' && request.method === 'POST') {
+      if (!env.PUSH_DB) {
+        return jsonResponse({ ok: true });
+      }
+      try {
+        const body = await request.json();
+        if (body && body.endpoint) {
+          await ensureSchema(env.PUSH_DB);
+          await env.PUSH_DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?')
+            .bind(body.endpoint)
+            .run();
+        }
+        return jsonResponse({ ok: true });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message }, 500);
+      }
+    }
+
+    // 4. Fallback: layani semua file statis (index.html, sw.js, manifest.json, assets/, data/)
+    return env.ASSETS.fetch(request);
+  },
+
+  // Cron Trigger otomatis Cloudflare (setiap 5 menit)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(processMatchReminders(env));
+  }
+};

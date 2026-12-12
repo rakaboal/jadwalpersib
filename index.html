@@ -16,9 +16,15 @@
   <meta name="twitter:title" content="JadwalPersib - Kalender & Info Esensial Bobotoh">
   <meta name="twitter:description" content="Jadwal lengkap Persib Bandung, klasemen, dan info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
   
+  <!-- PWA Manifest & Mobile Web App Meta (Wajib untuk Web Push di iOS & Android) -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JadwalPersib">
+
   <!-- Favicon & Mobile Touch Icon -->
   <link rel="icon" type="image/png" href="assets/logos/logo.png">
-  <link rel="apple-touch-icon" href="assets/logos/logo.png">
+  <link rel="apple-touch-icon" href="assets/logos/logo_192.png">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -180,6 +186,17 @@
             <span class="bg-white/10 px-2 py-0.5 rounded text-white font-mono tracking-tight"><span id="cd-seconds">00</span><span class="text-[9px] text-slate-400 font-sans ml-0.5 font-normal">d</span></span>
           </div>
         </div>
+
+        <!-- Tombol Pengingat 1 Jam Sebelum Kick-off (Web Push + Kalender HP) -->
+        <button onclick="openReminderModal()" id="hero-reminder-btn" class="w-full mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-98 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-300 shrink-0" id="hero-reminder-icon"></i>
+            <span id="hero-reminder-label">Ingatkan 1 Jam Sebelum Kick-off</span>
+          </span>
+          <span id="hero-reminder-badge" class="px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 text-[9px] font-black uppercase tracking-wider shrink-0">
+            Atur
+          </span>
+        </button>
 
         <!-- Venue & Broadcast Info -->
         <div class="pt-3 border-t border-white/10 flex flex-col gap-2 relative z-10">
@@ -750,6 +767,92 @@
     </div>
   </div>
 
+  <!-- Modal Pengingat 1 Jam Sebelum Kick-off (Cloudflare Web Push + Kalender HP) -->
+  <div id="reminder-modal-backdrop" onclick="handleReminderBackdropClick(event)" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
+    <div id="reminder-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-cyan-400/35 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-white tracking-wide">Pengingat 1 Jam Sebelum Kick-off</h3>
+            <p id="reminder-match-subtitle" class="text-[11px] text-cyan-300 font-medium">Laga Terdekat Persib Bandung</p>
+          </div>
+        </div>
+        <button onclick="closeReminderModal()" aria-label="Tutup Pengingat" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-90">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs">
+        <!-- 1. Push Notification Otomatis (Cloudflare Worker) -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/40 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-black text-white uppercase tracking-wide flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-cyan-300"></i>
+              Notifikasi Otomatis HP
+            </span>
+            <span id="push-status-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold">
+              Belum Aktif
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Dapatkan notifikasi langsung ke layar HP <strong class="text-white">otomatis 1 jam sebelum kick-off</strong> setiap Persib bertanding, meski website sedang ditutup.
+          </p>
+
+          <!-- Panduan Khusus iPhone Safari (tampil otomatis hanya di iOS non-PWA) -->
+          <div id="ios-pwa-guide" class="hidden p-2.5 rounded-xl bg-blue-950/70 border border-blue-400/30 text-[10px] text-slate-200 leading-relaxed space-y-1">
+            <p class="font-bold text-cyan-300">📱 Khusus Pengguna iPhone (Safari):</p>
+            <p>1. Tekan ikon <strong>Share (⬆️)</strong> di bagian bawah Safari.</p>
+            <p>2. Pilih <strong>"Add to Home Screen"</strong> (Tambah ke Layar Utama).</p>
+            <p>3. Buka JadwalPersib dari ikon di Home Screen, lalu aktifkan notifikasi di sini!</p>
+          </div>
+
+          <button onclick="toggleWebPush()" id="btn-toggle-push" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="btn-toggle-push-text">Aktifkan Notifikasi Otomatis</span>
+          </button>
+
+          <p id="push-feedback-msg" class="hidden text-[10px] leading-relaxed text-center font-medium"></p>
+        </div>
+
+        <!-- 2. Alternatif Kalender HP (100% Jalan di Semua HP Tanpa Install) -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-cyan-300"></i>
+              Simpan ke Kalender HP
+            </span>
+            <span class="text-[9px] text-slate-400 font-medium">Alarm -60 Menit</span>
+          </div>
+          <p class="text-[10px] text-slate-400 leading-relaxed">
+            Alternatif cepat tanpa perlu izin browser — otomatis memasang alarm 1 jam sebelum kick-off di kalender bawaan HP Anda.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadMatchIcs()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-300"></i>
+              <span>Kalender (.ics)</span>
+            </button>
+            <button onclick="openGoogleCalendar()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span>Google Calendar</span>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="closeReminderModal()" class="w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-bold text-xs transition-all border border-slate-700">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SCRIPT LOGIKA UTAMA (Data Fetching + Countdown + UI Render) -->
   <script>
     let currentData = null;
@@ -819,6 +922,7 @@
 
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        closeReminderModal();
         closeQrisModal();
         closeAboutModal();
       }
@@ -1854,7 +1958,300 @@
         renderPlayers();
         renderStandings();
         refreshIcons();
+        initPushReminder();
       }
+    }
+
+    // =========================================================================
+    // SISTEM PENGINGAT 1 JAM SEBELUM KICK-OFF (CLOUDFLARE WEB PUSH + KALENDER)
+    // =========================================================================
+    let pushState = {
+      supported: false,
+      isIosNonPwa: false,
+      configured: false,
+      publicKey: null,
+      subscription: null,
+      registration: null
+    };
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    function openReminderModal() {
+      const backdrop = document.getElementById('reminder-modal-backdrop');
+      const card = document.getElementById('reminder-modal-card');
+      if (!backdrop || !card) return;
+
+      if (currentData && currentData.next_match) {
+        const nm = currentData.next_match;
+        const subEl = document.getElementById('reminder-match-subtitle');
+        if (subEl) {
+          subEl.innerText = `${nm.home_team.name} vs ${nm.away_team.name} • ${nm.kickoff_wib}`;
+        }
+      }
+
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      card.classList.remove('translate-y-full', 'sm:translate-y-4');
+      card.classList.add('translate-y-0');
+      document.body.classList.add('overflow-hidden');
+      refreshIcons();
+    }
+
+    function closeReminderModal() {
+      const backdrop = document.getElementById('reminder-modal-backdrop');
+      const card = document.getElementById('reminder-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      card.classList.add('translate-y-full', 'sm:translate-y-4');
+      card.classList.remove('translate-y-0');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleReminderBackdropClick(e) {
+      if (e.target.id === 'reminder-modal-backdrop') {
+        closeReminderModal();
+      }
+    }
+
+    function showPushFeedback(msg, isError = false) {
+      const el = document.getElementById('push-feedback-msg');
+      if (!el) return;
+      el.innerText = msg;
+      el.className = `text-[10px] leading-relaxed text-center font-medium ${isError ? 'text-red-300' : 'text-emerald-300'}`;
+      el.classList.remove('hidden');
+    }
+
+    function updatePushUI() {
+      const heroBtn = document.getElementById('hero-reminder-btn');
+      const heroLabel = document.getElementById('hero-reminder-label');
+      const heroBadge = document.getElementById('hero-reminder-badge');
+      const statusPill = document.getElementById('push-status-pill');
+      const toggleBtn = document.getElementById('btn-toggle-push');
+      const toggleText = document.getElementById('btn-toggle-push-text');
+      const iosGuide = document.getElementById('ios-pwa-guide');
+
+      if (iosGuide) {
+        iosGuide.classList.toggle('hidden', !pushState.isIosNonPwa);
+      }
+
+      const isActive = Boolean(pushState.subscription);
+
+      if (isActive) {
+        if (heroBtn) {
+          heroBtn.className = 'w-full mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-98 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm';
+        }
+        if (heroLabel) heroLabel.innerText = 'Pengingat 1 Jam Sebelum Kick-off Aktif';
+        if (heroBadge) {
+          heroBadge.innerText = 'Aktif ✓';
+          heroBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-black uppercase tracking-wider shrink-0';
+        }
+        if (statusPill) {
+          statusPill.innerText = 'Aktif ✓';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[9px] font-bold';
+        }
+        if (toggleBtn) {
+          toggleBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-red-950/70 border border-slate-700 hover:border-red-500/40 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition-all';
+        }
+        if (toggleText) toggleText.innerText = 'Matikan Notifikasi Otomatis';
+      } else {
+        if (heroBtn) {
+          heroBtn.className = 'w-full mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-98 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm';
+        }
+        if (heroLabel) heroLabel.innerText = 'Ingatkan 1 Jam Sebelum Kick-off';
+        if (heroBadge) {
+          heroBadge.innerText = 'Atur';
+          heroBadge.className = 'px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 text-[9px] font-black uppercase tracking-wider shrink-0';
+        }
+        if (statusPill) {
+          statusPill.innerText = 'Belum Aktif';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold';
+        }
+        if (toggleBtn) {
+          toggleBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all';
+        }
+        if (toggleText) toggleText.innerText = 'Aktifkan Notifikasi Otomatis';
+      }
+    }
+
+    async function initPushReminder() {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      pushState.isIosNonPwa = isIos && !isStandalone;
+      pushState.supported = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+
+      if (window.location.protocol === 'https:' || window.location.hostname === 'localhost') {
+        try {
+          const res = await fetch('/api/push/status');
+          if (res.ok) {
+            const st = await res.json();
+            pushState.configured = Boolean(st.configured);
+            pushState.publicKey = st.publicKey || null;
+          }
+        } catch (e) {
+          // Berjalan lokal tanpa Cloudflare Worker
+        }
+
+        if (pushState.supported) {
+          try {
+            const reg = await navigator.serviceWorker.register('/sw.js');
+            pushState.registration = reg;
+            pushState.subscription = await reg.pushManager.getSubscription();
+          } catch (e) {
+            console.warn('Service worker registration skipped:', e);
+          }
+        }
+      }
+
+      updatePushUI();
+    }
+
+    async function toggleWebPush() {
+      const toggleBtn = document.getElementById('btn-toggle-push');
+      const toggleText = document.getElementById('btn-toggle-push-text');
+
+      if (pushState.isIosNonPwa) {
+        showPushFeedback('Ikuti 3 langkah di atas (Add to Home Screen) dulu agar notifikasi aktif di iPhone, atau gunakan tombol Kalender (.ics) di bawah.', true);
+        return;
+      }
+
+      if (!pushState.supported) {
+        showPushFeedback('Browser ini belum mendukung Web Push. Gunakan tombol Kalender (.ics) / Google Calendar di bawah ya!', true);
+        return;
+      }
+
+      if (!pushState.configured || !pushState.publicKey) {
+        showPushFeedback('Server Push Cloudflare belum diaktifkan (menunggu setup D1 & VAPID). Sementara silakan pakai Kalender (.ics) di bawah!', true);
+        return;
+      }
+
+      if (toggleBtn) toggleBtn.disabled = true;
+
+      try {
+        // Jika sudah aktif -> matikan
+        if (pushState.subscription) {
+          if (toggleText) toggleText.innerText = 'Mematikan...';
+          const endpoint = pushState.subscription.endpoint;
+          await pushState.subscription.unsubscribe();
+          await fetch('/api/push/unsubscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ endpoint })
+          });
+          pushState.subscription = null;
+          showPushFeedback('Notifikasi otomatis telah dimatikan.');
+          updatePushUI();
+          return;
+        }
+
+        // Aktifkan Push Notification
+        if (toggleText) toggleText.innerText = 'Meminta izin notifikasi...';
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          showPushFeedback('Izin notifikasi ditolak. Aktifkan izin notifikasi di pengaturan browser Anda lalu coba lagi.', true);
+          updatePushUI();
+          return;
+        }
+
+        const reg = pushState.registration || await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(pushState.publicKey)
+        });
+
+        if (toggleText) toggleText.innerText = 'Menyimpan pengingat...';
+        const saveRes = await fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(sub.toJSON())
+        });
+        const saveJson = await saveRes.json();
+
+        if (!saveRes.ok || !saveJson.ok) {
+          throw new Error(saveJson.error || 'Gagal mendaftarkan perangkat.');
+        }
+
+        pushState.subscription = sub;
+        showPushFeedback('✅ Pengingat aktif! Cek notifikasi sambutan di HP Anda. Kami akan ingatkan 1 jam sebelum kick-off.');
+        updatePushUI();
+      } catch (err) {
+        console.error(err);
+        showPushFeedback('Gagal mengaktifkan notifikasi: ' + (err.message || 'coba lagi sebentar.'), true);
+        updatePushUI();
+      } finally {
+        if (toggleBtn) toggleBtn.disabled = false;
+      }
+    }
+
+    // Helper Kalender HP (.ics dengan alarm 60 menit sebelum kick-off)
+    function formatIcsDate(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function downloadMatchIcs() {
+      const nm = currentData && currentData.next_match;
+      if (!nm || !nm.kickoff_utc) return;
+
+      const start = new Date(nm.kickoff_utc);
+      const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      const title = `${nm.home_team.name} vs ${nm.away_team.name} (${nm.competition})`;
+      const channels = (nm.broadcasts || []).map(b => b.channel).join(', ');
+      const desc = `JadwalPersib • ${nm.competition}\\nKick-off: ${nm.kickoff_wib}\\nStadion: ${nm.stadium}\\nSiaran: ${channels}`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//JadwalPersib//Bobotoh Matchday//ID',
+        'BEGIN:VEVENT',
+        `UID:${nm.id || Date.now()}@jadwalpersib`,
+        `DTSTAMP:${formatIcsDate(new Date())}`,
+        `DTSTART:${formatIcsDate(start)}`,
+        `DTEND:${formatIcsDate(end)}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${nm.stadium || 'Stadion'}`,
+        `DESCRIPTION:${desc}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT60M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:1 Jam Lagi Kick-off! ${title}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Persib-${nm.home_team.short_name || 'Match'}-vs-${nm.away_team.short_name || 'Lawan'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function openGoogleCalendar() {
+      const nm = currentData && currentData.next_match;
+      if (!nm || !nm.kickoff_utc) return;
+
+      const start = new Date(nm.kickoff_utc);
+      const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      const title = `${nm.home_team.name} vs ${nm.away_team.name} (${nm.competition})`;
+      const channels = (nm.broadcasts || []).map(b => b.channel).join(', ');
+      const details = `Pengingat Laga dari JadwalPersib\nKompetisi: ${nm.competition}\nKick-off: ${nm.kickoff_wib}\nSiaran: ${channels}`;
+
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${formatIcsDate(start)}/${formatIcsDate(end)}&location=${encodeURIComponent(nm.stadium || '')}&details=${encodeURIComponent(details)}`;
+      window.open(gcalUrl, '_blank', 'noopener,noreferrer');
     }
 
     document.addEventListener('DOMContentLoaded', initApp);

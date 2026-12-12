@@ -1,3 +1,9 @@
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/manifest.json
+  Cache-Control: public, max-age=3600
+
 /data/*
   Cache-Control: public, max-age=60, must-revalidate
 
