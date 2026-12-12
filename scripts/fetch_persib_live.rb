@@ -120,7 +120,9 @@ def resolve_competition(name)
     "ACL 2"
   when /asean/i, /shopee/i
     "Shopee Cup"
-  when /president/i, /league cup/i, /piala liga/i
+  when /president/i
+    "Piala Presiden"
+  when /league cup/i, /piala liga/i
     "League Cup"
   else
     name.to_s
@@ -137,12 +139,14 @@ def resolve_broadcasts(competition)
   elsif comp =~ /ACL/i || comp =~ /Champions/i
     [
       { "channel" => "RCTI", "type" => "TV", "is_stream" => false, "label" => "Siaran TV (Gratis)" },
-      { "channel" => "Vision+", "type" => "STREAMING", "is_stream" => true, "url" => "https://www.visionplus.id", "label" => "Live Streaming" }
+      { "channel" => "Vision+", "type" => "STREAMING", "is_stream" => true, "url" => "https://www.visionplus.id", "label" => "Live Streaming" },
+      { "channel" => "YouTube", "type" => "YOUTUBE", "is_stream" => true, "url" => "https://www.youtube.com/@RansEntertainment", "label" => "Live YouTube RANS Entertainment" }
     ]
   elsif comp =~ /Shopee/i || comp =~ /ASEAN/i
     [
       { "channel" => "RCTI / iNews", "type" => "TV", "is_stream" => false, "label" => "Siaran TV (Gratis)" },
-      { "channel" => "Vision+", "type" => "STREAMING", "is_stream" => true, "url" => "https://www.visionplus.id", "label" => "Live Streaming" }
+      { "channel" => "Vision+", "type" => "STREAMING", "is_stream" => true, "url" => "https://www.visionplus.id", "label" => "Live Streaming" },
+      { "channel" => "YouTube", "type" => "YOUTUBE", "is_stream" => true, "url" => "https://www.youtube.com/@RansEntertainment", "label" => "Live YouTube RANS Entertainment" }
     ]
   else
     [
@@ -156,7 +160,7 @@ puts "🤖 [ROBOT] Menghubungi sumber data FotMob untuk 4 kompetisi Persib Bandu
 user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 html = `curl -s -L -A "#{user_agent}" "#{FOTMOB_URL}"`
 
-unless html =~ /<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/m
+unless html =~ /<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)<\/script>/m
   abort "❌ Gagal mengekstrak data dari FotMob. Cek koneksi internet Anda."
 end
 
@@ -307,6 +311,29 @@ upcoming_fixtures.first(18).each_with_index do |f, idx|
   }
 end
 
+# Tambahkan laga Perempat Final I.League Cup (Piala Liga) 2026/27 jika belum tersedia di FotMob
+has_upcoming_league_cup = matches_data.any? { |m| m["competition"] == "League Cup" && m["status"] == "UPCOMING" }
+unless has_upcoming_league_cup
+  matches_data << {
+    "id" => "m-ileaguecup-qf-2027",
+    "competition" => "League Cup",
+    "stage" => "Perempat Final • 1 Leg",
+    "date" => "26–27 Jan 2027",
+    "time_wib" => "TBA",
+    "home" => "Pemenang Kendal Tornado / Java Utd",
+    "away" => "Persib Bandung",
+    "home_id" => nil,
+    "away_id" => 165196,
+    "home_logo" => nil,
+    "away_logo" => "assets/logos/persib.png",
+    "venue" => "Kandang Pemenang Babak 12 Besar (AWAY)",
+    "status" => "UPCOMING",
+    "is_home" => false,
+    "score" => nil,
+    "broadcasts" => resolve_broadcasts("League Cup")
+  }
+end
+
 # Masukkan juga laga selesai musim ini (agar tab Piala Liga & riwayat 4 kompetisi terisi)
 finished_fixtures.reverse.each_with_index do |f, idx|
   m_utc = f.dig("status", "utcTime")
@@ -337,7 +364,7 @@ finished_fixtures.reverse.each_with_index do |f, idx|
                   "Fase Grup"
                 elsif m_comp == "Shopee Cup"
                   "Fase Grup"
-                elsif m_comp == "League Cup"
+                elsif m_comp == "League Cup" || m_comp == "Piala Presiden"
                   f.dig("tournament", "name") =~ /Grp/i ? "Fase Grup" : "Babak Gugur"
                 else
                   "Selesai"
@@ -402,6 +429,28 @@ acl_table = tables.find { |t| t.dig("data", "leagueName") =~ /champions league/i
 acl_groups = acl_table ? (acl_table.dig("data", "tables") || []) : []
 persib_acl_grp = acl_groups.find do |grp|
   grp.dig("table", "all")&.any? { |r| r["name"] =~ /persib/i }
+end
+
+# Fallback: jika fase grup sudah selesai dan tidak muncul di halaman tim, tarik langsung dari halaman liga ACL 2
+if persib_acl_grp.nil?
+  begin
+    acl_html = `curl -s -L -A "#{user_agent}" "https://www.fotmob.com/leagues/9469/table/afc-champions-league-two"`
+    if acl_html =~ /<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)<\/script>/m
+      acl_parsed = JSON.parse($1)
+      acl_league_tables = acl_parsed.dig("props", "pageProps", "table") || []
+      acl_league_tables.each do |item|
+        found_grp = (item.dig("data", "tables") || []).find do |grp|
+          grp.dig("table", "all")&.any? { |r| r["name"] =~ /persib/i }
+        end
+        if found_grp
+          persib_acl_grp = found_grp
+          break
+        end
+      end
+    end
+  rescue => e
+    warn "  ⚠️ Fallback klasemen ACL 2 gagal: #{e.message}"
+  end
 end
 
 standings_acl_2 = []
@@ -470,6 +519,82 @@ if persib_shopee_grp && persib_shopee_grp.dig("table", "all")
     }
   end
 end
+
+# D. Piala Liga (I.League Cup 2026/27 - Sistem Gugur / Bagan Perempat Final)
+# Hasil drawing resmi 10 Desember 2026: Persib & Borneo FC mendapat Bye langsung ke Perempat Final (8 Besar)
+standings_league_cup = {
+  "title" => "Piala Liga (I.League Cup 2026/27)",
+  "drawing_date" => "10 Desember 2026",
+  "format" => "Sistem Gugur (Single Match / 1 Leg)",
+  "persib_status" => "Bye Langsung ke Perempat Final (8 Besar)",
+  "persib_match_status" => "AWAY (Tandang)",
+  "schedule" => {
+    "round_of_12" => "12–13 Jan 2027",
+    "quarter_final" => "26–27 Jan 2027",
+    "semi_final" => "21 Apr 2027",
+    "final" => "19 Mei 2027"
+  },
+  "brackets" => [
+    {
+      "name" => "Bagan 2 • Jalur Persib Bandung",
+      "is_persib_path" => true,
+      "matches" => [
+        {
+          "code" => "QF 3",
+          "label" => "Perempat Final • Laga Persib (AWAY)",
+          "date" => "26–27 Jan 2027",
+          "is_persib" => true,
+          "team_a" => "Pemenang (Kendal Tornado FC vs Java United FC)",
+          "team_a_note" => "Tuan Rumah • Babak 12 Besar (12–13 Jan)",
+          "team_b" => "Persib Bandung",
+          "team_b_note" => "Lolos Otomatis (Bye 8 Besar) • AWAY"
+        },
+        {
+          "code" => "QF 4",
+          "label" => "Perempat Final • Calon Lawan Semifinal",
+          "date" => "26–27 Jan 2027",
+          "is_persib" => false,
+          "team_a" => "Pemenang (Persikad Depok vs Persik Kediri)",
+          "team_a_note" => "Babak 12 Besar (12–13 Jan)",
+          "team_b" => "Pemenang (Madura United vs Garudayaksa FC)",
+          "team_b_note" => "Babak 12 Besar (12–13 Jan)"
+        }
+      ]
+    },
+    {
+      "name" => "Bagan 1 • Jalur Borneo FC (Potensi Final)",
+      "is_persib_path" => false,
+      "matches" => [
+        {
+          "code" => "QF 1",
+          "label" => "Perempat Final",
+          "date" => "26–27 Jan 2027",
+          "is_persib" => false,
+          "team_a" => "Borneo FC Samarinda",
+          "team_a_note" => "Lolos Otomatis (Bye 8 Besar)",
+          "team_b" => "Pemenang (PSM Makassar vs Bhayangkara Presisi)",
+          "team_b_note" => "Babak 12 Besar (12–13 Jan)"
+        },
+        {
+          "code" => "QF 2",
+          "label" => "Perempat Final",
+          "date" => "26–27 Jan 2027",
+          "is_persib" => false,
+          "team_a" => "Pemenang (Persija Jakarta vs Bali United FC)",
+          "team_a_note" => "Babak 12 Besar (12–13 Jan)",
+          "team_b" => "Pemenang (Arema FC vs Dewa United)",
+          "team_b_note" => "Babak 12 Besar (12–13 Jan)"
+        }
+      ]
+    }
+  ],
+  "scenario" => {
+    "badge" => "Bye Langsung 8 Besar",
+    "summary" => "Sesuai hasil drawing 10 Desember 2026, <strong class=\"text-white\">Persib Bandung</strong> (bersama Borneo FC) mendapat <em>bye</em> otomatis ke <strong class=\"text-persib-gold\">Perempat Final (8 Besar)</strong> karena agenda kompetisi internasional. Persib akan bertanding <strong class=\"text-white\">AWAY</strong> pada <strong class=\"text-white\">26–27 Januari 2027</strong> menghadapi pemenang duel 12 besar antara <strong>Kendal Tornado FC vs Java United FC</strong>. Karena terpisah bagan, terbuka peluang duel klasik <strong>Persib vs Persija di Final (19 Mei 2027)</strong>!",
+    "next_action" => "Perempat Final: 26–27 Jan 2027 (Single Match)",
+    "next_sub" => "Menang ➔ Semifinal (21 Apr 2027)"
+  }
+}
 
 # 4D. KALKULASI SKENARIO LOLOS & JUARA SECARA DINAMIS & KONTEKSTUAL (Football Intelligence)
 scenarios = {}
@@ -735,6 +860,109 @@ end
 
 final_players = api_players
 
+# 5b. STATISTIK RESMI PEMAIN DI ACL 2 (AFC Champions League Two)
+puts "⭐ [ACL 2] Menarik statistik resmi performa pemain di ACL 2 dari FotMob..."
+acl_player_stats = {
+  "tournament" => "AFC Champions League Two",
+  "season" => "2026/2027",
+  "top_ratings" => [],
+  "top_scorers" => [],
+  "top_assists" => [],
+  "top_goalkeepers" => []
+}
+
+begin
+  tournament_seasons = team.dig("stats", "tournamentSeasons") || []
+  acl_seasons = tournament_seasons.select { |s| s["parentLeagueId"] == "9469" }
+  acl_season = acl_seasons.max_by { |s| s["season"] }
+
+  if acl_season
+    parent_id = acl_season["parentLeagueId"]
+    tourn_id = acl_season["tournamentId"]
+    stat_types = ["goals", "goal_assist", "rating", "clean_sheet", "saves"]
+    stats_by_type = {}
+
+    stat_types.each do |st|
+      url = "https://data.fotmob.com/stats/#{parent_id}/season/#{tourn_id}/#{st}.json"
+      res = `curl -s -L -A "#{user_agent}" "#{url}"`
+      if res.start_with?("{")
+        data_json = JSON.parse(res) rescue nil
+        if data_json && data_json["TopLists"]
+          persib_entries = data_json["TopLists"].flat_map { |l| l["StatList"] }.select { |p| p["TeamId"] == 165196 }
+          stats_by_type[st] = persib_entries
+        end
+      end
+    end
+
+    def normalize_name_for_match(str)
+      s = str.to_s.downcase
+      s = s.tr("áàâäãåçéèêëíìîïñóòôöõúùûüýÿšžćč", "aaaaaaceeeeiiiinooooouuuuyyszcc")
+      s.gsub(/[^a-z0-9]/, "")
+    end
+
+    final_players.each do |p|
+      norm_p = normalize_name_for_match(p["name"])
+      p_stats = {
+        "rating" => nil,
+        "goals" => 0,
+        "assists" => 0,
+        "clean_sheets" => 0,
+        "saves" => 0,
+        "matches" => 0,
+        "minutes" => 0,
+        "rank_rating" => nil
+      }
+      has_stat = false
+
+      stats_by_type.each do |st, list|
+        entry = list.find do |item|
+          norm_f = normalize_name_for_match(item["ParticipantName"])
+          norm_p == norm_f || norm_p.include?(norm_f) || norm_f.include?(norm_p) ||
+          (norm_f.include?("teja") && norm_p.include?("teja")) ||
+          (norm_f.include?("tanamal") && norm_p.include?("tanamal"))
+        end
+        if entry
+          has_stat = true
+          p_stats["matches"] = [p_stats["matches"], entry["MatchesPlayed"].to_i].max
+          p_stats["minutes"] = [p_stats["minutes"], entry["MinutesPlayed"].to_i].max
+          case st
+          when "goals"
+            p_stats["goals"] = entry["StatValue"].to_i
+          when "goal_assist"
+            p_stats["assists"] = entry["StatValue"].to_i
+          when "rating"
+            p_stats["rating"] = entry["StatValue"].to_f.round(2)
+            p_stats["rank_rating"] = entry["Rank"].to_i
+          when "clean_sheet"
+            p_stats["clean_sheets"] = entry["StatValue"].to_i
+          when "saves"
+            p_stats["saves"] = entry["StatValue"].to_i
+          end
+        end
+      end
+
+      p["acl_stats"] = has_stat ? p_stats : nil
+    end
+
+    rated_players = final_players.select { |p| p.dig("acl_stats", "rating") }.sort_by { |p| -p["acl_stats"]["rating"] }
+    scorers = final_players.select { |p| p.dig("acl_stats", "goals").to_i > 0 }.sort_by { |p| -p["acl_stats"]["goals"] }
+    assisters = final_players.select { |p| p.dig("acl_stats", "assists").to_i > 0 }.sort_by { |p| -p["acl_stats"]["assists"] }
+    gk_players = final_players.select { |p| (p.dig("acl_stats", "clean_sheets").to_i > 0) || (p.dig("acl_stats", "saves").to_i > 0) }
+
+    acl_player_stats = {
+      "tournament" => "AFC Champions League Two",
+      "season" => acl_season["season"],
+      "top_ratings" => rated_players.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "rating" => p["acl_stats"]["rating"], "rank" => p["acl_stats"]["rank_rating"], "matches" => p["acl_stats"]["matches"], "minutes" => p["acl_stats"]["minutes"] } },
+      "top_scorers" => scorers.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "goals" => p["acl_stats"]["goals"], "matches" => p["acl_stats"]["matches"] } },
+      "top_assists" => assisters.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "assists" => p["acl_stats"]["assists"], "matches" => p["acl_stats"]["matches"] } },
+      "top_goalkeepers" => gk_players.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "clean_sheets" => p["acl_stats"]["clean_sheets"], "saves" => p["acl_stats"]["saves"], "matches" => p["acl_stats"]["matches"] } }
+    }
+    puts "  ✅ Sukses memuat statistik ACL 2 untuk #{rated_players.size} pemain Persib!"
+  end
+rescue => e
+  warn "  ⚠️ Gagal memuat statistik ACL 2: #{e.message}"
+end
+
 # 6. SUSUN STRUKTUR DATA BARU (LENGKAP 4 KOMPETISI)
 now = Time.now
 final_data = {
@@ -750,9 +978,10 @@ final_data = {
     "season" => "2026/2027",
     "competitions" => [
       "Super League",
-      "League Cup",
       "ACL 2",
-      "Shopee Cup"
+      "Shopee Cup",
+      "League Cup",
+      "Piala Presiden"
     ]
   },
   "recent_form" => recent_form_data,
@@ -763,9 +992,11 @@ final_data = {
     "liga1" => standings_super_league, # alias untuk backwards-compatibility
     "acl_two" => standings_acl_2,
     "shopee_cup" => standings_shopee_cup,
+    "league_cup" => standings_league_cup,
     "scenarios" => scenarios
   },
-  "players" => final_players
+  "players" => final_players,
+  "acl_player_stats" => acl_player_stats
 }
 
 # 7. SIMPAN KE DATA FILES

@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>JadwalPersib - Kalender & Info Esensial Bobotoh</title>
+  <meta name="description" content="Jadwal pertandingan Persib Bandung, klasemen Super League, ACL 2 & Shopee Cup, serta info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
+  <meta name="theme-color" content="#070D1E">
+
+  <!-- Open Graph / WhatsApp & Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JadwalPersib - Kalender & Info Esensial Bobotoh">
+  <meta property="og:description" content="Jadwal lengkap Persib Bandung (Super League, ACL 2, Shopee Cup), klasemen, skenario lolos, dan info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
+  <meta property="og:image" content="assets/logos/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="JadwalPersib - Kalender & Info Esensial Bobotoh">
+  <meta name="twitter:description" content="Jadwal lengkap Persib Bandung, klasemen, dan info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
   
   <!-- Favicon & Mobile Touch Icon -->
   <link rel="icon" type="image/png" href="assets/logos/logo.png">
@@ -57,43 +68,39 @@
   <!-- Mobile Container (Max 480px di desktop, 100% di ponsel) -->
   <div class="w-full max-w-[480px] min-h-screen flex flex-col bg-persib-dark border-x border-slate-800/60 shadow-2xl pb-24">
     
-    <!-- Top App Bar (Branding JadwalPersib & Sub-headline Komunitas) -->
-    <header class="sticky top-0 z-50 bg-persib-dark/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
+    <!-- Top App Bar (Branding JadwalPersib, Tombol Info, & Musim/Update Kanan) -->
+    <header class="sticky top-0 z-50 bg-persib-dark/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Sisi Kiri: Logo + JadwalPersib + Tombol Info -->
+      <div class="flex items-center space-x-2.5 min-w-0">
         <!-- Logo JadwalPersib (JDWL Logo Murni Tanpa Background) -->
         <picture class="w-9 h-9 flex items-center justify-center shrink-0">
           <source srcset="assets/logos/logo.avif" type="image/avif">
           <img src="assets/logos/logo.png" alt="JadwalPersib" class="w-9 h-9 object-contain" />
         </picture>
-        <div>
-          <div class="flex items-center space-x-1.5">
-            <h1 class="font-bold text-sm tracking-wide text-white">JadwalPersib</h1>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" title="Live Data Sync"></span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-sm tracking-wide text-white leading-none">JadwalPersib</h1>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" title="Live Data Sync"></span>
+            <!-- Tombol Teks "Info" (About Us & Traktir) -->
+            <button onclick="openAboutModal()" aria-label="Info & Tentang JadwalPersib" class="ml-0.5 px-2 py-0.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-95 border border-cyan-400/40 text-cyan-300 font-bold text-[10px] leading-tight transition-all shadow-sm shrink-0">
+              Info
+            </button>
           </div>
           <!-- Sub Headline Komunitas -->
-          <p class="text-[10px] text-slate-400 font-medium leading-none mt-0.5">
+          <p class="text-[10px] text-slate-400 font-medium leading-none mt-1 truncate">
             Dari Bobotoh, untuk Bobotoh
           </p>
         </div>
       </div>
 
-      <!-- Sisi Kanan: Musim, Terakhir Update & Tombol Info -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="flex flex-col items-end">
-          <span class="text-[9px] font-bold text-slate-300 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-800">
-            2026/27
-          </span>
-          <span class="text-[9px] text-slate-400 mt-0.5 font-medium">
-            update <span class="text-slate-200 font-semibold" id="last-update-time">--:--:--</span>
-          </span>
-        </div>
-
-        <!-- Tombol Info About Us -->
-        <button onclick="openAboutModal()" aria-label="Tentang JadwalPersib" class="w-8 h-8 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-neon-cyan flex items-center justify-center transition-all active:scale-90 shadow-sm" title="Tentang JadwalPersib">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </button>
+      <!-- Sisi Paling Kanan: Musim & Terakhir Update -->
+      <div class="flex flex-col items-end text-right shrink-0">
+        <span class="text-[9px] font-bold text-slate-200 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 leading-tight">
+          2026/27
+        </span>
+        <span class="text-[9px] text-slate-400 mt-1 font-medium leading-none whitespace-nowrap">
+          update <span class="text-slate-200 font-semibold tabular-nums" id="last-update-time">--:--:--</span>
+        </span>
       </div>
     </header>
 
@@ -198,9 +205,9 @@
       </div>
     </section>
 
-    <!-- TAB 1: JADWAL & LINIMASA LAGA LINTAS 4 KOMPETISI -->
+    <!-- TAB 1: JADWAL & LINIMASA LAGA LINTAS 5 KOMPETISI -->
     <main id="tab-content-jadwal" class="px-4 pt-3 space-y-3">
-      <!-- Filter 4 Kompetisi -->
+      <!-- Filter 5 Kompetisi -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
         <button onclick="filterMatches('ALL')" id="filter-all" class="px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0">
           Semua
@@ -216,6 +223,9 @@
         </button>
         <button onclick="filterMatches('League Cup')" id="filter-leaguecup" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
           Piala Liga
+        </button>
+        <button onclick="filterMatches('Piala Presiden')" id="filter-pialapresiden" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          Piala Presiden
         </button>
       </div>
 
@@ -327,6 +337,37 @@
             <span id="sc-acl-sub" class="text-persib-gold font-semibold">Menang ➔ 9 Poin (Tiket 16 Besar di Depan Mata)</span>
           </div>
         </div>
+
+        <!-- Rapor & Statistik Resmi Pemain Persib di ACL 2 -->
+        <div id="acl-player-stats-section" class="mt-3 p-3 rounded-xl bg-slate-900/60 border border-blue-400/25 flex flex-col gap-2.5 shadow-lg shadow-black/30">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs">⭐</span>
+              <span class="text-[11px] font-bold text-white uppercase tracking-wider">Performa Pemain di ACL 2</span>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-full bg-cyan-950/80 text-neon-cyan font-bold border border-cyan-400/30">
+              FotMob Official AFC
+            </span>
+          </div>
+
+          <!-- Highlight 4 Kategori (Rating, Scorer, Assist, Kiper) -->
+          <div class="grid grid-cols-2 gap-2" id="acl-leaders-grid">
+            <!-- Diisi dinamis via JS -->
+          </div>
+
+          <!-- Toggle Daftar Lengkap Rating Pemain -->
+          <div class="pt-1">
+            <button onclick="toggleAclAllPlayers()" id="btn-toggle-acl-players" class="w-full py-1.5 px-3 rounded-lg bg-persib-navy/80 hover:bg-persib-navy border border-blue-500/30 text-[10px] text-slate-200 font-bold flex items-center justify-center gap-1.5 transition-all active:scale-98">
+              <span id="label-toggle-acl">Lihat Rapor Lengkap 15 Pemain ACL 2</span>
+              <svg id="icon-toggle-acl" class="w-3.5 h-3.5 text-neon-cyan transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="acl-all-players-list" class="hidden mt-2 space-y-1.5 max-h-64 overflow-y-auto pr-1 divide-y divide-slate-800/40">
+              <!-- Diisi dinamis via JS -->
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 3. Klasemen Shopee Cup (ASEAN Club Championship - Grup B) -->
@@ -376,6 +417,62 @@
           <div class="mt-0.5 pt-2 border-t border-emerald-900/50 text-[10px] text-slate-400 flex items-center justify-between">
             <span id="sc-shopee-action">Laga Terdekat: vs Shan United (19 Nov)</span>
             <span id="sc-shopee-sub" class="text-emerald-400 font-semibold">Target 3 Poin di Laga Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Piala Liga (I.League Cup 2026/27 - Bagan Fase Gugur / Perempat Final) -->
+      <div id="section-klasemen-leaguecup" class="bg-persib-card/60 rounded-2xl p-3.5 border border-purple-800/50 scroll-mt-16">
+        <div class="flex items-center justify-between mb-2.5 gap-2">
+          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            Piala Liga (I.League Cup)
+          </h2>
+          <span class="text-[10px] text-cyan-300 font-semibold shrink-0" id="sub-leaguecup">Bye Perempat Final</span>
+        </div>
+
+        <!-- Strip Timeline Fase Gugur -->
+        <div class="grid grid-cols-4 gap-1.5 mb-3 text-center" id="leaguecup-timeline">
+          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <span class="text-[8px] text-slate-400 block uppercase font-bold">12 Besar</span>
+            <span class="text-[9px] text-slate-200 font-semibold">12–13 Jan</span>
+          </div>
+          <div class="p-1.5 rounded-lg bg-blue-950/70 border border-cyan-400/50">
+            <span class="text-[8px] text-cyan-300 block uppercase font-black">8 Besar ★</span>
+            <span class="text-[9px] text-white font-bold">26–27 Jan</span>
+          </div>
+          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <span class="text-[8px] text-slate-400 block uppercase font-bold">Semifinal</span>
+            <span class="text-[9px] text-slate-200 font-semibold">21 Apr</span>
+          </div>
+          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <span class="text-[8px] text-slate-400 block uppercase font-bold">Final</span>
+            <span class="text-[9px] text-slate-200 font-semibold">19 Mei</span>
+          </div>
+        </div>
+
+        <!-- Kontainer Bagan Perempat Final (Diisi otomatis via JS) -->
+        <div id="leaguecup-bracket-container" class="space-y-2.5">
+          <!-- Diisi otomatis via renderLeagueCupBracket() -->
+        </div>
+
+        <!-- Keterangan Status Bye & Jalur Juara Piala Liga -->
+        <div class="mt-3 p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-purple-200 flex items-center gap-1.5">
+              <i data-lucide="git-branch" class="w-3.5 h-3.5 text-cyan-300"></i>
+              Status & Jalur Perempat Final
+            </span>
+            <span id="sc-leaguecup-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-[9px] font-bold border border-cyan-400/30 shrink-0">
+              Bye Langsung 8 Besar
+            </span>
+          </div>
+          <p id="sc-leaguecup-summary" class="text-[11px] text-slate-300 leading-relaxed">
+            Persib Bandung mendapat hak istimewa bye langsung ke Perempat Final (8 Besar) I.League Cup 2026/27.
+          </p>
+          <div class="mt-0.5 pt-2 border-t border-purple-900/50 text-[10px] text-slate-400 flex items-center justify-between gap-2">
+            <span id="sc-leaguecup-action">Perempat Final: 26–27 Jan 2027</span>
+            <span id="sc-leaguecup-sub" class="text-cyan-300 font-semibold">Menang ➔ Semifinal</span>
           </div>
         </div>
       </div>
@@ -605,16 +702,15 @@
             <span class="text-[8px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-black border border-slate-300">GPN</span>
           </div>
 
-          <!-- QR Code Image -->
-          <picture class="w-56 h-56 mx-auto flex items-center justify-center">
-            <source srcset="assets/qris.avif" type="image/avif">
-            <img src="assets/qris.png" alt="QRIS JadwalPersib" class="w-56 h-56 object-contain" />
-          </picture>
+          <!-- QR Code Image (Lossless PNG untuk ketajaman scan maksimal) -->
+          <div class="w-56 h-56 mx-auto flex items-center justify-center">
+            <img src="assets/qris.png?v=2" loading="lazy" alt="QRIS JadwalPersib" class="w-56 h-56 object-contain" />
+          </div>
 
           <!-- Label Bawah QR -->
           <div class="mt-3 pt-2 border-t border-slate-200 text-center">
             <p class="font-black text-xs text-slate-900 tracking-wide">JADWALPERSIB</p>
-            <p class="text-[9px] text-slate-500 font-medium mt-0.5">NMID: ID1024345678901 (Dummy)</p>
+            <p class="text-[9px] text-slate-500 font-medium mt-0.5">Scan via Semua E-Wallet & Mobile Banking</p>
           </div>
         </div>
       </div>
@@ -771,7 +867,7 @@
       }
     }
 
-    // Render Siaran Hero (MERAH untuk TV, BIRU untuk Streaming yang bisa diklik)
+    // Render Siaran Hero (TV, Streaming, & YouTube RANS Entertainment)
     function renderHeroBroadcast(broadcasts) {
       const container = document.getElementById('hero-broadcast-container');
       if (!container || !broadcasts) return;
@@ -782,6 +878,16 @@
           if (b.type === 'TV') {
             // MERAH: Saluran TV
             return `<span class="px-2 py-0.5 rounded bg-red-600 text-white font-black text-[10px] tracking-wide shadow-sm" title="${b.label || 'Siaran TV'}">${b.channel}</span>`;
+          } else if (b.type === 'YOUTUBE') {
+            // YOUTUBE: Link langsung ke RANS Entertainment
+            return `
+              <a href="${b.url || 'https://www.youtube.com/@RansEntertainment'}" target="_blank" rel="noopener noreferrer" 
+                 class="px-2 py-0.5 rounded bg-[#FF0000] hover:bg-red-500 active:scale-95 text-white font-black text-[10px] tracking-wide inline-flex items-center gap-1 transition-all shadow-sm shadow-red-900/40 border border-red-400/40"
+                 title="${b.label || 'Tonton Live di YouTube RANS Entertainment'}">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>${b.channel}</span>
+              </a>
+            `;
           } else {
             // BIRU: Saluran Streaming (BISA DIKLIK LANGSUNG)
             return `
@@ -828,10 +934,10 @@
       setInterval(update, 1000);
     }
 
-    // Filter Pertandingan Lintas 4 Kompetisi
+    // Filter Pertandingan Lintas 5 Kompetisi
     function filterMatches(comp) {
       currentFilter = comp;
-      ['all', 'superleague', 'acl', 'shopee', 'leaguecup'].forEach(f => {
+      ['all', 'superleague', 'acl', 'shopee', 'leaguecup', 'pialapresiden'].forEach(f => {
         const el = document.getElementById(`filter-${f}`);
         if (!el) return;
         el.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0";
@@ -842,7 +948,8 @@
         'Super League': 'filter-superleague',
         'ACL 2': 'filter-acl',
         'Shopee Cup': 'filter-shopee',
-        'League Cup': 'filter-leaguecup'
+        'League Cup': 'filter-leaguecup',
+        'Piala Presiden': 'filter-pialapresiden'
       };
       const activeId = activeMap[comp] || 'filter-all';
       const activeEl = document.getElementById(activeId);
@@ -860,6 +967,16 @@
         if (b.type === 'TV') {
           // MERAH: TV
           return `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-bold text-[9px] shadow-sm">${b.channel}</span>`;
+        } else if (b.type === 'YOUTUBE') {
+          // YOUTUBE: Link langsung ke YouTube RANS Entertainment
+          return `
+            <a href="${b.url || 'https://www.youtube.com/@RansEntertainment'}" target="_blank" rel="noopener noreferrer" 
+               class="px-1.5 py-0.5 rounded bg-[#FF0000] hover:bg-red-500 active:scale-95 text-white font-bold text-[9px] inline-flex items-center gap-1 transition-all shadow-sm border border-red-400/40"
+               title="${b.label || 'Live YouTube RANS Entertainment'}">
+              <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>${b.channel}</span>
+            </a>
+          `;
         } else {
           // BIRU: Streaming (Link Bisa Diklik)
           return `
@@ -874,6 +991,15 @@
       }).join('');
     }
 
+    // Lompat langsung ke bagan Piala Liga di Tab Klasemen
+    function goToLeagueCupBracket() {
+      switchTab('klasemen');
+      setTimeout(() => {
+        const el = document.getElementById('section-klasemen-leaguecup');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
     // Render Jadwal Pertandingan
     function renderMatches() {
       const container = document.getElementById('matches-container');
@@ -884,12 +1010,38 @@
         if (currentFilter === 'Super League') return m.competition === 'Super League' || m.competition === 'Liga 1';
         if (currentFilter === 'ACL 2') return m.competition === 'ACL 2' || m.competition === 'ACL Two';
         if (currentFilter === 'Shopee Cup') return m.competition === 'Shopee Cup' || m.competition === 'ASEAN Cup';
-        if (currentFilter === 'League Cup') return m.competition === 'League Cup' || m.competition === 'Piala Liga' || m.competition === 'Piala Presiden';
+        if (currentFilter === 'League Cup') return m.competition === 'League Cup' || m.competition === 'Piala Liga';
         return m.competition === currentFilter;
       });
 
+      // Banner khusus saat filter Piala Liga aktif (info Bye Perempat Final + pintasan ke bagan)
+      let leagueCupBanner = '';
+      if (currentFilter === 'League Cup' && currentData.standings && currentData.standings.league_cup) {
+        const lc = currentData.standings.league_cup;
+        leagueCupBanner = `
+          <div class="rounded-xl p-3 bg-gradient-to-br from-purple-950/60 via-persib-card/80 to-blue-950/60 border border-purple-500/40 flex flex-col gap-2 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black text-white flex items-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+                I.League Cup 2026/27
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 text-[9px] font-bold shrink-0">
+                Bye Perempat Final
+              </span>
+            </div>
+            <p class="text-[10px] text-slate-300 leading-relaxed">
+              Persib langsung tampil di <strong class="text-white">Perempat Final (26–27 Jan 2027 • AWAY)</strong> menunggu pemenang babak 12 besar <strong class="text-white">Kendal Tornado FC vs Java United FC</strong> (12–13 Jan 2027).
+            </p>
+            <button onclick="goToLeagueCupBracket()" class="w-full py-1.5 px-3 rounded-lg bg-white/10 hover:bg-white/15 active:scale-98 border border-white/15 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all">
+              <span>Lihat Bagan Lengkap 8 Besar Piala Liga</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+        `;
+      }
+
       if (filtered.length === 0) {
-        container.innerHTML = `
+        container.innerHTML = leagueCupBanner + `
           <div class="p-6 text-center text-slate-500 text-xs bg-persib-card/30 rounded-xl border border-slate-800/60">
             Belum ada jadwal pertandingan untuk kategori ini.
           </div>
@@ -898,14 +1050,16 @@
         return;
       }
 
-      container.innerHTML = filtered.map(m => {
+      container.innerHTML = leagueCupBanner + filtered.map(m => {
         const comp = m.competition || '';
         let badgeBg = 'bg-white/10 text-white border-white/20';
         if (comp.includes('ACL')) {
           badgeBg = 'bg-blue-900/40 text-blue-300 border-blue-700/40';
         } else if (comp.includes('Shopee') || comp.includes('ASEAN')) {
           badgeBg = 'bg-emerald-950/40 text-emerald-300 border-emerald-700/40';
-        } else if (comp.includes('League Cup') || comp.includes('Piala')) {
+        } else if (comp.includes('Piala Presiden')) {
+          badgeBg = 'bg-slate-800/80 text-slate-300 border-slate-700/60';
+        } else if (comp.includes('League Cup') || comp.includes('Piala Liga')) {
           badgeBg = 'bg-purple-950/40 text-purple-300 border-purple-700/40';
         }
 
@@ -918,11 +1072,11 @@
         return `
           <div class="bg-persib-card/60 hover:bg-persib-card/80 transition-all rounded-xl p-3 border border-slate-800/80 flex flex-col gap-2">
             <!-- Header baris -->
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg}">
+            <div class="flex items-center justify-between text-[11px] gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg} truncate">
                 ${m.competition}${stageStr} ${m.status === 'FINISHED' ? '<span class="text-emerald-400 font-bold ml-1">(FT)</span>' : ''}
               </span>
-              <span class="text-white font-bold">${m.date} • ${m.time_wib}</span>
+              <span class="text-white font-bold shrink-0">${m.date} • ${m.time_wib}</span>
             </div>
 
             <!-- Lawan & Tim dengan Logo Resmi (TANPA TULISAN HOME/AWAY) -->
@@ -941,13 +1095,13 @@
               </div>
             </div>
 
-            <!-- Footer: Venue & Badge Siaran TV (Merah) / Streaming (Biru Link) -->
-            <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400">
-              <span class="truncate max-w-[200px] flex items-center gap-1">
+            <!-- Footer: Venue & Badge Siaran TV / Streaming / YouTube -->
+            <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400 gap-2">
+              <span class="truncate min-w-0 flex items-center gap-1">
                 <i data-lucide="map-pin" class="w-3 h-3 text-slate-500 shrink-0"></i>
                 <span class="truncate">${m.venue}</span>
               </span>
-              <div class="flex items-center gap-1 shrink-0">
+              <div class="flex items-center justify-end gap-1 flex-wrap shrink-0">
                 ${renderBroadcastBadges(m.broadcasts)}
               </div>
             </div>
@@ -1091,6 +1245,18 @@
           `;
         }
 
+        let aclBadge = '';
+        if (p.acl_stats) {
+          const parts = [];
+          if (p.acl_stats.rating) parts.push(`★ ${p.acl_stats.rating}`);
+          if (p.acl_stats.goals > 0) parts.push(`⚽ ${p.acl_stats.goals} Gol`);
+          if (p.acl_stats.assists > 0) parts.push(`👟 ${p.acl_stats.assists} Ast`);
+          if (p.acl_stats.clean_sheets > 0) parts.push(`🛡️ ${p.acl_stats.clean_sheets} CS`);
+          if (parts.length > 0) {
+            aclBadge = `<span class="px-1.5 py-0.2 rounded bg-cyan-950/80 text-neon-cyan border border-cyan-400/30 text-[9px] font-bold tracking-tight shrink-0" title="Statistik Resmi AFC Champions League Two">${parts.join(' ')} <span class="text-[8px] text-slate-400">ACL</span></span>`;
+          }
+        }
+
         return `
           <div class="rounded-xl p-3 border ${borderCard} transition-all">
             <div class="flex items-center justify-between">
@@ -1107,17 +1273,18 @@
                   </span>
                 `}
                 <div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
                     <h3 class="font-bold text-xs text-white">${p.name}</h3>
                     ${isInjured ? '<span class="px-1.5 py-0.2 rounded bg-red-600/40 text-red-300 border border-red-500/30 text-[9px] font-bold">Cedera</span>' : ''}
                     ${isSuspended ? '<span class="px-1.5 py-0.2 rounded bg-slate-800 text-slate-200 border border-slate-600/50 text-[9px] font-bold">Sanksi</span>' : ''}
+                    ${aclBadge}
                   </div>
                   <p class="text-[10px] text-slate-400">${p.position} • ${p.nation}</p>
                 </div>
               </div>
 
               <!-- Nilai Pasar & Statistik Ringkas -->
-              <div class="text-right">
+              <div class="text-right shrink-0 pl-2">
                 <span class="text-xs font-bold text-persib-gold">${p.market_value}</span>
                 <p class="text-[9px] text-slate-400">${p.stat}</p>
               </div>
@@ -1283,6 +1450,69 @@
 
       // 4. Update Keterangan Skenario Lolos/Juara Secara Dinamis
       renderScenarios();
+
+      // 5. Render Statistik Pemain di ACL 2
+      renderAclPlayerStats();
+
+      // 6. Render Bagan Perempat Final Piala Liga (I.League Cup)
+      renderLeagueCupBracket();
+    }
+
+    // Render Bagan Fase Gugur Piala Liga (I.League Cup 2026/27)
+    function renderLeagueCupBracket() {
+      const container = document.getElementById('leaguecup-bracket-container');
+      const lc = currentData && currentData.standings && currentData.standings.league_cup;
+      if (!container || !lc) return;
+
+      const subEl = document.getElementById('sub-leaguecup');
+      if (subEl && lc.persib_status) {
+        subEl.innerText = 'Bye 8 Besar';
+      }
+
+      container.innerHTML = (lc.brackets || []).map(br => `
+        <div class="rounded-xl p-2.5 border ${br.is_persib_path ? 'bg-blue-950/40 border-cyan-400/40' : 'bg-slate-900/60 border-slate-800/80'} space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase tracking-wider ${br.is_persib_path ? 'text-cyan-300' : 'text-slate-400'}">
+              ${br.name}
+            </span>
+            ${br.is_persib_path ? '<span class="px-1.5 py-0.2 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[8px] font-bold">JALUR PERSIB</span>' : ''}
+          </div>
+          <div class="space-y-1.5">
+            ${(br.matches || []).map(m => `
+              <div class="p-2 rounded-lg border ${m.is_persib ? 'bg-persib-blue/25 border-cyan-400/50 shadow-sm' : 'bg-slate-950/60 border-slate-800/70'}">
+                <div class="flex items-center justify-between text-[9px] mb-1">
+                  <span class="font-bold ${m.is_persib ? 'text-cyan-200' : 'text-slate-400'}">${m.code} • ${m.label}</span>
+                  <span class="text-slate-400 font-medium">${m.date}</span>
+                </div>
+                <div class="space-y-1 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold ${m.team_a.includes('Persib') ? 'text-white font-black' : 'text-slate-300'} truncate">${m.team_a}</span>
+                    <span class="text-[8px] text-slate-400 shrink-0">${m.team_a_note || ''}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+                    <span class="font-semibold ${m.team_b.includes('Persib') ? 'text-white font-black flex items-center gap-1.5' : 'text-slate-300'} truncate">
+                      ${m.team_b.includes('Persib') ? '<img src="assets/logos/persib.png" alt="Persib" class="w-3.5 h-3.5 object-contain shrink-0">' : ''}
+                      <span class="truncate">${m.team_b}</span>
+                    </span>
+                    <span class="text-[8px] ${m.team_b.includes('Persib') ? 'text-cyan-300 font-bold' : 'text-slate-400'} shrink-0">${m.team_b_note || ''}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      if (lc.scenario) {
+        const badgeEl = document.getElementById('sc-leaguecup-badge');
+        const sumEl = document.getElementById('sc-leaguecup-summary');
+        const actEl = document.getElementById('sc-leaguecup-action');
+        const scSubEl = document.getElementById('sc-leaguecup-sub');
+        if (badgeEl) badgeEl.innerText = lc.scenario.badge;
+        if (sumEl) sumEl.innerHTML = lc.scenario.summary;
+        if (actEl) actEl.innerText = lc.scenario.next_action;
+        if (scSubEl) scSubEl.innerText = lc.scenario.next_sub;
+      }
     }
 
     // Kalkulasi & Render Otomatis Skenario Lolos / Juara
@@ -1425,6 +1655,108 @@
           }
           if (shopeeSubEl) shopeeSubEl.innerText = "Wajib Maksimalkan Laga Sisa";
         }
+      }
+    }
+
+    // 5. Render Statistik & Rapor Pemain di ACL 2
+    function renderAclPlayerStats() {
+      const container = document.getElementById('acl-leaders-grid');
+      const allList = document.getElementById('acl-all-players-list');
+      const toggleBtn = document.getElementById('label-toggle-acl');
+      if (!container || !currentData || !currentData.acl_player_stats) return;
+
+      const stats = currentData.acl_player_stats;
+      const topRating = stats.top_ratings && stats.top_ratings[0];
+      const topScorer = stats.top_scorers && stats.top_scorers[0];
+      const topAssist = stats.top_assists && stats.top_assists[0];
+      const topGk = stats.top_goalkeepers && stats.top_goalkeepers[0];
+
+      container.innerHTML = `
+        <!-- 1. Top Rating -->
+        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+          ${topRating && topRating.photo_url ? `
+            <img src="${topRating.photo_url}" referrerpolicy="no-referrer" alt="${topRating.name}" class="w-9 h-9 rounded-lg object-cover border border-cyan-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>★</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0">★</span>'}
+          <div class="truncate">
+            <span class="text-[9px] text-slate-400 block leading-tight">Rating Tertinggi</span>
+            <span class="font-bold text-[11px] text-white truncate block leading-tight">${topRating ? topRating.name : '-'}</span>
+            <span class="text-[10px] text-amber-300 font-black leading-tight">★ ${topRating ? topRating.rating : '-'} <span class="text-[8px] text-slate-400 font-normal">(${topRating && topRating.rank ? '#' + topRating.rank + ' Asia' : ''})</span></span>
+          </div>
+        </div>
+
+        <!-- 2. Top Scorer -->
+        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+          ${topScorer && topScorer.photo_url ? `
+            <img src="${topScorer.photo_url}" referrerpolicy="no-referrer" alt="${topScorer.name}" class="w-9 h-9 rounded-lg object-cover border border-amber-500/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-amber-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>⚽</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-amber-900 font-bold text-xs flex items-center justify-center text-white shrink-0">⚽</span>'}
+          <div class="truncate">
+            <span class="text-[9px] text-slate-400 block leading-tight">Top Scorer</span>
+            <span class="font-bold text-[11px] text-white truncate block leading-tight">${topScorer ? topScorer.name : '-'}</span>
+            <span class="text-[10px] text-persib-gold font-black leading-tight">⚽ ${topScorer ? topScorer.goals : 0} Gol <span class="text-[8px] text-slate-400 font-normal">(${topScorer ? topScorer.matches : 0} laga)</span></span>
+          </div>
+        </div>
+
+        <!-- 3. Top Assist -->
+        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+          ${topAssist && topAssist.photo_url ? `
+            <img src="${topAssist.photo_url}" referrerpolicy="no-referrer" alt="${topAssist.name}" class="w-9 h-9 rounded-lg object-cover border border-blue-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>👟</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0">👟</span>'}
+          <div class="truncate">
+            <span class="text-[9px] text-slate-400 block leading-tight">Raja Assist</span>
+            <span class="font-bold text-[11px] text-white truncate block leading-tight">${topAssist ? topAssist.name : '-'}</span>
+            <span class="text-[10px] text-cyan-300 font-black leading-tight">👟 ${topAssist ? topAssist.assists : 0} Assist</span>
+          </div>
+        </div>
+
+        <!-- 4. Kiper Nirbobol -->
+        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+          ${topGk && topGk.photo_url ? `
+            <img src="${topGk.photo_url}" referrerpolicy="no-referrer" alt="${topGk.name}" class="w-9 h-9 rounded-lg object-cover border border-emerald-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>🛡️</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0">🛡️</span>'}
+          <div class="truncate">
+            <span class="text-[9px] text-slate-400 block leading-tight">Tembok Kokoh</span>
+            <span class="font-bold text-[11px] text-white truncate block leading-tight">${topGk ? topGk.name : '-'}</span>
+            <span class="text-[10px] text-emerald-300 font-black leading-tight">🛡️ ${topGk ? topGk.clean_sheets : 0} Nirbobol <span class="text-[8px] text-slate-400 font-normal">(#1 Asia)</span></span>
+          </div>
+        </div>
+      `;
+
+      if (allList && stats.top_ratings) {
+        if (toggleBtn) {
+          toggleBtn.innerText = `Lihat Rapor Lengkap ${stats.top_ratings.length} Pemain ACL 2`;
+        }
+        allList.innerHTML = stats.top_ratings.map((p, idx) => `
+          <div class="py-1.5 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 truncate">
+              <span class="text-[10px] w-4 text-slate-500 font-bold text-center shrink-0">${idx + 1}</span>
+              ${p.photo_url ? `
+                <img src="${p.photo_url}" referrerpolicy="no-referrer" alt="${p.name}" class="w-6 h-6 rounded-md object-cover border border-slate-700 shrink-0" onerror="this.style.display='none'" />
+              ` : ''}
+              <div class="truncate">
+                <span class="font-bold text-white text-[11px] truncate block leading-tight">${p.name}</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">${p.position} • ${p.matches} Laga (${p.minutes}')</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0 pl-2">
+              <span class="font-black text-amber-300 text-xs">★ ${p.rating}</span>
+              ${p.rank ? `<span class="text-[8px] text-slate-400 block">Rank #${p.rank}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleAclAllPlayers() {
+      const list = document.getElementById('acl-all-players-list');
+      const icon = document.getElementById('icon-toggle-acl');
+      if (!list) return;
+      const isHidden = list.classList.contains('hidden');
+      if (isHidden) {
+        list.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        list.classList.add('hidden');
+        if (icon) icon.classList.remove('rotate-180');
       }
     }
 

@@ -1,0 +1,14 @@
+# Jangan publish file lokal, desain mentah, atau skrip backend ke web publik
+scripts/
+Update-Data.command
+PANDUAN_DATA_OVERRIDE.md
+*.psd
+JDWL.png
+JDWL transparent.png
+Jadwal Persib.png
+Jadwal Persib Transparent.png
+assets/logos/logo_master.png
+assets/logos/wordmark_master.png
+data/template_squad_persib.csv
+data/transfermarkt_squad.json
+.DS_Store

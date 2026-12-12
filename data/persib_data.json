@@ -6,70 +6,71 @@
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-10-19T21:13:22+07:00",
-    "last_updated_formatted": "21:13:22 WIB",
+    "last_updated": "2026-12-12T09:44:12+07:00",
+    "last_updated_formatted": "09:44:12 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
-      "League Cup",
       "ACL 2",
-      "Shopee Cup"
+      "Shopee Cup",
+      "League Cup",
+      "Piala Presiden"
     ]
   },
   "recent_form": [
     {
       "result": "W",
-      "score": "1 - 2",
-      "opponent": "Persijap Jepara",
+      "score": "3 - 1",
+      "opponent": "FC Seoul",
+      "competition": "ACL 2"
+    },
+    {
+      "result": "L",
+      "score": "2 - 1",
+      "opponent": "Persita",
       "competition": "Super League"
     },
     {
       "result": "W",
-      "score": "1 - 3",
-      "opponent": "Port FC",
-      "competition": "Shopee Cup"
-    },
-    {
-      "result": "D",
-      "score": "2 - 2",
-      "opponent": "Dewa United FC",
-      "competition": "Super League"
-    },
-    {
-      "result": "W",
-      "score": "1 - 0",
+      "score": "0 - 1",
       "opponent": "Viettel",
       "competition": "ACL 2"
     },
     {
       "result": "W",
-      "score": "1 - 0",
-      "opponent": "Persik",
+      "score": "1 - 3",
+      "opponent": "Persebaya Surabaya",
       "competition": "Super League"
+    },
+    {
+      "result": "L",
+      "score": "3 - 0",
+      "opponent": "Lion City Sailors FC",
+      "competition": "Shopee Cup"
     }
   ],
   "next_match": {
-    "id": "match-next-6011881",
+    "id": "match-next-6011952",
     "competition": "Super League",
     "stage": null,
-    "is_home": null,
+    "is_home": true,
     "home_team": {
-      "name": "Madura United",
-      "short_name": "MADURA",
-      "id": 165199,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png"
-    },
-    "away_team": {
       "name": "Persib Bandung",
       "short_name": "PERSIB",
       "id": 165196,
       "logo": "assets/logos/persib.png"
     },
-    "kickoff_utc": "2026-10-22T12:00:00.000Z",
+    "away_team": {
+      "name": "PSS Sleman",
+      "short_name": "PSS",
+      "id": 585847,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png"
+    },
+    "kickoff_utc": "2026-12-14T12:00:00.000Z",
     "kickoff_wib": "19:00 WIB",
-    "date_formatted": "Kamis, 22 Oktober 2026",
-    "stadium": "Stadion Gelora Bangkalan, Madura",
-    "city": "Away",
+    "date_formatted": "Senin, 14 Desember 2026",
+    "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+    "city": "Bandung",
     "broadcasts": [
       {
         "channel": "Indosiar",
@@ -88,422 +89,6 @@
     "ticket_url": "https://persib.co.id/tickets"
   },
   "matches": [
-    {
-      "id": "m-6011881",
-      "competition": "Super League",
-      "stage": null,
-      "date": "22 Okt 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Madura United",
-      "away": "Persib Bandung",
-      "home_id": 165199,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Stadion Gelora Bangkalan, Madura",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011886",
-      "competition": "Super League",
-      "stage": null,
-      "date": "25 Okt 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Garudayaksa FC",
-      "away": "Persib Bandung",
-      "home_id": 1118023,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Stadion Pakansari, Bogor",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-1000021394",
-      "competition": "ACL 2",
-      "stage": "Fase Grup",
-      "date": "28 Okt 2026",
-      "time_wib": "19:15 WIB",
-      "home": "Persib Bandung",
-      "away": "Melbourne Victory",
-      "home_id": 165196,
-      "away_id": 6230,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011899",
-      "competition": "Super League",
-      "stage": null,
-      "date": "01 Nov 2026",
-      "time_wib": "15:30 WIB",
-      "home": "Persib Bandung",
-      "away": "Isenmulang Kalteng",
-      "home_id": 165196,
-      "away_id": 2132560,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6136072",
-      "competition": "ACL 2",
-      "stage": "Fase Grup",
-      "date": "04 Nov 2026",
-      "time_wib": "14:45 WIB",
-      "home": "Melbourne Victory",
-      "away": "Persib Bandung",
-      "home_id": 6230,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "AAMI Park, Melbourne, Australia",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011908",
-      "competition": "Super League",
-      "stage": null,
-      "date": "08 Nov 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Java United F.C.",
-      "away": "Persib Bandung",
-      "home_id": 1665351,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Stadion Maguwoharjo, Sleman",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-1000014450",
-      "competition": "Shopee Cup",
-      "stage": "Fase Grup",
-      "date": "19 Nov 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Persib Bandung",
-      "away": "Shan United",
-      "home_id": 165196,
-      "away_id": 911532,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/911532.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI / iNews",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011917",
-      "competition": "Super League",
-      "stage": null,
-      "date": "22 Nov 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Persib Bandung",
-      "away": "Bali United FC",
-      "home_id": 165196,
-      "away_id": 185751,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-1000021395",
-      "competition": "ACL 2",
-      "stage": "Fase Grup",
-      "date": "25 Nov 2026",
-      "time_wib": "19:15 WIB",
-      "home": "Persib Bandung",
-      "away": "FC Seoul",
-      "home_id": 165196,
-      "away_id": 92630,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011927",
-      "competition": "Super League",
-      "stage": null,
-      "date": "29 Nov 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Persita",
-      "away": "Persib Bandung",
-      "home_id": 165206,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Indomilk Arena, Tangerang",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6136074",
-      "competition": "ACL 2",
-      "stage": "Fase Grup",
-      "date": "02 Des 2026",
-      "time_wib": "17:00 WIB",
-      "home": "Viettel",
-      "away": "Persib Bandung",
-      "home_id": 743070,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/743070.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "My Dinh National Stadium, Hanoi, Vietnam",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-6011935",
-      "competition": "Super League",
-      "stage": null,
-      "date": "06 Des 2026",
-      "time_wib": "15:30 WIB",
-      "home": "Persebaya Surabaya",
-      "away": "Persib Bandung",
-      "home_id": 930525,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Stadion Gelora Bung Tomo, Surabaya",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
-    {
-      "id": "m-1000014461",
-      "competition": "Shopee Cup",
-      "stage": "Fase Grup",
-      "date": "10 Des 2026",
-      "time_wib": "18:30 WIB",
-      "home": "Lion City Sailors FC",
-      "away": "Persib Bandung",
-      "home_id": 67366,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Jalan Besar Stadium, Singapura",
-      "status": "UPCOMING",
-      "is_home": null,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "RCTI / iNews",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vision+",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.visionplus.id",
-          "label": "Live Streaming"
-        }
-      ]
-    },
     {
       "id": "m-6011952",
       "competition": "Super League",
@@ -565,6 +150,13 @@
           "is_stream": true,
           "url": "https://www.visionplus.id",
           "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
@@ -607,7 +199,7 @@
       "date": "23 Des 2026",
       "time_wib": "19:00 WIB",
       "home": "Persib Bandung",
-      "away": "Bhayangkara Presisi Indonesia FC",
+      "away": "Bhayangkara Presisi Lampung FC",
       "home_id": 165196,
       "away_id": 185749,
       "home_logo": "assets/logos/persib.png",
@@ -648,6 +240,926 @@
       "status": "UPCOMING",
       "is_home": true,
       "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6011981",
+      "competition": "Super League",
+      "stage": null,
+      "date": "14 Jan 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Borneo Samarinda",
+      "home_id": 165196,
+      "away_id": 585858,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6011982",
+      "competition": "Super League",
+      "stage": null,
+      "date": "18 Jan 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Dewa United FC",
+      "away": "Persib Bandung",
+      "home_id": 585860,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Pakansari, Bogor",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6011994",
+      "competition": "Super League",
+      "stage": null,
+      "date": "23 Jan 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Madura United",
+      "home_id": 165196,
+      "away_id": 165199,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012005",
+      "competition": "Super League",
+      "stage": null,
+      "date": "30 Jan 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Isenmulang Kalteng",
+      "away": "Persib Bandung",
+      "home_id": 2132560,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Tuah Pahoe, Palangka Raya",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012017",
+      "competition": "Super League",
+      "stage": null,
+      "date": "03 Feb 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Persijap Jepara",
+      "home_id": 165196,
+      "away_id": 165194,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012040",
+      "competition": "Super League",
+      "stage": null,
+      "date": "07 Feb 2027",
+      "time_wib": "15:30 WIB",
+      "home": "PSIM Yogyakarta",
+      "away": "Persib Bandung",
+      "home_id": 585850,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Mandala Krida, Yogyakarta",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012026",
+      "competition": "Super League",
+      "stage": null,
+      "date": "21 Feb 2027",
+      "time_wib": "20:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Java United F.C.",
+      "home_id": 165196,
+      "away_id": 1665351,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-1000014466",
+      "competition": "Shopee Cup",
+      "stage": "Fase Grup",
+      "date": "25 Feb 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Svay Rieng",
+      "away": "Persib Bandung",
+      "home_id": 542025,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/542025.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Morodok Techo National Stadium, Kamboja",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "RCTI / iNews",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-6012035",
+      "competition": "Super League",
+      "stage": null,
+      "date": "28 Feb 2027",
+      "time_wib": "20:30 WIB",
+      "home": "PSS Sleman",
+      "away": "Persib Bandung",
+      "home_id": 585847,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Maguwoharjo, Sleman",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-1000014467",
+      "competition": "Shopee Cup",
+      "stage": "Fase Grup",
+      "date": "04 Mar 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Công An Hà Nội",
+      "home_id": 165196,
+      "away_id": 614354,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/614354.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "RCTI / iNews",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-6012049",
+      "competition": "Super League",
+      "stage": null,
+      "date": "21 Mar 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Arema",
+      "home_id": 165196,
+      "away_id": 165200,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012058",
+      "competition": "Super League",
+      "stage": null,
+      "date": "03 Apr 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Bali United FC",
+      "away": "Persib Bandung",
+      "home_id": 185751,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Kapten I Wayan Dipta, Gianyar",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012066",
+      "competition": "Super League",
+      "stage": null,
+      "date": "11 Apr 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Persija Jakarta",
+      "home_id": 165196,
+      "away_id": 165191,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-ileaguecup-qf-2027",
+      "competition": "League Cup",
+      "stage": "Perempat Final • 1 Leg",
+      "date": "26–27 Jan 2027",
+      "time_wib": "TBA",
+      "home": "Pemenang Kendal Tornado / Java Utd",
+      "away": "Persib Bandung",
+      "home_id": null,
+      "away_id": 165196,
+      "home_logo": null,
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Kandang Pemenang Babak 12 Besar (AWAY)",
+      "status": "UPCOMING",
+      "is_home": false,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-1000014461",
+      "competition": "Shopee Cup",
+      "stage": "Fase Grup",
+      "date": "10 Des 2026",
+      "time_wib": "18:30 WIB",
+      "home": "Lion City Sailors FC",
+      "away": "Persib Bandung",
+      "home_id": 67366,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Jalan Besar Stadium, Singapura",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "3 - 0",
+      "broadcasts": [
+        {
+          "channel": "RCTI / iNews",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011935",
+      "competition": "Super League",
+      "stage": null,
+      "date": "06 Des 2026",
+      "time_wib": "15:30 WIB",
+      "home": "Persebaya Surabaya",
+      "away": "Persib Bandung",
+      "home_id": 930525,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Gelora Bung Tomo, Surabaya",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "1 - 3",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6136074",
+      "competition": "ACL 2",
+      "stage": "Fase Grup",
+      "date": "02 Des 2026",
+      "time_wib": "17:00 WIB",
+      "home": "Viettel",
+      "away": "Persib Bandung",
+      "home_id": 743070,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/743070.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "My Dinh National Stadium, Hanoi, Vietnam",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "0 - 1",
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011927",
+      "competition": "Super League",
+      "stage": null,
+      "date": "29 Nov 2026",
+      "time_wib": "15:30 WIB",
+      "home": "Persita",
+      "away": "Persib Bandung",
+      "home_id": 165206,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Indomilk Arena, Tangerang",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "2 - 1",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-1000021395",
+      "competition": "ACL 2",
+      "stage": "Fase Grup",
+      "date": "25 Nov 2026",
+      "time_wib": "19:15 WIB",
+      "home": "Persib Bandung",
+      "away": "FC Seoul",
+      "home_id": 165196,
+      "away_id": 92630,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "3 - 1",
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011917",
+      "competition": "Super League",
+      "stage": null,
+      "date": "22 Nov 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Bali United FC",
+      "home_id": 165196,
+      "away_id": 185751,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "2 - 1",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-1000014450",
+      "competition": "Shopee Cup",
+      "stage": "Fase Grup",
+      "date": "19 Nov 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Shan United",
+      "home_id": 165196,
+      "away_id": 911532,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/911532.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "6 - 0",
+      "broadcasts": [
+        {
+          "channel": "RCTI / iNews",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011908",
+      "competition": "Super League",
+      "stage": null,
+      "date": "08 Nov 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Java United F.C.",
+      "away": "Persib Bandung",
+      "home_id": 1665351,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Maguwoharjo, Sleman",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "2 - 1",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6136072",
+      "competition": "ACL 2",
+      "stage": "Fase Grup",
+      "date": "04 Nov 2026",
+      "time_wib": "14:45 WIB",
+      "home": "Melbourne Victory",
+      "away": "Persib Bandung",
+      "home_id": 6230,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "AAMI Park, Melbourne, Australia",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "1 - 2",
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011899",
+      "competition": "Super League",
+      "stage": null,
+      "date": "01 Nov 2026",
+      "time_wib": "15:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Isenmulang Kalteng",
+      "home_id": 165196,
+      "away_id": 2132560,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "4 - 0",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-1000021394",
+      "competition": "ACL 2",
+      "stage": "Fase Grup",
+      "date": "28 Okt 2026",
+      "time_wib": "19:15 WIB",
+      "home": "Persib Bandung",
+      "away": "Melbourne Victory",
+      "home_id": 165196,
+      "away_id": 6230,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "2 - 0",
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011886",
+      "competition": "Super League",
+      "stage": null,
+      "date": "25 Okt 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Garudayaksa FC",
+      "away": "Persib Bandung",
+      "home_id": 1118023,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Pakansari, Bogor",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "1 - 2",
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011881",
+      "competition": "Super League",
+      "stage": null,
+      "date": "22 Okt 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Madura United",
+      "away": "Persib Bandung",
+      "home_id": 165199,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Gelora Bangkalan, Madura",
+      "status": "FINISHED",
+      "is_home": null,
+      "score": "1 - 0",
       "broadcasts": [
         {
           "channel": "Indosiar",
@@ -725,6 +1237,13 @@
           "is_stream": true,
           "url": "https://www.visionplus.id",
           "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
@@ -789,6 +1308,13 @@
           "is_stream": true,
           "url": "https://www.visionplus.id",
           "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
@@ -853,6 +1379,13 @@
           "is_stream": true,
           "url": "https://www.visionplus.id",
           "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
@@ -949,12 +1482,19 @@
           "is_stream": true,
           "url": "https://www.visionplus.id",
           "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
     {
       "id": "m-fin-5994168",
-      "competition": "League Cup",
+      "competition": "Piala Presiden",
       "stage": "Babak Gugur",
       "date": "06 Agu 2026",
       "time_wib": "20:00 WIB",
@@ -986,7 +1526,7 @@
     },
     {
       "id": "m-fin-5986221",
-      "competition": "League Cup",
+      "competition": "Piala Presiden",
       "stage": "Babak Gugur",
       "date": "04 Agu 2026",
       "time_wib": "15:30 WIB",
@@ -1018,7 +1558,7 @@
     },
     {
       "id": "m-fin-5964443",
-      "competition": "League Cup",
+      "competition": "Piala Presiden",
       "stage": "Fase Grup",
       "date": "31 Jul 2026",
       "time_wib": "19:30 WIB",
@@ -1050,7 +1590,7 @@
     },
     {
       "id": "m-fin-5964441",
-      "competition": "League Cup",
+      "competition": "Piala Presiden",
       "stage": "Fase Grup",
       "date": "28 Jul 2026",
       "time_wib": "19:30 WIB",
@@ -1082,7 +1622,7 @@
     },
     {
       "id": "m-fin-5964439",
-      "competition": "League Cup",
+      "competition": "Piala Presiden",
       "stage": "Fase Grup",
       "date": "25 Jul 2026",
       "time_wib": "19:30 WIB",
@@ -1117,17 +1657,17 @@
     "super_league": [
       {
         "rank": 1,
-        "team": "Persija Jakarta",
-        "id": 165191,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
-        "m": 5,
-        "w": 4,
-        "d": 0,
-        "l": 1,
-        "gf": 10,
-        "ga": 4,
-        "gd": "+6",
-        "pts": 12,
+        "team": "Persita",
+        "id": 165206,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+        "m": 13,
+        "w": 8,
+        "d": 3,
+        "l": 2,
+        "gf": 28,
+        "ga": 17,
+        "gd": "+11",
+        "pts": 27,
         "is_persib": false
       },
       {
@@ -1135,29 +1675,29 @@
         "team": "Dewa United FC",
         "id": 585860,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
-        "m": 5,
-        "w": 3,
-        "d": 2,
-        "l": 0,
-        "gf": 10,
-        "ga": 6,
-        "gd": "+4",
-        "pts": 11,
+        "m": 13,
+        "w": 8,
+        "d": 3,
+        "l": 2,
+        "gf": 23,
+        "ga": 14,
+        "gd": "+9",
+        "pts": 27,
         "is_persib": false
       },
       {
         "rank": 3,
-        "team": "Persita",
-        "id": 165206,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 5,
-        "w": 3,
+        "team": "Persija Jakarta",
+        "id": 165191,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
+        "m": 13,
+        "w": 8,
         "d": 2,
-        "l": 0,
-        "gf": 11,
-        "ga": 8,
-        "gd": "+3",
-        "pts": 11,
+        "l": 3,
+        "gf": 25,
+        "ga": 11,
+        "gd": "+14",
+        "pts": 26,
         "is_persib": false
       },
       {
@@ -1165,179 +1705,179 @@
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
-        "m": 5,
-        "w": 3,
-        "d": 1,
-        "l": 1,
-        "gf": 10,
-        "ga": 7,
-        "gd": "+3",
-        "pts": 10,
+        "m": 13,
+        "w": 7,
+        "d": 3,
+        "l": 3,
+        "gf": 21,
+        "ga": 14,
+        "gd": "+7",
+        "pts": 24,
         "is_persib": false
       },
       {
         "rank": 5,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 5,
-        "w": 3,
-        "d": 1,
-        "l": 1,
-        "gf": 9,
-        "ga": 6,
-        "gd": "+3",
-        "pts": 10,
-        "is_persib": true
-      },
-      {
-        "rank": 6,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 5,
-        "w": 3,
-        "d": 0,
-        "l": 2,
-        "gf": 14,
-        "ga": 6,
-        "gd": "+8",
-        "pts": 9,
+        "m": 13,
+        "w": 7,
+        "d": 2,
+        "l": 4,
+        "gf": 32,
+        "ga": 14,
+        "gd": "+18",
+        "pts": 23,
         "is_persib": false
       },
       {
+        "rank": 6,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 12,
+        "w": 7,
+        "d": 1,
+        "l": 4,
+        "gf": 22,
+        "ga": 14,
+        "gd": "+8",
+        "pts": 22,
+        "is_persib": true
+      },
+      {
         "rank": 7,
-        "team": "Persebaya Surabaya",
-        "id": 930525,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 5,
-        "w": 2,
-        "d": 3,
-        "l": 0,
-        "gf": 6,
-        "ga": 4,
-        "gd": "+2",
-        "pts": 9,
+        "team": "Java United F.C.",
+        "id": 1665351,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
+        "m": 13,
+        "w": 6,
+        "d": 5,
+        "l": 2,
+        "gf": 21,
+        "ga": 14,
+        "gd": "+7",
+        "pts": 21,
         "is_persib": false
       },
       {
         "rank": 8,
-        "team": "Bhayangkara Presisi Indonesia FC",
+        "team": "Bhayangkara Presisi Lampung FC",
         "id": 185749,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 5,
-        "w": 1,
-        "d": 4,
-        "l": 0,
-        "gf": 10,
-        "ga": 8,
-        "gd": "+2",
-        "pts": 7,
+        "m": 13,
+        "w": 4,
+        "d": 7,
+        "l": 2,
+        "gf": 15,
+        "ga": 15,
+        "gd": "0",
+        "pts": 19,
         "is_persib": false
       },
       {
         "rank": 9,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 5,
-        "w": 2,
-        "d": 1,
-        "l": 2,
-        "gf": 5,
-        "ga": 3,
-        "gd": "+2",
-        "pts": 7,
+        "team": "Arema",
+        "id": 165200,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+        "m": 13,
+        "w": 5,
+        "d": 3,
+        "l": 5,
+        "gf": 25,
+        "ga": 25,
+        "gd": "0",
+        "pts": 18,
         "is_persib": false
       },
       {
         "rank": 10,
-        "team": "Arema",
-        "id": 165200,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 5,
-        "w": 1,
-        "d": 3,
-        "l": 1,
-        "gf": 11,
-        "ga": 9,
-        "gd": "+2",
-        "pts": 6,
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+        "m": 12,
+        "w": 5,
+        "d": 2,
+        "l": 5,
+        "gf": 15,
+        "ga": 15,
+        "gd": "0",
+        "pts": 17,
         "is_persib": false
       },
       {
         "rank": 11,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 5,
-        "w": 2,
-        "d": 0,
-        "l": 3,
-        "gf": 4,
-        "ga": 6,
-        "gd": "-2",
-        "pts": 6,
+        "team": "PSM Makassar",
+        "id": 165198,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
+        "m": 13,
+        "w": 3,
+        "d": 6,
+        "l": 4,
+        "gf": 14,
+        "ga": 20,
+        "gd": "-6",
+        "pts": 15,
         "is_persib": false
       },
       {
         "rank": 12,
-        "team": "Garudayaksa FC",
-        "id": 1118023,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
-        "m": 5,
-        "w": 1,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 13,
+        "w": 4,
         "d": 2,
-        "l": 2,
-        "gf": 6,
-        "ga": 7,
-        "gd": "-1",
-        "pts": 5,
+        "l": 7,
+        "gf": 18,
+        "ga": 23,
+        "gd": "-5",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 13,
-        "team": "Java United F.C.",
-        "id": 1665351,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 5,
-        "w": 2,
-        "d": 1,
-        "l": 2,
-        "gf": 8,
-        "ga": 8,
-        "gd": "0",
-        "pts": 5,
+        "team": "Persebaya Surabaya",
+        "id": 930525,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+        "m": 13,
+        "w": 3,
+        "d": 5,
+        "l": 5,
+        "gf": 12,
+        "ga": 16,
+        "gd": "-4",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 14,
-        "team": "PSM Makassar",
-        "id": 165198,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
-        "m": 5,
-        "w": 1,
+        "team": "Garudayaksa FC",
+        "id": 1118023,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
+        "m": 13,
+        "w": 4,
         "d": 2,
-        "l": 2,
-        "gf": 8,
-        "ga": 12,
-        "gd": "-4",
-        "pts": 5,
+        "l": 7,
+        "gf": 14,
+        "ga": 25,
+        "gd": "-11",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 15,
-        "team": "PSS Sleman",
-        "id": 585847,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 5,
-        "w": 1,
-        "d": 1,
-        "l": 3,
-        "gf": 7,
-        "ga": 9,
-        "gd": "-2",
-        "pts": 4,
+        "team": "Isenmulang Kalteng",
+        "id": 2132560,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+        "m": 13,
+        "w": 4,
+        "d": 3,
+        "l": 6,
+        "gf": 11,
+        "ga": 22,
+        "gd": "-11",
+        "pts": 13,
         "is_persib": false
       },
       {
@@ -1345,29 +1885,29 @@
         "team": "PSIM Yogyakarta",
         "id": 585850,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 5,
-        "w": 0,
-        "d": 1,
-        "l": 4,
-        "gf": 3,
-        "ga": 10,
+        "m": 13,
+        "w": 3,
+        "d": 3,
+        "l": 7,
+        "gf": 12,
+        "ga": 19,
         "gd": "-7",
-        "pts": 1,
+        "pts": 12,
         "is_persib": false
       },
       {
         "rank": 17,
-        "team": "Isenmulang Kalteng",
-        "id": 2132560,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
-        "m": 5,
-        "w": 1,
-        "d": 0,
-        "l": 4,
-        "gf": 2,
-        "ga": 11,
-        "gd": "-9",
-        "pts": 1,
+        "team": "PSS Sleman",
+        "id": 585847,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
+        "m": 13,
+        "w": 2,
+        "d": 2,
+        "l": 9,
+        "gf": 18,
+        "ga": 28,
+        "gd": "-10",
+        "pts": 8,
         "is_persib": false
       },
       {
@@ -1375,31 +1915,31 @@
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 5,
+        "m": 13,
         "w": 0,
-        "d": 0,
-        "l": 5,
-        "gf": 2,
-        "ga": 12,
-        "gd": "-10",
-        "pts": 0,
+        "d": 2,
+        "l": 11,
+        "gf": 8,
+        "ga": 28,
+        "gd": "-20",
+        "pts": 2,
         "is_persib": false
       }
     ],
     "liga1": [
       {
         "rank": 1,
-        "team": "Persija Jakarta",
-        "id": 165191,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
-        "m": 5,
-        "w": 4,
-        "d": 0,
-        "l": 1,
-        "gf": 10,
-        "ga": 4,
-        "gd": "+6",
-        "pts": 12,
+        "team": "Persita",
+        "id": 165206,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+        "m": 13,
+        "w": 8,
+        "d": 3,
+        "l": 2,
+        "gf": 28,
+        "ga": 17,
+        "gd": "+11",
+        "pts": 27,
         "is_persib": false
       },
       {
@@ -1407,29 +1947,29 @@
         "team": "Dewa United FC",
         "id": 585860,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
-        "m": 5,
-        "w": 3,
-        "d": 2,
-        "l": 0,
-        "gf": 10,
-        "ga": 6,
-        "gd": "+4",
-        "pts": 11,
+        "m": 13,
+        "w": 8,
+        "d": 3,
+        "l": 2,
+        "gf": 23,
+        "ga": 14,
+        "gd": "+9",
+        "pts": 27,
         "is_persib": false
       },
       {
         "rank": 3,
-        "team": "Persita",
-        "id": 165206,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 5,
-        "w": 3,
+        "team": "Persija Jakarta",
+        "id": 165191,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
+        "m": 13,
+        "w": 8,
         "d": 2,
-        "l": 0,
-        "gf": 11,
-        "ga": 8,
-        "gd": "+3",
-        "pts": 11,
+        "l": 3,
+        "gf": 25,
+        "ga": 11,
+        "gd": "+14",
+        "pts": 26,
         "is_persib": false
       },
       {
@@ -1437,179 +1977,179 @@
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
-        "m": 5,
-        "w": 3,
-        "d": 1,
-        "l": 1,
-        "gf": 10,
-        "ga": 7,
-        "gd": "+3",
-        "pts": 10,
+        "m": 13,
+        "w": 7,
+        "d": 3,
+        "l": 3,
+        "gf": 21,
+        "ga": 14,
+        "gd": "+7",
+        "pts": 24,
         "is_persib": false
       },
       {
         "rank": 5,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 5,
-        "w": 3,
-        "d": 1,
-        "l": 1,
-        "gf": 9,
-        "ga": 6,
-        "gd": "+3",
-        "pts": 10,
-        "is_persib": true
-      },
-      {
-        "rank": 6,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 5,
-        "w": 3,
-        "d": 0,
-        "l": 2,
-        "gf": 14,
-        "ga": 6,
-        "gd": "+8",
-        "pts": 9,
+        "m": 13,
+        "w": 7,
+        "d": 2,
+        "l": 4,
+        "gf": 32,
+        "ga": 14,
+        "gd": "+18",
+        "pts": 23,
         "is_persib": false
       },
       {
+        "rank": 6,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 12,
+        "w": 7,
+        "d": 1,
+        "l": 4,
+        "gf": 22,
+        "ga": 14,
+        "gd": "+8",
+        "pts": 22,
+        "is_persib": true
+      },
+      {
         "rank": 7,
-        "team": "Persebaya Surabaya",
-        "id": 930525,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 5,
-        "w": 2,
-        "d": 3,
-        "l": 0,
-        "gf": 6,
-        "ga": 4,
-        "gd": "+2",
-        "pts": 9,
+        "team": "Java United F.C.",
+        "id": 1665351,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
+        "m": 13,
+        "w": 6,
+        "d": 5,
+        "l": 2,
+        "gf": 21,
+        "ga": 14,
+        "gd": "+7",
+        "pts": 21,
         "is_persib": false
       },
       {
         "rank": 8,
-        "team": "Bhayangkara Presisi Indonesia FC",
+        "team": "Bhayangkara Presisi Lampung FC",
         "id": 185749,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 5,
-        "w": 1,
-        "d": 4,
-        "l": 0,
-        "gf": 10,
-        "ga": 8,
-        "gd": "+2",
-        "pts": 7,
+        "m": 13,
+        "w": 4,
+        "d": 7,
+        "l": 2,
+        "gf": 15,
+        "ga": 15,
+        "gd": "0",
+        "pts": 19,
         "is_persib": false
       },
       {
         "rank": 9,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 5,
-        "w": 2,
-        "d": 1,
-        "l": 2,
-        "gf": 5,
-        "ga": 3,
-        "gd": "+2",
-        "pts": 7,
+        "team": "Arema",
+        "id": 165200,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+        "m": 13,
+        "w": 5,
+        "d": 3,
+        "l": 5,
+        "gf": 25,
+        "ga": 25,
+        "gd": "0",
+        "pts": 18,
         "is_persib": false
       },
       {
         "rank": 10,
-        "team": "Arema",
-        "id": 165200,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 5,
-        "w": 1,
-        "d": 3,
-        "l": 1,
-        "gf": 11,
-        "ga": 9,
-        "gd": "+2",
-        "pts": 6,
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+        "m": 12,
+        "w": 5,
+        "d": 2,
+        "l": 5,
+        "gf": 15,
+        "ga": 15,
+        "gd": "0",
+        "pts": 17,
         "is_persib": false
       },
       {
         "rank": 11,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 5,
-        "w": 2,
-        "d": 0,
-        "l": 3,
-        "gf": 4,
-        "ga": 6,
-        "gd": "-2",
-        "pts": 6,
+        "team": "PSM Makassar",
+        "id": 165198,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
+        "m": 13,
+        "w": 3,
+        "d": 6,
+        "l": 4,
+        "gf": 14,
+        "ga": 20,
+        "gd": "-6",
+        "pts": 15,
         "is_persib": false
       },
       {
         "rank": 12,
-        "team": "Garudayaksa FC",
-        "id": 1118023,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
-        "m": 5,
-        "w": 1,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 13,
+        "w": 4,
         "d": 2,
-        "l": 2,
-        "gf": 6,
-        "ga": 7,
-        "gd": "-1",
-        "pts": 5,
+        "l": 7,
+        "gf": 18,
+        "ga": 23,
+        "gd": "-5",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 13,
-        "team": "Java United F.C.",
-        "id": 1665351,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 5,
-        "w": 2,
-        "d": 1,
-        "l": 2,
-        "gf": 8,
-        "ga": 8,
-        "gd": "0",
-        "pts": 5,
+        "team": "Persebaya Surabaya",
+        "id": 930525,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+        "m": 13,
+        "w": 3,
+        "d": 5,
+        "l": 5,
+        "gf": 12,
+        "ga": 16,
+        "gd": "-4",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 14,
-        "team": "PSM Makassar",
-        "id": 165198,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
-        "m": 5,
-        "w": 1,
+        "team": "Garudayaksa FC",
+        "id": 1118023,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
+        "m": 13,
+        "w": 4,
         "d": 2,
-        "l": 2,
-        "gf": 8,
-        "ga": 12,
-        "gd": "-4",
-        "pts": 5,
+        "l": 7,
+        "gf": 14,
+        "ga": 25,
+        "gd": "-11",
+        "pts": 14,
         "is_persib": false
       },
       {
         "rank": 15,
-        "team": "PSS Sleman",
-        "id": 585847,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 5,
-        "w": 1,
-        "d": 1,
-        "l": 3,
-        "gf": 7,
-        "ga": 9,
-        "gd": "-2",
-        "pts": 4,
+        "team": "Isenmulang Kalteng",
+        "id": 2132560,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+        "m": 13,
+        "w": 4,
+        "d": 3,
+        "l": 6,
+        "gf": 11,
+        "ga": 22,
+        "gd": "-11",
+        "pts": 13,
         "is_persib": false
       },
       {
@@ -1617,29 +2157,29 @@
         "team": "PSIM Yogyakarta",
         "id": 585850,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 5,
-        "w": 0,
-        "d": 1,
-        "l": 4,
-        "gf": 3,
-        "ga": 10,
+        "m": 13,
+        "w": 3,
+        "d": 3,
+        "l": 7,
+        "gf": 12,
+        "ga": 19,
         "gd": "-7",
-        "pts": 1,
+        "pts": 12,
         "is_persib": false
       },
       {
         "rank": 17,
-        "team": "Isenmulang Kalteng",
-        "id": 2132560,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
-        "m": 5,
-        "w": 1,
-        "d": 0,
-        "l": 4,
-        "gf": 2,
-        "ga": 11,
-        "gd": "-9",
-        "pts": 1,
+        "team": "PSS Sleman",
+        "id": 585847,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
+        "m": 13,
+        "w": 2,
+        "d": 2,
+        "l": 9,
+        "gf": 18,
+        "ga": 28,
+        "gd": "-10",
+        "pts": 8,
         "is_persib": false
       },
       {
@@ -1647,14 +2187,14 @@
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 5,
+        "m": 13,
         "w": 0,
-        "d": 0,
-        "l": 5,
-        "gf": 2,
-        "ga": 12,
-        "gd": "-10",
-        "pts": 0,
+        "d": 2,
+        "l": 11,
+        "gf": 8,
+        "ga": 28,
+        "gd": "-20",
+        "pts": 2,
         "is_persib": false
       }
     ],
@@ -1664,59 +2204,59 @@
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
-        "m": 2,
-        "w": 2,
+        "m": 6,
+        "w": 6,
         "d": 0,
         "l": 0,
-        "gf": 2,
-        "ga": 0,
-        "gd": "+2",
-        "pts": 6,
+        "gf": 10,
+        "ga": 2,
+        "gd": "+8",
+        "pts": 18,
         "is_persib": true
       },
       {
         "rank": 2,
-        "team": "Melbourne Victory",
-        "id": 6230,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
-        "m": 2,
-        "w": 1,
+        "team": "FC Seoul",
+        "id": 92630,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+        "m": 6,
+        "w": 2,
         "d": 1,
-        "l": 0,
-        "gf": 4,
-        "ga": 1,
-        "gd": "+3",
-        "pts": 4,
+        "l": 3,
+        "gf": 11,
+        "ga": 9,
+        "gd": "+2",
+        "pts": 7,
         "is_persib": false
       },
       {
         "rank": 3,
-        "team": "Viettel",
-        "id": 743070,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/743070.png",
-        "m": 2,
-        "w": 0,
-        "d": 1,
-        "l": 1,
-        "gf": 1,
-        "ga": 2,
-        "gd": "-1",
-        "pts": 1,
+        "team": "Melbourne Victory",
+        "id": 6230,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6230.png",
+        "m": 6,
+        "w": 1,
+        "d": 3,
+        "l": 2,
+        "gf": 7,
+        "ga": 7,
+        "gd": "0",
+        "pts": 6,
         "is_persib": false
       },
       {
         "rank": 4,
-        "team": "FC Seoul",
-        "id": 92630,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
-        "m": 2,
+        "team": "Viettel",
+        "id": 743070,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/743070.png",
+        "m": 6,
         "w": 0,
-        "d": 0,
-        "l": 2,
-        "gf": 0,
-        "ga": 4,
-        "gd": "-4",
-        "pts": 0,
+        "d": 2,
+        "l": 4,
+        "gf": 1,
+        "ga": 11,
+        "gd": "-10",
+        "pts": 2,
         "is_persib": false
       }
     ],
@@ -1726,14 +2266,14 @@
         "team": "Johor Darul Ta'zim",
         "id": 165228,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165228.png",
-        "m": 1,
-        "w": 1,
+        "m": 3,
+        "w": 3,
         "d": 0,
         "l": 0,
-        "gf": 6,
-        "ga": 0,
-        "gd": "+6",
-        "pts": 3,
+        "gf": 14,
+        "ga": 1,
+        "gd": "+13",
+        "pts": 9,
         "is_persib": false
       },
       {
@@ -1741,14 +2281,14 @@
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
-        "m": 1,
-        "w": 1,
+        "m": 3,
+        "w": 2,
         "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 1,
-        "gd": "+2",
-        "pts": 3,
+        "l": 1,
+        "gf": 9,
+        "ga": 4,
+        "gd": "+5",
+        "pts": 6,
         "is_persib": true
       },
       {
@@ -1756,29 +2296,29 @@
         "team": "Công An Hà Nội",
         "id": 614354,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/614354.png",
-        "m": 1,
+        "m": 3,
         "w": 1,
-        "d": 0,
-        "l": 0,
-        "gf": 1,
-        "ga": 0,
-        "gd": "+1",
-        "pts": 3,
+        "d": 1,
+        "l": 1,
+        "gf": 3,
+        "ga": 4,
+        "gd": "-1",
+        "pts": 4,
         "is_persib": false
       },
       {
         "rank": 4,
-        "team": "Shan United",
-        "id": 911532,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/911532.png",
-        "m": 0,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 0,
-        "ga": 0,
-        "gd": "0",
-        "pts": 0,
+        "team": "Svay Rieng",
+        "id": 542025,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/542025.png",
+        "m": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "gf": 5,
+        "ga": 8,
+        "gd": "-3",
+        "pts": 4,
         "is_persib": false
       },
       {
@@ -1786,14 +2326,14 @@
         "team": "Lion City Sailors FC",
         "id": 67366,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
-        "m": 1,
-        "w": 0,
+        "m": 2,
+        "w": 1,
         "d": 0,
         "l": 1,
-        "gf": 0,
+        "gf": 3,
         "ga": 1,
-        "gd": "-1",
-        "pts": 0,
+        "gd": "+2",
+        "pts": 3,
         "is_persib": false
       },
       {
@@ -1801,52 +2341,125 @@
         "team": "Port FC",
         "id": 165255,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165255.png",
-        "m": 1,
+        "m": 2,
         "w": 0,
         "d": 0,
-        "l": 1,
-        "gf": 1,
-        "ga": 3,
-        "gd": "-2",
+        "l": 2,
+        "gf": 2,
+        "ga": 7,
+        "gd": "-5",
         "pts": 0,
         "is_persib": false
       },
       {
         "rank": 7,
-        "team": "Svay Rieng",
-        "id": 542025,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/542025.png",
-        "m": 1,
+        "team": "Shan United",
+        "id": 911532,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/911532.png",
+        "m": 2,
         "w": 0,
         "d": 0,
-        "l": 1,
+        "l": 2,
         "gf": 0,
-        "ga": 6,
-        "gd": "-6",
+        "ga": 11,
+        "gd": "-11",
         "pts": 0,
         "is_persib": false
       }
     ],
+    "league_cup": {
+      "title": "Piala Liga (I.League Cup 2026/27)",
+      "drawing_date": "10 Desember 2026",
+      "format": "Sistem Gugur (Single Match / 1 Leg)",
+      "persib_status": "Bye Langsung ke Perempat Final (8 Besar)",
+      "persib_match_status": "AWAY (Tandang)",
+      "schedule": {
+        "round_of_12": "12–13 Jan 2027",
+        "quarter_final": "26–27 Jan 2027",
+        "semi_final": "21 Apr 2027",
+        "final": "19 Mei 2027"
+      },
+      "brackets": [
+        {
+          "name": "Bagan 2 • Jalur Persib Bandung",
+          "is_persib_path": true,
+          "matches": [
+            {
+              "code": "QF 3",
+              "label": "Perempat Final • Laga Persib (AWAY)",
+              "date": "26–27 Jan 2027",
+              "is_persib": true,
+              "team_a": "Pemenang (Kendal Tornado FC vs Java United FC)",
+              "team_a_note": "Tuan Rumah • Babak 12 Besar (12–13 Jan)",
+              "team_b": "Persib Bandung",
+              "team_b_note": "Lolos Otomatis (Bye 8 Besar) • AWAY"
+            },
+            {
+              "code": "QF 4",
+              "label": "Perempat Final • Calon Lawan Semifinal",
+              "date": "26–27 Jan 2027",
+              "is_persib": false,
+              "team_a": "Pemenang (Persikad Depok vs Persik Kediri)",
+              "team_a_note": "Babak 12 Besar (12–13 Jan)",
+              "team_b": "Pemenang (Madura United vs Garudayaksa FC)",
+              "team_b_note": "Babak 12 Besar (12–13 Jan)"
+            }
+          ]
+        },
+        {
+          "name": "Bagan 1 • Jalur Borneo FC (Potensi Final)",
+          "is_persib_path": false,
+          "matches": [
+            {
+              "code": "QF 1",
+              "label": "Perempat Final",
+              "date": "26–27 Jan 2027",
+              "is_persib": false,
+              "team_a": "Borneo FC Samarinda",
+              "team_a_note": "Lolos Otomatis (Bye 8 Besar)",
+              "team_b": "Pemenang (PSM Makassar vs Bhayangkara Presisi)",
+              "team_b_note": "Babak 12 Besar (12–13 Jan)"
+            },
+            {
+              "code": "QF 2",
+              "label": "Perempat Final",
+              "date": "26–27 Jan 2027",
+              "is_persib": false,
+              "team_a": "Pemenang (Persija Jakarta vs Bali United FC)",
+              "team_a_note": "Babak 12 Besar (12–13 Jan)",
+              "team_b": "Pemenang (Arema FC vs Dewa United)",
+              "team_b_note": "Babak 12 Besar (12–13 Jan)"
+            }
+          ]
+        }
+      ],
+      "scenario": {
+        "badge": "Bye Langsung 8 Besar",
+        "summary": "Sesuai hasil drawing 10 Desember 2026, <strong class=\"text-white\">Persib Bandung</strong> (bersama Borneo FC) mendapat <em>bye</em> otomatis ke <strong class=\"text-persib-gold\">Perempat Final (8 Besar)</strong> karena agenda kompetisi internasional. Persib akan bertanding <strong class=\"text-white\">AWAY</strong> pada <strong class=\"text-white\">26–27 Januari 2027</strong> menghadapi pemenang duel 12 besar antara <strong>Kendal Tornado FC vs Java United FC</strong>. Karena terpisah bagan, terbuka peluang duel klasik <strong>Persib vs Persija di Final (19 Mei 2027)</strong>!",
+        "next_action": "Perempat Final: 26–27 Jan 2027 (Single Match)",
+        "next_sub": "Menang ➔ Semifinal (21 Apr 2027)"
+      }
+    },
     "scenarios": {
       "super_league": {
         "title": "Skenario Dinamis Juara",
         "badge": "Posisi Mengejar Puncak",
-        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 2 poin dari Persija Jakarta di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Persija Jakarta lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Jumlah pertandingan Persib dan Persija Jakarta sudah seimbang, sehingga setiap poin yang hilang akan langsung memperlebar jarak.",
-        "next_action": "Laga Terdekat: vs Madura United (22 Okt)",
-        "next_sub": "Wajib 3 Poin Demi Terus Menekan Rival"
+        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 5 poin dari Persita di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Persita lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>1 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
+        "next_action": "Laga Terdekat: vs PSS Sleman (14 Des)",
+        "next_sub": "Menang ➔ Pangkas Jarak Riil ke Puncak"
       },
       "acl_two": {
         "title": "Skenario Lolos 16 Besar",
         "badge": "Pegang Kendali Penuh (Puncak Grup)",
-        "summary": "Persib memimpin klasemen Grup E dengan modal 6 poin sempurna dari 2 laga. <strong>Skenario paling aman dan mutlak</strong> bagi Persib untuk mengunci tiket ke Babak 16 Besar tanpa bergantung pada hasil klub lain adalah <strong>mengumpulkan minimal 7 poin tambahan (mencapai total 13 poin)</strong> dari 4 laga tersisa — setara dengan <strong>2 kemenangan dan 1 hasil seri</strong>. Laga home terdekat kontra pesaing terdekat (vs Melbourne Victory (28 Okt)) akan menjadi kunci percepatan tiket kelolosan.",
-        "next_action": "Laga Terdekat: vs Melbourne Victory (28 Okt)",
+        "summary": "Persib telah mengumpulkan 18 poin dan secara resmi <strong>mengunci tiket Babak 16 Besar</strong>!",
+        "next_action": "Laga Terdekat: Laga Mendatang",
         "next_sub": "Menang vs Rival Terdekat ➔ Tiket 16 Besar di Depan Mata"
       },
       "shopee_cup": {
         "title": "Skenario Lolos Semifinal",
         "badge": "Zona Lolos Semifinal",
-        "summary": "Hanya 2 tim teratas yang melaju ke Semifinal. Berkat kemenangan 3-1 atas Port FC, Persib mengantongi 3 poin dan keunggulan <em>head-to-head</em> di peringkat 2. Format Shopee Cup menggunakan sistem setengah kompetisi (<strong>total 5 pertandingan</strong>, menyisakan <strong>4 laga lagi</strong>). Skenario mandiri paling aman bagi Persib adalah <strong>meraih minimal 3 kemenangan lagi dari 4 laga tersisa</strong> (mencapai total 12 poin dari 15 poin maksimal) untuk menyegel tiket Semifinal tanpa bergantung hasil klub lain.",
-        "next_action": "Laga Terdekat: vs Shan United (19 Nov)",
+        "summary": "Hanya 2 tim teratas yang melaju ke Semifinal. Berkat kemenangan 3-1 atas Port FC, Persib mengantongi 3 poin dan keunggulan <em>head-to-head</em> di peringkat 2. Format Shopee Cup menggunakan sistem setengah kompetisi (<strong>total 5 pertandingan</strong>, menyisakan <strong>2 laga lagi</strong>). Skenario mandiri paling aman bagi Persib adalah <strong>meraih minimal 2 kemenangan lagi dari 2 laga tersisa</strong> (mencapai total 12 poin dari 15 poin maksimal) untuk menyegel tiket Semifinal tanpa bergantung hasil klub lain.",
+        "next_action": "Laga Terdekat: vs Johor Darul Ta'zim (17 Des)",
         "next_sub": "Pertahankan Posisi 2 Besar Grup B"
       }
     }
@@ -1861,7 +2474,17 @@
       "stat": "Kiper • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 8.05,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 3,
+        "saves": 5,
+        "matches": 4,
+        "minutes": 360,
+        "rank_rating": 6
+      }
     },
     {
       "number": 81,
@@ -1872,7 +2495,17 @@
       "stat": "Kiper • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1221253-1737430465.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": null,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 1,
+        "saves": 0,
+        "matches": 2,
+        "minutes": 180,
+        "rank_rating": null
+      }
     },
     {
       "number": 60,
@@ -1883,7 +2516,8 @@
       "stat": "Kiper • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1376683-1766335599.png",
-      "note": null
+      "note": null,
+      "acl_stats": null
     },
     {
       "number": 22,
@@ -1894,7 +2528,17 @@
       "stat": "Bek Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.46,
+        "goals": 0,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 5,
+        "minutes": 361,
+        "rank_rating": 41
+      }
     },
     {
       "number": 3,
@@ -1905,7 +2549,8 @@
       "stat": "Bek Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/341394-1691393324.png",
-      "note": null
+      "note": null,
+      "acl_stats": null
     },
     {
       "number": 48,
@@ -1916,7 +2561,17 @@
       "stat": "Bek Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/283585-1691671463.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.11,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 6,
+        "minutes": 423,
+        "rank_rating": 141
+      }
     },
     {
       "number": 4,
@@ -1927,7 +2582,17 @@
       "stat": "Bek Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.46,
+        "goals": 1,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 6,
+        "minutes": 484,
+        "rank_rating": 41
+      }
     },
     {
       "number": 2,
@@ -1938,7 +2603,17 @@
       "stat": "Bek Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/538057-1756360506.jpg",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.22,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 5,
+        "minutes": 450,
+        "rank_rating": 102
+      }
     },
     {
       "number": 6,
@@ -1949,7 +2624,17 @@
       "stat": "Bek Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.27,
+        "goals": 0,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 4,
+        "minutes": 360,
+        "rank_rating": 90
+      }
     },
     {
       "number": 5,
@@ -1960,7 +2645,17 @@
       "stat": "Bek Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/817899-1789636503.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 6.74,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 3,
+        "minutes": 225,
+        "rank_rating": 286
+      }
     },
     {
       "number": 33,
@@ -1969,11 +2664,18 @@
       "nation": "Indonesia",
       "market_value": "Rp 15,64 Miliar",
       "stat": "Gelandang Bertahan • Persib Bandung",
-      "status": "SUSPENDED",
+      "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
-      "note": {
-        "label": "Kartu Merah",
-        "detail": "Absen 1 Pertandingan Liga"
+      "note": null,
+      "acl_stats": {
+        "rating": 7.45,
+        "goals": 0,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 6,
+        "minutes": 362,
+        "rank_rating": 44
       }
     },
     {
@@ -1985,7 +2687,8 @@
       "stat": "Gelandang Bertahan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/354939-1737431261.png",
-      "note": null
+      "note": null,
+      "acl_stats": null
     },
     {
       "number": 17,
@@ -1999,6 +2702,16 @@
       "note": {
         "label": "Cedera Otot Betis",
         "detail": "Evaluasi Tim Medis"
+      },
+      "acl_stats": {
+        "rating": 7.05,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 4,
+        "minutes": 267,
+        "rank_rating": 159
       }
     },
     {
@@ -2010,7 +2723,17 @@
       "stat": "Gelandang Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 6.8,
+        "goals": 0,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 4,
+        "minutes": 180,
+        "rank_rating": 259
+      }
     },
     {
       "number": 18,
@@ -2021,7 +2744,17 @@
       "stat": "Gelandang Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/505890-1737431465.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.12,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 5,
+        "minutes": 349,
+        "rank_rating": 138
+      }
     },
     {
       "number": 19,
@@ -2032,7 +2765,8 @@
       "stat": "Gelandang Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1275384-1766335755.jpg",
-      "note": null
+      "note": null,
+      "acl_stats": null
     },
     {
       "number": 97,
@@ -2043,7 +2777,17 @@
       "stat": "Gelandang Serang • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.08,
+        "goals": 0,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 3,
+        "minutes": 163,
+        "rank_rating": 152
+      }
     },
     {
       "number": 8,
@@ -2054,7 +2798,17 @@
       "stat": "Gelandang Serang • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/265082-1789635946.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 6.57,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 3,
+        "minutes": 145,
+        "rank_rating": 362
+      }
     },
     {
       "number": 77,
@@ -2065,7 +2819,17 @@
       "stat": "Sayap Kiri • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/410854-1789636282.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.09,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 3,
+        "minutes": 164,
+        "rank_rating": 149
+      }
     },
     {
       "number": 9,
@@ -2076,7 +2840,17 @@
       "stat": "Sayap Kiri • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 6.97,
+        "goals": 2,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 4,
+        "minutes": 142,
+        "rank_rating": 192
+      }
     },
     {
       "number": 30,
@@ -2087,7 +2861,8 @@
       "stat": "Sayap Kiri • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1390915-1789636576.png",
-      "note": null
+      "note": null,
+      "acl_stats": null
     },
     {
       "number": 10,
@@ -2098,7 +2873,17 @@
       "stat": "Sayap Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.29,
+        "goals": 2,
+        "assists": 1,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 6,
+        "minutes": 290,
+        "rank_rating": 87
+      }
     },
     {
       "number": 7,
@@ -2109,7 +2894,17 @@
       "stat": "Sayap Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/662777-1737431497.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": null,
+        "goals": 1,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 2,
+        "minutes": 37,
+        "rank_rating": null
+      }
     },
     {
       "number": 13,
@@ -2123,7 +2918,8 @@
       "note": {
         "label": "Pemulihan Ligamen ACL Pasca Operasi",
         "detail": "November 2026"
-      }
+      },
+      "acl_stats": null
     },
     {
       "number": 40,
@@ -2134,7 +2930,17 @@
       "stat": "Sayap Kanan • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1156320-1737702071.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.16,
+        "goals": 0,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 3,
+        "minutes": 213,
+        "rank_rating": 126
+      }
     },
     {
       "number": 99,
@@ -2145,7 +2951,17 @@
       "stat": "Penyerang Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 7.11,
+        "goals": 3,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 5,
+        "minutes": 263,
+        "rank_rating": 143
+      }
     },
     {
       "number": 94,
@@ -2156,7 +2972,333 @@
       "stat": "Penyerang Tengah • Persib Bandung",
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
-      "note": null
+      "note": null,
+      "acl_stats": {
+        "rating": 6.78,
+        "goals": 1,
+        "assists": 0,
+        "clean_sheets": 0,
+        "saves": 0,
+        "matches": 4,
+        "minutes": 179,
+        "rank_rating": 270
+      }
     }
-  ]
+  ],
+  "acl_player_stats": {
+    "tournament": "AFC Champions League Two",
+    "season": "2026/2027",
+    "top_ratings": [
+      {
+        "name": "Teja Paku Alam",
+        "number": 14,
+        "position": "Kiper",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
+        "rating": 8.05,
+        "rank": 6,
+        "matches": 4,
+        "minutes": 360
+      },
+      {
+        "name": "Danijel Loncar",
+        "number": 22,
+        "position": "Bek Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
+        "rating": 7.46,
+        "rank": 41,
+        "matches": 5,
+        "minutes": 361
+      },
+      {
+        "name": "Júlio César",
+        "number": 4,
+        "position": "Bek Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
+        "rating": 7.46,
+        "rank": 41,
+        "matches": 6,
+        "minutes": 484
+      },
+      {
+        "name": "Thom Haye",
+        "number": 33,
+        "position": "Gelandang Bertahan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
+        "rating": 7.45,
+        "rank": 44,
+        "matches": 6,
+        "minutes": 362
+      },
+      {
+        "name": "Mariano Peralta",
+        "number": 10,
+        "position": "Sayap Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
+        "rating": 7.29,
+        "rank": 87,
+        "matches": 6,
+        "minutes": 290
+      },
+      {
+        "name": "Sandy Walsh",
+        "number": 6,
+        "position": "Bek Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
+        "rating": 7.27,
+        "rank": 90,
+        "matches": 4,
+        "minutes": 360
+      },
+      {
+        "name": "Eliano Reijnders",
+        "number": 2,
+        "position": "Bek Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/538057-1756360506.jpg",
+        "rating": 7.22,
+        "rank": 102,
+        "matches": 5,
+        "minutes": 450
+      },
+      {
+        "name": "Ikhwan Tanamal",
+        "number": 40,
+        "position": "Sayap Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1156320-1737702071.png",
+        "rating": 7.16,
+        "rank": 126,
+        "matches": 3,
+        "minutes": 213
+      },
+      {
+        "name": "Adam Alis",
+        "number": 18,
+        "position": "Gelandang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/505890-1737431465.png",
+        "rating": 7.12,
+        "rank": 138,
+        "matches": 5,
+        "minutes": 349
+      },
+      {
+        "name": "Patricio Matricardi",
+        "number": 48,
+        "position": "Bek Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/283585-1691671463.png",
+        "rating": 7.11,
+        "rank": 141,
+        "matches": 6,
+        "minutes": 423
+      },
+      {
+        "name": "Balsa Sekulic",
+        "number": 99,
+        "position": "Penyerang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
+        "rating": 7.11,
+        "rank": 143,
+        "matches": 5,
+        "minutes": 263
+      },
+      {
+        "name": "Ragnar Oratmangoen",
+        "number": 77,
+        "position": "Sayap Kiri",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/410854-1789636282.png",
+        "rating": 7.09,
+        "rank": 149,
+        "matches": 3,
+        "minutes": 164
+      },
+      {
+        "name": "Berguinho",
+        "number": 97,
+        "position": "Gelandang Serang",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
+        "rating": 7.08,
+        "rank": 152,
+        "matches": 3,
+        "minutes": 163
+      },
+      {
+        "name": "Gakuto Notsuda",
+        "number": 17,
+        "position": "Gelandang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/218277-1758466151.jpg",
+        "rating": 7.05,
+        "rank": 159,
+        "matches": 4,
+        "minutes": 267
+      },
+      {
+        "name": "Luka Menalo",
+        "number": 9,
+        "position": "Sayap Kiri",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
+        "rating": 6.97,
+        "rank": 192,
+        "matches": 4,
+        "minutes": 142
+      },
+      {
+        "name": "Marc Klok",
+        "number": 23,
+        "position": "Gelandang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
+        "rating": 6.8,
+        "rank": 259,
+        "matches": 4,
+        "minutes": 180
+      },
+      {
+        "name": "Uilliam",
+        "number": 94,
+        "position": "Penyerang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
+        "rating": 6.78,
+        "rank": 270,
+        "matches": 4,
+        "minutes": 179
+      },
+      {
+        "name": "Kakang Rudianto",
+        "number": 5,
+        "position": "Bek Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/817899-1789636503.png",
+        "rating": 6.74,
+        "rank": 286,
+        "matches": 3,
+        "minutes": 225
+      },
+      {
+        "name": "Luciano Guaycochea",
+        "number": 8,
+        "position": "Gelandang Serang",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/265082-1789635946.png",
+        "rating": 6.57,
+        "rank": 362,
+        "matches": 3,
+        "minutes": 145
+      }
+    ],
+    "top_scorers": [
+      {
+        "name": "Balsa Sekulic",
+        "number": 99,
+        "position": "Penyerang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
+        "goals": 3,
+        "matches": 5
+      },
+      {
+        "name": "Luka Menalo",
+        "number": 9,
+        "position": "Sayap Kiri",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
+        "goals": 2,
+        "matches": 4
+      },
+      {
+        "name": "Mariano Peralta",
+        "number": 10,
+        "position": "Sayap Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
+        "goals": 2,
+        "matches": 6
+      },
+      {
+        "name": "Júlio César",
+        "number": 4,
+        "position": "Bek Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
+        "goals": 1,
+        "matches": 6
+      },
+      {
+        "name": "Beckham Putra",
+        "number": 7,
+        "position": "Sayap Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/662777-1737431497.png",
+        "goals": 1,
+        "matches": 2
+      },
+      {
+        "name": "Uilliam",
+        "number": 94,
+        "position": "Penyerang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
+        "goals": 1,
+        "matches": 4
+      }
+    ],
+    "top_assists": [
+      {
+        "name": "Danijel Loncar",
+        "number": 22,
+        "position": "Bek Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
+        "assists": 1,
+        "matches": 5
+      },
+      {
+        "name": "Sandy Walsh",
+        "number": 6,
+        "position": "Bek Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
+        "assists": 1,
+        "matches": 4
+      },
+      {
+        "name": "Thom Haye",
+        "number": 33,
+        "position": "Gelandang Bertahan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
+        "assists": 1,
+        "matches": 6
+      },
+      {
+        "name": "Marc Klok",
+        "number": 23,
+        "position": "Gelandang Tengah",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
+        "assists": 1,
+        "matches": 4
+      },
+      {
+        "name": "Berguinho",
+        "number": 97,
+        "position": "Gelandang Serang",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
+        "assists": 1,
+        "matches": 3
+      },
+      {
+        "name": "Mariano Peralta",
+        "number": 10,
+        "position": "Sayap Kanan",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
+        "assists": 1,
+        "matches": 6
+      }
+    ],
+    "top_goalkeepers": [
+      {
+        "name": "Teja Paku Alam",
+        "number": 14,
+        "position": "Kiper",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
+        "clean_sheets": 3,
+        "saves": 5,
+        "matches": 4
+      },
+      {
+        "name": "Fitrah Maulana",
+        "number": 81,
+        "position": "Kiper",
+        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1221253-1737430465.png",
+        "clean_sheets": 1,
+        "saves": 0,
+        "matches": 2
+      }
+    ]
+  }
 }
