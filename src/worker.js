@@ -48,6 +48,33 @@ async function hmacSha256(keyBytes, dataBytes) {
   return new Uint8Array(sig);
 }
 
+function parseVapidPrivateJwk(rawInput) {
+  if (rawInput && typeof rawInput === 'object') {
+    return rawInput;
+  }
+  let raw = String(rawInput || '').trim();
+  // Jika terbungkus kutip ganda/tunggal atau ada teks di luar { ... }, ekstrak blok objek JSON-nya
+  const firstBrace = raw.indexOf('{');
+  const lastBrace = raw.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    raw = raw.slice(firstBrace, lastBrace + 1);
+  }
+  // Jika tanda kutip di dalam ter-escape ({\"kty\":\"EC\"...})
+  if (raw.includes('\\"')) {
+    raw = raw.replace(/\\"/g, '"');
+  }
+  try {
+    let parsed = JSON.parse(raw);
+    if (typeof parsed === 'string') {
+      parsed = JSON.parse(parsed);
+    }
+    return parsed;
+  } catch (e) {
+    const codes = String(rawInput || '').slice(0, 6).split('').map((c) => c.charCodeAt(0)).join(',');
+    throw new Error(`Format VAPID_PRIVATE_JWK tidak valid (${e.message}) [len=${String(rawInput || '').length}, c=${codes}]`);
+  }
+}
+
 // Buat VAPID JWT (RFC 8292) menggunakan Web Crypto ECDSA P-256
 async function createVapidAuthHeader(endpoint, env) {
   const origin = new URL(endpoint).origin;
@@ -63,17 +90,7 @@ async function createVapidAuthHeader(endpoint, env) {
   );
   const signingInput = `${header}.${claims}`;
 
-  let rawJwk = String(env.VAPID_PRIVATE_JWK || '').trim();
-  if (rawJwk.startsWith('"{') || rawJwk.startsWith("'{")) {
-    rawJwk = rawJwk.slice(1).trim();
-  }
-  if (rawJwk.endsWith('}"') || rawJwk.endsWith("}'")) {
-    rawJwk = rawJwk.slice(0, -1).trim();
-  }
-  let privateJwk = JSON.parse(rawJwk);
-  if (typeof privateJwk === 'string') {
-    privateJwk = JSON.parse(privateJwk);
-  }
+  const privateJwk = parseVapidPrivateJwk(env.VAPID_PRIVATE_JWK);
   const privateKey = await crypto.subtle.importKey(
     'jwk',
     privateJwk,
@@ -300,6 +317,7 @@ export default {
       const hasDb = Boolean(env.PUSH_DB);
       const hasVapid = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK);
       return jsonResponse({
+        ver: 'v2',
         configured: hasDb && hasVapid,
         hasDb,
         hasVapid,
