@@ -8,6 +8,13 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
+  "d1_databases": [
+    {
+      "binding": "PUSH_DB",
+      "database_name": "jadwalpersib-push",
+      "database_id": "dd3ccb96-2d56-47e3-8c47-bed8ed0133a5"
+    }
+  ],
   "triggers": {
     "crons": ["*/5 * * * *"]
   }
