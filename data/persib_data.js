@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-12T09:44:12+07:00",
-    "last_updated_formatted": "09:44:12 WIB",
+    "last_updated": "2026-12-12T19:34:17+07:00",
+    "last_updated_formatted": "19:34:17 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -1690,14 +1690,14 @@ window.PERSIB_DATA = {
         "team": "Persija Jakarta",
         "id": 165191,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
-        "m": 13,
+        "m": 14,
         "w": 8,
-        "d": 2,
+        "d": 3,
         "l": 3,
         "gf": 25,
         "ga": 11,
         "gd": "+14",
-        "pts": 26,
+        "pts": 27,
         "is_persib": false
       },
       {
@@ -1705,13 +1705,13 @@ window.PERSIB_DATA = {
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
-        "m": 13,
+        "m": 14,
         "w": 7,
         "d": 3,
-        "l": 3,
+        "l": 4,
         "gf": 21,
-        "ga": 14,
-        "gd": "+7",
+        "ga": 15,
+        "gd": "+6",
         "pts": 24,
         "is_persib": false
       },
@@ -1720,14 +1720,14 @@ window.PERSIB_DATA = {
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 13,
+        "m": 14,
         "w": 7,
-        "d": 2,
+        "d": 3,
         "l": 4,
         "gf": 32,
         "ga": 14,
         "gd": "+18",
-        "pts": 23,
+        "pts": 24,
         "is_persib": false
       },
       {
@@ -1807,6 +1807,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 11,
+        "team": "Isenmulang Kalteng",
+        "id": 2132560,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+        "m": 14,
+        "w": 5,
+        "d": 3,
+        "l": 6,
+        "gf": 12,
+        "ga": 22,
+        "gd": "-10",
+        "pts": 16,
+        "is_persib": false
+      },
+      {
+        "rank": 12,
         "team": "PSM Makassar",
         "id": 165198,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
@@ -1821,7 +1836,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 12,
+        "rank": 13,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -1836,7 +1851,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 13,
+        "rank": 14,
         "team": "Persebaya Surabaya",
         "id": 930525,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
@@ -1851,7 +1866,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 14,
+        "rank": 15,
         "team": "Garudayaksa FC",
         "id": 1118023,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
@@ -1863,21 +1878,6 @@ window.PERSIB_DATA = {
         "ga": 25,
         "gd": "-11",
         "pts": 14,
-        "is_persib": false
-      },
-      {
-        "rank": 15,
-        "team": "Isenmulang Kalteng",
-        "id": 2132560,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
-        "m": 13,
-        "w": 4,
-        "d": 3,
-        "l": 6,
-        "gf": 11,
-        "ga": 22,
-        "gd": "-11",
-        "pts": 13,
         "is_persib": false
       },
       {
@@ -1962,14 +1962,14 @@ window.PERSIB_DATA = {
         "team": "Persija Jakarta",
         "id": 165191,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
-        "m": 13,
+        "m": 14,
         "w": 8,
-        "d": 2,
+        "d": 3,
         "l": 3,
         "gf": 25,
         "ga": 11,
         "gd": "+14",
-        "pts": 26,
+        "pts": 27,
         "is_persib": false
       },
       {
@@ -1977,13 +1977,13 @@ window.PERSIB_DATA = {
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
-        "m": 13,
+        "m": 14,
         "w": 7,
         "d": 3,
-        "l": 3,
+        "l": 4,
         "gf": 21,
-        "ga": 14,
-        "gd": "+7",
+        "ga": 15,
+        "gd": "+6",
         "pts": 24,
         "is_persib": false
       },
@@ -1992,14 +1992,14 @@ window.PERSIB_DATA = {
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 13,
+        "m": 14,
         "w": 7,
-        "d": 2,
+        "d": 3,
         "l": 4,
         "gf": 32,
         "ga": 14,
         "gd": "+18",
-        "pts": 23,
+        "pts": 24,
         "is_persib": false
       },
       {
@@ -2079,6 +2079,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 11,
+        "team": "Isenmulang Kalteng",
+        "id": 2132560,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
+        "m": 14,
+        "w": 5,
+        "d": 3,
+        "l": 6,
+        "gf": 12,
+        "ga": 22,
+        "gd": "-10",
+        "pts": 16,
+        "is_persib": false
+      },
+      {
+        "rank": 12,
         "team": "PSM Makassar",
         "id": 165198,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
@@ -2093,7 +2108,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 12,
+        "rank": 13,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -2108,7 +2123,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 13,
+        "rank": 14,
         "team": "Persebaya Surabaya",
         "id": 930525,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
@@ -2123,7 +2138,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 14,
+        "rank": 15,
         "team": "Garudayaksa FC",
         "id": 1118023,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
@@ -2135,21 +2150,6 @@ window.PERSIB_DATA = {
         "ga": 25,
         "gd": "-11",
         "pts": 14,
-        "is_persib": false
-      },
-      {
-        "rank": 15,
-        "team": "Isenmulang Kalteng",
-        "id": 2132560,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
-        "m": 13,
-        "w": 4,
-        "d": 3,
-        "l": 6,
-        "gf": 11,
-        "ga": 22,
-        "gd": "-11",
-        "pts": 13,
         "is_persib": false
       },
       {
@@ -2475,6 +2475,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
       "note": null,
+      "tm_id": "474524",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 8.05,
         "goals": 0,
@@ -2496,6 +2499,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1221253-1737430465.png",
       "note": null,
+      "tm_id": "1221253",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": {
         "rating": null,
         "goals": 0,
@@ -2517,6 +2523,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1376683-1766335599.png",
       "note": null,
+      "tm_id": "1376683",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": null
     },
     {
@@ -2529,6 +2538,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
       "note": null,
+      "tm_id": "366287",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": {
         "rating": 7.46,
         "goals": 0,
@@ -2550,6 +2562,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/341394-1691393324.png",
       "note": null,
+      "tm_id": "341394",
+      "contract_until": "2027-06-30",
+      "contract_formatted": "30 Jun 2027",
       "acl_stats": null
     },
     {
@@ -2562,6 +2577,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/283585-1691671463.png",
       "note": null,
+      "tm_id": "283585",
+      "contract_until": "2028-06-30",
+      "contract_formatted": "30 Jun 2028",
       "acl_stats": {
         "rating": 7.11,
         "goals": 0,
@@ -2583,6 +2601,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
       "note": null,
+      "tm_id": "347019",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 7.46,
         "goals": 1,
@@ -2604,6 +2625,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/538057-1756360506.jpg",
       "note": null,
+      "tm_id": "538057",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 7.22,
         "goals": 0,
@@ -2625,6 +2649,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
       "note": null,
+      "tm_id": "187329",
+      "contract_until": "2029-06-30",
+      "contract_formatted": "30 Jun 2029",
       "acl_stats": {
         "rating": 7.27,
         "goals": 0,
@@ -2646,6 +2673,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/817899-1789636503.png",
       "note": null,
+      "tm_id": "817899",
+      "contract_until": "2029-06-30",
+      "contract_formatted": "30 Jun 2029",
       "acl_stats": {
         "rating": 6.74,
         "goals": 0,
@@ -2667,6 +2697,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
       "note": null,
+      "tm_id": "178219",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 7.45,
         "goals": 0,
@@ -2688,6 +2721,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/354939-1737431261.png",
       "note": null,
+      "tm_id": "354939",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": null
     },
     {
@@ -2703,6 +2739,9 @@ window.PERSIB_DATA = {
         "label": "Cedera Otot Betis",
         "detail": "Evaluasi Tim Medis"
       },
+      "tm_id": "218277",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": {
         "rating": 7.05,
         "goals": 0,
@@ -2724,6 +2763,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
       "note": null,
+      "tm_id": "272708",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 6.8,
         "goals": 0,
@@ -2745,6 +2787,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/505890-1737431465.png",
       "note": null,
+      "tm_id": "505890",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 7.12,
         "goals": 0,
@@ -2766,6 +2811,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1275384-1766335755.jpg",
       "note": null,
+      "tm_id": "1275384",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": null
     },
     {
@@ -2778,6 +2826,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
       "note": null,
+      "tm_id": "525617",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 7.08,
         "goals": 0,
@@ -2799,6 +2850,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/265082-1789635946.png",
       "note": null,
+      "tm_id": "265082",
+      "contract_until": "2027-05-31",
+      "contract_formatted": "31 Mei 2027",
       "acl_stats": {
         "rating": 6.57,
         "goals": 0,
@@ -2820,6 +2874,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/410854-1789636282.png",
       "note": null,
+      "tm_id": "410854",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": {
         "rating": 7.09,
         "goals": 0,
@@ -2841,6 +2898,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
       "note": null,
+      "tm_id": "316047",
+      "contract_until": "2027-06-30",
+      "contract_formatted": "30 Jun 2027",
       "acl_stats": {
         "rating": 6.97,
         "goals": 2,
@@ -2862,6 +2922,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1390915-1789636576.png",
       "note": null,
+      "tm_id": "1390915",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": null
     },
     {
@@ -2874,6 +2937,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
       "note": null,
+      "tm_id": "748602",
+      "contract_until": "2028-06-30",
+      "contract_formatted": "30 Jun 2028",
       "acl_stats": {
         "rating": 7.29,
         "goals": 2,
@@ -2895,6 +2961,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/662777-1737431497.png",
       "note": null,
+      "tm_id": "662777",
+      "contract_until": "2028-05-31",
+      "contract_formatted": "31 Mei 2028",
       "acl_stats": {
         "rating": null,
         "goals": 1,
@@ -2919,6 +2988,9 @@ window.PERSIB_DATA = {
         "label": "Pemulihan Ligamen ACL Pasca Operasi",
         "detail": "November 2026"
       },
+      "tm_id": "506019",
+      "contract_until": null,
+      "contract_formatted": null,
       "acl_stats": null
     },
     {
@@ -2931,6 +3003,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1156320-1737702071.png",
       "note": null,
+      "tm_id": "1156320",
+      "contract_until": "2028-05-31",
+      "contract_formatted": "31 Mei 2028",
       "acl_stats": {
         "rating": 7.16,
         "goals": 0,
@@ -2952,6 +3027,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
       "note": null,
+      "tm_id": "455594",
+      "contract_until": "2028-06-30",
+      "contract_formatted": "30 Jun 2028",
       "acl_stats": {
         "rating": 7.11,
         "goals": 3,
@@ -2973,6 +3051,9 @@ window.PERSIB_DATA = {
       "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
       "note": null,
+      "tm_id": "547009",
+      "contract_until": "2028-06-30",
+      "contract_formatted": "30 Jun 2028",
       "acl_stats": {
         "rating": 6.78,
         "goals": 1,

@@ -733,6 +733,38 @@ if File.exist?(TM_SQUAD_PATH)
   begin
     squad_players = JSON.parse(File.read(TM_SQUAD_PATH))
     puts "  ✅ Berhasil memuat #{squad_players.size} pemain resmi dengan nilai pasar Transfermarkt."
+
+    # Coba segarkan masa akhir kontrak langsung dari Transfermarkt API
+    tm_ids = squad_players.map { |p| p["tm_id"] || (p["photo_url"].to_s[/\/medium\/(\d+)-/, 1]) }.compact.uniq
+    if !tm_ids.empty?
+      begin
+        query = tm_ids.map { |id| "ids[]=#{id}" }.join("&")
+        tm_res = `curl -s -L --max-time 6 -A "#{user_agent}" "https://tmapi-alpha.transfermarkt.technology/players?#{query}"`
+        if tm_res.start_with?("{")
+          tm_json = JSON.parse(tm_res)
+          if tm_json["success"] && tm_json["data"].is_a?(Array)
+            tm_by_id = {}
+            tm_json["data"].each { |tp| tm_by_id[tp["id"].to_s] = tp }
+            refreshed_contracts = 0
+            squad_players.each do |p|
+              pid = (p["tm_id"] || p["photo_url"].to_s[/\/medium\/(\d+)-/, 1]).to_s
+              tp = tm_by_id[pid]
+              next unless tp
+              cu = tp.dig("attributes", "contractUntil")
+              if cu && cu =~ /\A(\d{4})-(\d{2})-(\d{2})\z/
+                y, mo, d = $1, $2.to_i, $3.to_i
+                p["contract_until"] = cu
+                p["contract_formatted"] = "#{d} #{ID_MONTHS_SHORT[mo]} #{y}"
+                refreshed_contracts += 1
+              end
+            end
+            puts "  ✅ Masa akhir kontrak Transfermarkt disegarkan live (#{refreshed_contracts} pemain)."
+          end
+        end
+      rescue => tm_err
+        # Tetap gunakan data kontrak tersimpan dari transfermarkt_squad.json
+      end
+    end
   rescue => e
     warn "  ⚠️ Gagal membaca data Transfermarkt: #{e.message}"
   end

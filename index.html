@@ -246,6 +246,22 @@
         </button>
       </div>
 
+      <!-- Pembagian Status Laga: Akan Datang vs Sudah Selesai -->
+      <div class="grid grid-cols-3 gap-1 p-1 bg-persib-navy/70 rounded-xl border border-slate-800/80 text-[11px]">
+        <button onclick="setMatchStatusFilter('UPCOMING')" id="status-btn-upcoming" class="py-1.5 px-2 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1.5 shadow-sm">
+          <span>Akan Datang</span>
+          <span id="count-upcoming" class="px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black">0</span>
+        </button>
+        <button onclick="setMatchStatusFilter('FINISHED')" id="status-btn-finished" class="py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
+          <span>Selesai</span>
+          <span id="count-finished" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
+        </button>
+        <button onclick="setMatchStatusFilter('ALL')" id="status-btn-all" class="py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
+          <span>Semua</span>
+          <span id="count-all" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
+        </button>
+      </div>
+
       <!-- Match Cards List -->
       <div class="space-y-2.5" id="matches-container">
         <!-- Diisi otomatis dari persib_data.json via JS -->
@@ -503,7 +519,7 @@
             <i data-lucide="users" class="w-3.5 h-3.5 text-persib-gold"></i>
             Skuad Persib Bandung
           </h2>
-          <p class="text-[10px] text-slate-400">Pelatih: Bojan Hodak • Status & Catatan Medis Terkini</p>
+          <p class="text-[10px] text-slate-400">Pelatih: Bojan Hodak • Nilai Pasar, Kontrak & Status Medis</p>
         </div>
         <span class="text-[10px] px-2 py-0.5 rounded-full bg-persib-card border border-blue-800/40 text-slate-300 font-semibold" id="squad-count">
           20 Pemain
@@ -1054,7 +1070,35 @@
       setInterval(update, 1000);
     }
 
-    // Filter Pertandingan Lintas 5 Kompetisi
+    // Filter Pertandingan Lintas 5 Kompetisi + Status (Akan Datang / Selesai / Semua)
+    let currentMatchStatus = 'UPCOMING'; // Default: tampilkan pertandingan akan datang dulu agar tidak membingungkan
+
+    function setMatchStatusFilter(status) {
+      currentMatchStatus = status;
+      updateMatchStatusUI();
+      renderMatches();
+    }
+
+    function updateMatchStatusUI() {
+      const map = [
+        { key: 'UPCOMING', btnId: 'status-btn-upcoming', countId: 'count-upcoming' },
+        { key: 'FINISHED', btnId: 'status-btn-finished', countId: 'count-finished' },
+        { key: 'ALL', btnId: 'status-btn-all', countId: 'count-all' }
+      ];
+      map.forEach(item => {
+        const btn = document.getElementById(item.btnId);
+        const cnt = document.getElementById(item.countId);
+        if (!btn) return;
+        if (currentMatchStatus === item.key) {
+          btn.className = "py-1.5 px-2 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1.5 shadow-sm";
+          if (cnt) cnt.className = "px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black";
+        } else {
+          btn.className = "py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5";
+          if (cnt) cnt.className = "px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold";
+        }
+      });
+    }
+
     function filterMatches(comp) {
       currentFilter = comp;
       ['all', 'superleague', 'acl', 'shopee', 'leaguecup', 'pialapresiden'].forEach(f => {
@@ -1077,7 +1121,32 @@
         activeEl.className = "px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0";
       }
 
+      // Smart UX: jika kompetisi yang dipilih semua laganya sudah selesai (misal Piala Presiden / ACL 2 fase grup),
+      // otomatis pindah ke tab "Selesai" agar pengguna langsung melihat hasil tanpa layar kosong.
+      if (currentData && currentData.matches) {
+        const compMatches = getMatchesByCompetition(currentData.matches, comp);
+        const upCount = compMatches.filter(m => m.status !== 'FINISHED').length;
+        const finCount = compMatches.filter(m => m.status === 'FINISHED').length;
+        if (currentMatchStatus === 'UPCOMING' && upCount === 0 && finCount > 0) {
+          currentMatchStatus = 'FINISHED';
+        } else if (currentMatchStatus === 'FINISHED' && finCount === 0 && upCount > 0) {
+          currentMatchStatus = 'UPCOMING';
+        }
+      }
+
+      updateMatchStatusUI();
       renderMatches();
+    }
+
+    function getMatchesByCompetition(matches, compFilter) {
+      return matches.filter(m => {
+        if (compFilter === 'ALL') return true;
+        if (compFilter === 'Super League') return m.competition === 'Super League' || m.competition === 'Liga 1';
+        if (compFilter === 'ACL 2') return m.competition === 'ACL 2' || m.competition === 'ACL Two';
+        if (compFilter === 'Shopee Cup') return m.competition === 'Shopee Cup' || m.competition === 'ASEAN Cup';
+        if (compFilter === 'League Cup') return m.competition === 'League Cup' || m.competition === 'Piala Liga';
+        return m.competition === compFilter;
+      });
     }
 
     // Helper membuat badge siaran di kartu jadwal
@@ -1120,24 +1189,112 @@
       }, 60);
     }
 
-    // Render Jadwal Pertandingan
+    // Helper membuat 1 kartu pertandingan (dibedakan visual Akan Datang vs Selesai)
+    function buildMatchCardHtml(m) {
+      const comp = m.competition || '';
+      const isFinished = m.status === 'FINISHED';
+      let badgeBg = 'bg-white/10 text-white border-white/20';
+      if (comp.includes('ACL')) {
+        badgeBg = 'bg-blue-900/40 text-blue-300 border-blue-700/40';
+      } else if (comp.includes('Shopee') || comp.includes('ASEAN')) {
+        badgeBg = 'bg-emerald-950/40 text-emerald-300 border-emerald-700/40';
+      } else if (comp.includes('Piala Presiden')) {
+        badgeBg = 'bg-slate-800/80 text-slate-300 border-slate-700/60';
+      } else if (comp.includes('League Cup') || comp.includes('Piala Liga')) {
+        badgeBg = 'bg-purple-950/40 text-purple-300 border-purple-700/40';
+      }
+
+      const isHome = m.is_home;
+      const isSuperLeague = comp.includes('Super League') || comp.includes('Liga 1');
+      const stageStr = (isSuperLeague || !m.stage || m.stage.toLowerCase().includes('lanjutan') || m.stage.toLowerCase().includes('pekan'))
+        ? ''
+        : ` • ${m.stage}`;
+
+      // Hitung badge hasil (M / S / K) untuk pertandingan selesai agar mudah dipindai
+      let resultPill = '';
+      if (isFinished && m.score && m.score.includes('-')) {
+        const parts = m.score.split('-').map(x => parseInt(x.trim(), 10));
+        if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+          const persibGoals = isHome ? parts[0] : parts[1];
+          const oppGoals = isHome ? parts[1] : parts[0];
+          if (persibGoals > oppGoals) {
+            resultPill = '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-black ml-1">MENANG</span>';
+          } else if (persibGoals < oppGoals) {
+            resultPill = '<span class="px-1.5 py-0.2 rounded bg-red-500/20 text-red-300 border border-red-500/30 text-[9px] font-black ml-1">KALAH</span>';
+          } else {
+            resultPill = '<span class="px-1.5 py-0.2 rounded bg-slate-700/70 text-slate-300 border border-slate-600/50 text-[9px] font-black ml-1">SERI</span>';
+          }
+        }
+      }
+
+      const cardClasses = isFinished
+        ? 'bg-slate-900/60 hover:bg-slate-900/80 border-slate-800/70'
+        : 'bg-persib-card/70 hover:bg-persib-card/90 border-blue-800/50 shadow-sm shadow-black/20';
+
+      return `
+        <div class="${cardClasses} transition-all rounded-xl p-3 border flex flex-col gap-2">
+          <!-- Header baris -->
+          <div class="flex items-center justify-between text-[11px] gap-2">
+            <div class="flex items-center min-w-0">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg} truncate">
+                ${m.competition}${stageStr}
+              </span>
+              ${isFinished ? resultPill : '<span class="px-1.5 py-0.2 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 text-[9px] font-bold ml-1 shrink-0">JADWAL</span>'}
+            </div>
+            <span class="${isFinished ? 'text-slate-400' : 'text-white'} font-bold shrink-0">${m.date} • ${isFinished ? 'FT' : m.time_wib}</span>
+          </div>
+
+          <!-- Lawan & Tim dengan Logo Resmi -->
+          <div class="flex items-center justify-between py-1 gap-2">
+            <div class="flex-1 min-w-0 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 leading-tight">
+              ${m.home_logo ? `<img src="${m.home_logo}" alt="${m.home}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
+              <span>${m.home}</span>
+            </div>
+            ${isFinished && m.score 
+              ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-800/90 text-white font-black text-xs border border-white/20 shadow-sm shrink-0">${m.score}</span>`
+              : `<span class="text-cyan-300/80 font-black text-xs px-2 shrink-0">VS</span>`
+            }
+            <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-tight">
+              <span>${m.away}</span>
+              ${m.away_logo ? `<img src="${m.away_logo}" alt="${m.away}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
+            </div>
+          </div>
+
+          <!-- Footer: Venue & Badge Siaran TV / Streaming / YouTube -->
+          <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400 gap-2">
+            <span class="truncate min-w-0 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3 h-3 text-slate-500 shrink-0"></i>
+              <span class="truncate">${m.venue}</span>
+            </span>
+            <div class="flex items-center justify-end gap-1 flex-wrap shrink-0">
+              ${isFinished ? '<span class="text-[9px] text-slate-500 font-semibold">Selesai</span>' : renderBroadcastBadges(m.broadcasts)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Jadwal Pertandingan (Terpisah Jelas: Akan Datang vs Selesai)
     function renderMatches() {
       const container = document.getElementById('matches-container');
       if (!container || !currentData || !currentData.matches) return;
 
-      const filtered = currentData.matches.filter(m => {
-        if (currentFilter === 'ALL') return true;
-        if (currentFilter === 'Super League') return m.competition === 'Super League' || m.competition === 'Liga 1';
-        if (currentFilter === 'ACL 2') return m.competition === 'ACL 2' || m.competition === 'ACL Two';
-        if (currentFilter === 'Shopee Cup') return m.competition === 'Shopee Cup' || m.competition === 'ASEAN Cup';
-        if (currentFilter === 'League Cup') return m.competition === 'League Cup' || m.competition === 'Piala Liga';
-        return m.competition === currentFilter;
-      });
+      const compFiltered = getMatchesByCompetition(currentData.matches, currentFilter);
+      const upcomingList = compFiltered.filter(m => m.status !== 'FINISHED');
+      const finishedList = compFiltered.filter(m => m.status === 'FINISHED');
+
+      // Update angka counter di sub-tab
+      const cUp = document.getElementById('count-upcoming');
+      const cFin = document.getElementById('count-finished');
+      const cAll = document.getElementById('count-all');
+      if (cUp) cUp.innerText = upcomingList.length;
+      if (cFin) cFin.innerText = finishedList.length;
+      if (cAll) cAll.innerText = compFiltered.length;
+      updateMatchStatusUI();
 
       // Banner khusus saat filter Piala Liga aktif (info Bye Perempat Final + pintasan ke bagan)
       let leagueCupBanner = '';
       if (currentFilter === 'League Cup' && currentData.standings && currentData.standings.league_cup) {
-        const lc = currentData.standings.league_cup;
         leagueCupBanner = `
           <div class="rounded-xl p-3 bg-gradient-to-br from-purple-950/60 via-persib-card/80 to-blue-950/60 border border-purple-500/40 flex flex-col gap-2 shadow-md">
             <div class="flex items-center justify-between gap-2">
@@ -1160,75 +1317,65 @@
         `;
       }
 
-      if (filtered.length === 0) {
-        container.innerHTML = leagueCupBanner + `
-          <div class="p-6 text-center text-slate-500 text-xs bg-persib-card/30 rounded-xl border border-slate-800/60">
-            Belum ada jadwal pertandingan untuk kategori ini.
-          </div>
-        `;
-        refreshIcons();
-        return;
+      let htmlParts = [];
+      if (leagueCupBanner) htmlParts.push(leagueCupBanner);
+
+      if (currentMatchStatus === 'UPCOMING') {
+        if (upcomingList.length === 0) {
+          htmlParts.push(`
+            <div class="p-6 text-center text-slate-400 text-xs bg-persib-card/30 rounded-xl border border-slate-800/60 space-y-2">
+              <p>Belum ada jadwal mendatang untuk kategori ini.</p>
+              ${finishedList.length > 0 ? `<button onclick="setMatchStatusFilter('FINISHED')" class="px-3 py-1.5 rounded-lg bg-cyan-400/15 border border-cyan-400/40 text-cyan-200 font-bold text-[11px]">Lihat ${finishedList.length} Laga yang Sudah Selesai →</button>` : ''}
+            </div>
+          `);
+        } else {
+          htmlParts.push(upcomingList.map(buildMatchCardHtml).join(''));
+        }
+      } else if (currentMatchStatus === 'FINISHED') {
+        if (finishedList.length === 0) {
+          htmlParts.push(`
+            <div class="p-6 text-center text-slate-400 text-xs bg-persib-card/30 rounded-xl border border-slate-800/60 space-y-2">
+              <p>Belum ada hasil pertandingan selesai untuk kategori ini.</p>
+              ${upcomingList.length > 0 ? `<button onclick="setMatchStatusFilter('UPCOMING')" class="px-3 py-1.5 rounded-lg bg-cyan-400/15 border border-cyan-400/40 text-cyan-200 font-bold text-[11px]">Lihat ${upcomingList.length} Jadwal Akan Datang →</button>` : ''}
+            </div>
+          `);
+        } else {
+          htmlParts.push(finishedList.map(buildMatchCardHtml).join(''));
+        }
+      } else {
+        // Mode "Semua": tampilkan dengan pembatas seksi yang tegas!
+        if (upcomingList.length > 0) {
+          htmlParts.push(`
+            <div class="flex items-center justify-between pt-1 pb-0.5 px-1">
+              <span class="text-[10px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Jadwal Akan Datang (${upcomingList.length})
+              </span>
+            </div>
+          `);
+          htmlParts.push(upcomingList.map(buildMatchCardHtml).join(''));
+        }
+        if (finishedList.length > 0) {
+          htmlParts.push(`
+            <div class="flex items-center justify-between pt-3 pb-0.5 px-1 border-t border-slate-800/80">
+              <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Hasil Pertandingan Selesai (${finishedList.length})
+              </span>
+            </div>
+          `);
+          htmlParts.push(finishedList.map(buildMatchCardHtml).join(''));
+        }
+        if (upcomingList.length === 0 && finishedList.length === 0) {
+          htmlParts.push(`
+            <div class="p-6 text-center text-slate-500 text-xs bg-persib-card/30 rounded-xl border border-slate-800/60">
+              Belum ada jadwal pertandingan untuk kategori ini.
+            </div>
+          `);
+        }
       }
 
-      container.innerHTML = leagueCupBanner + filtered.map(m => {
-        const comp = m.competition || '';
-        let badgeBg = 'bg-white/10 text-white border-white/20';
-        if (comp.includes('ACL')) {
-          badgeBg = 'bg-blue-900/40 text-blue-300 border-blue-700/40';
-        } else if (comp.includes('Shopee') || comp.includes('ASEAN')) {
-          badgeBg = 'bg-emerald-950/40 text-emerald-300 border-emerald-700/40';
-        } else if (comp.includes('Piala Presiden')) {
-          badgeBg = 'bg-slate-800/80 text-slate-300 border-slate-700/60';
-        } else if (comp.includes('League Cup') || comp.includes('Piala Liga')) {
-          badgeBg = 'bg-purple-950/40 text-purple-300 border-purple-700/40';
-        }
-
-        const isHome = m.is_home;
-        const isSuperLeague = comp.includes('Super League') || comp.includes('Liga 1');
-        const stageStr = (isSuperLeague || !m.stage || m.stage.toLowerCase().includes('lanjutan') || m.stage.toLowerCase().includes('pekan'))
-          ? ''
-          : ` • ${m.stage}`;
-
-        return `
-          <div class="bg-persib-card/60 hover:bg-persib-card/80 transition-all rounded-xl p-3 border border-slate-800/80 flex flex-col gap-2">
-            <!-- Header baris -->
-            <div class="flex items-center justify-between text-[11px] gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg} truncate">
-                ${m.competition}${stageStr} ${m.status === 'FINISHED' ? '<span class="text-emerald-400 font-bold ml-1">(FT)</span>' : ''}
-              </span>
-              <span class="text-white font-bold shrink-0">${m.date} • ${m.time_wib}</span>
-            </div>
-
-            <!-- Lawan & Tim dengan Logo Resmi (TANPA TULISAN HOME/AWAY) -->
-            <div class="flex items-center justify-between py-1 gap-2">
-              <div class="flex-1 min-w-0 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 leading-tight">
-                ${m.home_logo ? `<img src="${m.home_logo}" alt="${m.home}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
-                <span>${m.home}</span>
-              </div>
-              ${m.status === 'FINISHED' && m.score 
-                ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-800/90 text-white font-black text-xs border border-white/20 shadow-sm shrink-0">${m.score}</span>`
-                : `<span class="text-slate-500 font-black text-xs px-2 shrink-0">VS</span>`
-              }
-              <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-tight">
-                <span>${m.away}</span>
-                ${m.away_logo ? `<img src="${m.away_logo}" alt="${m.away}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
-              </div>
-            </div>
-
-            <!-- Footer: Venue & Badge Siaran TV / Streaming / YouTube -->
-            <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400 gap-2">
-              <span class="truncate min-w-0 flex items-center gap-1">
-                <i data-lucide="map-pin" class="w-3 h-3 text-slate-500 shrink-0"></i>
-                <span class="truncate">${m.venue}</span>
-              </span>
-              <div class="flex items-center justify-end gap-1 flex-wrap shrink-0">
-                ${renderBroadcastBadges(m.broadcasts)}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
+      container.innerHTML = htmlParts.join('');
       refreshIcons();
     }
 
@@ -1403,10 +1550,20 @@
                 </div>
               </div>
 
-              <!-- Nilai Pasar & Statistik Ringkas -->
+              <!-- Nilai Pasar & Masa Akhir Kontrak (Transfermarkt) -->
               <div class="text-right shrink-0 pl-2">
-                <span class="text-xs font-bold text-persib-gold">${p.market_value}</span>
-                <p class="text-[9px] text-slate-400">${p.stat}</p>
+                <span class="text-xs font-bold text-persib-gold block">${p.market_value}</span>
+                ${(() => {
+                  if (!p.contract_formatted) {
+                    return '<p class="text-[9px] text-slate-500 mt-0.5">Kontrak: -</p>';
+                  }
+                  let expiringSoon = false;
+                  if (p.contract_until) {
+                    const diffDays = (new Date(p.contract_until).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+                    expiringSoon = diffDays <= 210; // ≤ ~7 bulan (akhir musim berjalan)
+                  }
+                  return `<p class="text-[9px] ${expiringSoon ? 'text-cyan-300 font-semibold' : 'text-slate-400'} mt-0.5" title="Masa Akhir Kontrak (Transfermarkt)">Kontrak s/d ${p.contract_formatted}</p>`;
+                })()}
               </div>
             </div>
 
