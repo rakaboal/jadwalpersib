@@ -6,8 +6,8 @@
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-12T19:34:17+07:00",
-    "last_updated_formatted": "19:34:17 WIB",
+    "last_updated": "2026-12-12T19:45:46+07:00",
+    "last_updated_formatted": "19:45:46 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -335,6 +335,38 @@
       "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
       "status": "UPCOMING",
       "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-ileaguecup-qf-2027",
+      "competition": "League Cup",
+      "stage": "Perempat Final • 1 Leg",
+      "date": "26–27 Jan 2027",
+      "time_wib": "TBA",
+      "home": "Pemenang Kendal Tornado / Java Utd",
+      "away": "Persib Bandung",
+      "home_id": null,
+      "away_id": 165196,
+      "home_logo": null,
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Kandang Pemenang Babak 12 Besar (AWAY)",
+      "status": "UPCOMING",
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -687,20 +719,212 @@
       ]
     },
     {
-      "id": "m-ileaguecup-qf-2027",
-      "competition": "League Cup",
-      "stage": "Perempat Final • 1 Leg",
-      "date": "26–27 Jan 2027",
-      "time_wib": "TBA",
-      "home": "Pemenang Kendal Tornado / Java Utd",
+      "id": "m-6012080",
+      "competition": "Super League",
+      "stage": null,
+      "date": "18 Apr 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Borneo Samarinda",
       "away": "Persib Bandung",
-      "home_id": null,
+      "home_id": 585858,
       "away_id": 165196,
-      "home_logo": null,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
       "away_logo": "assets/logos/persib.png",
-      "venue": "Kandang Pemenang Babak 12 Besar (AWAY)",
+      "venue": "Stadion Segiri / Batakan, Samarinda",
       "status": "UPCOMING",
-      "is_home": false,
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012087",
+      "competition": "Super League",
+      "stage": null,
+      "date": "24 Apr 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Garudayaksa FC",
+      "home_id": 165196,
+      "away_id": 1118023,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012094",
+      "competition": "Super League",
+      "stage": null,
+      "date": "03 Mei 2027",
+      "time_wib": "19:00 WIB",
+      "home": "PSM Makassar",
+      "away": "Persib Bandung",
+      "home_id": 165198,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Gelora B.J. Habibie / Batakan",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012101",
+      "competition": "Super League",
+      "stage": null,
+      "date": "08 Mei 2027",
+      "time_wib": "15:30 WIB",
+      "home": "Persib Bandung",
+      "away": "Persebaya Surabaya",
+      "home_id": 165196,
+      "away_id": 930525,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012116",
+      "competition": "Super League",
+      "stage": null,
+      "date": "12 Mei 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persik",
+      "away": "Persib Bandung",
+      "home_id": 165197,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Brawijaya, Kediri",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012121",
+      "competition": "Super League",
+      "stage": null,
+      "date": "23 Mei 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Bhayangkara Presisi Lampung FC",
+      "away": "Persib Bandung",
+      "home_id": 185749,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Lawan",
+      "status": "UPCOMING",
+      "is_home": null,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-6012131",
+      "competition": "Super League",
+      "stage": null,
+      "date": "05 Jun 2027",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Persita",
+      "home_id": 165196,
+      "away_id": 165206,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
       "score": null,
       "broadcasts": [
         {

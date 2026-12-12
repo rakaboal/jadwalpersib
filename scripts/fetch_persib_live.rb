@@ -257,8 +257,9 @@ end
 
 matches_data = []
 
-# Masukkan 18 laga mendatang
-upcoming_fixtures.first(18).each_with_index do |f, idx|
+# Masukkan seluruh laga mendatang musim ini (lengkap 34 pekan Super League + kompetisi lain)
+upcoming_entries = []
+upcoming_fixtures.each_with_index do |f, idx|
   m_utc = f.dig("status", "utcTime")
   next unless m_utc
   m_utc_dt = DateTime.parse(m_utc)
@@ -291,48 +292,56 @@ upcoming_fixtures.first(18).each_with_index do |f, idx|
                   f.dig("tournament", "stage").to_s.empty? ? nil : f.dig("tournament", "stage")
                 end
 
-  matches_data << {
-    "id" => "m-#{f["id"] || (idx + 1)}",
-    "competition" => m_comp,
-    "stage" => stage_label,
-    "date" => date_str,
-    "time_wib" => m_time_wib,
-    "home" => m_home_name,
-    "away" => m_away_name,
-    "home_id" => m_home_id,
-    "away_id" => m_away_id,
-    "home_logo" => m_home_logo,
-    "away_logo" => m_away_logo,
-    "venue" => resolve_venue(m_is_home, m_opp_name),
-    "status" => "UPCOMING",
-    "is_home" => m_is_home,
-    "score" => nil,
-    "broadcasts" => resolve_broadcasts(m_comp)
+  upcoming_entries << {
+    "sort_utc" => m_utc,
+    "match" => {
+      "id" => "m-#{f["id"] || (idx + 1)}",
+      "competition" => m_comp,
+      "stage" => stage_label,
+      "date" => date_str,
+      "time_wib" => m_time_wib,
+      "home" => m_home_name,
+      "away" => m_away_name,
+      "home_id" => m_home_id,
+      "away_id" => m_away_id,
+      "home_logo" => m_home_logo,
+      "away_logo" => m_away_logo,
+      "venue" => resolve_venue(m_is_home, m_opp_name),
+      "status" => "UPCOMING",
+      "is_home" => m_is_home,
+      "score" => nil,
+      "broadcasts" => resolve_broadcasts(m_comp)
+    }
   }
 end
 
-# Tambahkan laga Perempat Final I.League Cup (Piala Liga) 2026/27 jika belum tersedia di FotMob
-has_upcoming_league_cup = matches_data.any? { |m| m["competition"] == "League Cup" && m["status"] == "UPCOMING" }
+# Tambahkan laga Perempat Final I.League Cup (Piala Liga) 2026/27 secara kronologis jika belum tersedia di FotMob
+has_upcoming_league_cup = upcoming_entries.any? { |e| e["match"]["competition"] == "League Cup" }
 unless has_upcoming_league_cup
-  matches_data << {
-    "id" => "m-ileaguecup-qf-2027",
-    "competition" => "League Cup",
-    "stage" => "Perempat Final • 1 Leg",
-    "date" => "26–27 Jan 2027",
-    "time_wib" => "TBA",
-    "home" => "Pemenang Kendal Tornado / Java Utd",
-    "away" => "Persib Bandung",
-    "home_id" => nil,
-    "away_id" => 165196,
-    "home_logo" => nil,
-    "away_logo" => "assets/logos/persib.png",
-    "venue" => "Kandang Pemenang Babak 12 Besar (AWAY)",
-    "status" => "UPCOMING",
-    "is_home" => false,
-    "score" => nil,
-    "broadcasts" => resolve_broadcasts("League Cup")
+  upcoming_entries << {
+    "sort_utc" => "2027-01-26T12:00:00.000Z",
+    "match" => {
+      "id" => "m-ileaguecup-qf-2027",
+      "competition" => "League Cup",
+      "stage" => "Perempat Final • 1 Leg",
+      "date" => "26–27 Jan 2027",
+      "time_wib" => "TBA",
+      "home" => "Pemenang Kendal Tornado / Java Utd",
+      "away" => "Persib Bandung",
+      "home_id" => nil,
+      "away_id" => 165196,
+      "home_logo" => nil,
+      "away_logo" => "assets/logos/persib.png",
+      "venue" => "Kandang Pemenang Babak 12 Besar (AWAY)",
+      "status" => "UPCOMING",
+      "is_home" => false,
+      "score" => nil,
+      "broadcasts" => resolve_broadcasts("League Cup")
+    }
   }
 end
+
+upcoming_entries.sort_by { |e| e["sort_utc"] }.each { |e| matches_data << e["match"] }
 
 # Masukkan juga laga selesai musim ini (agar tab Piala Liga & riwayat 4 kompetisi terisi)
 finished_fixtures.reverse.each_with_index do |f, idx|
