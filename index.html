@@ -470,7 +470,7 @@
           <p id="sc-leaguecup-summary" class="text-[11px] text-slate-300 leading-relaxed">
             Persib Bandung mendapat hak istimewa bye langsung ke Perempat Final (8 Besar) I.League Cup 2026/27.
           </p>
-          <div class="mt-0.5 pt-2 border-t border-purple-900/50 text-[10px] text-slate-400 flex items-center justify-between gap-2">
+          <div class="mt-0.5 pt-2 border-t border-purple-900/50 text-[10px] text-slate-400 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span id="sc-leaguecup-action">Perempat Final: 26–27 Jan 2027</span>
             <span id="sc-leaguecup-sub" class="text-cyan-300 font-semibold">Menang ➔ Semifinal</span>
           </div>
@@ -1081,16 +1081,16 @@
 
             <!-- Lawan & Tim dengan Logo Resmi (TANPA TULISAN HOME/AWAY) -->
             <div class="flex items-center justify-between py-1 gap-2">
-              <div class="flex-1 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 truncate">
+              <div class="flex-1 min-w-0 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 leading-tight">
                 ${m.home_logo ? `<img src="${m.home_logo}" alt="${m.home}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
-                <span class="truncate">${m.home}</span>
+                <span>${m.home}</span>
               </div>
               ${m.status === 'FINISHED' && m.score 
                 ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-800/90 text-white font-black text-xs border border-white/20 shadow-sm shrink-0">${m.score}</span>`
                 : `<span class="text-slate-500 font-black text-xs px-2 shrink-0">VS</span>`
               }
-              <div class="flex-1 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 truncate">
-                <span class="truncate">${m.away}</span>
+              <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-tight">
+                <span>${m.away}</span>
                 ${m.away_logo ? `<img src="${m.away_logo}" alt="${m.away}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
               </div>
             </div>
@@ -1471,30 +1471,36 @@
 
       container.innerHTML = (lc.brackets || []).map(br => `
         <div class="rounded-xl p-2.5 border ${br.is_persib_path ? 'bg-blue-950/40 border-cyan-400/40' : 'bg-slate-900/60 border-slate-800/80'} space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
             <span class="text-[10px] font-black uppercase tracking-wider ${br.is_persib_path ? 'text-cyan-300' : 'text-slate-400'}">
               ${br.name}
             </span>
-            ${br.is_persib_path ? '<span class="px-1.5 py-0.2 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[8px] font-bold">JALUR PERSIB</span>' : ''}
+            ${br.is_persib_path ? '<span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[8px] font-bold shrink-0">JALUR PERSIB</span>' : ''}
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-2">
             ${(br.matches || []).map(m => `
-              <div class="p-2 rounded-lg border ${m.is_persib ? 'bg-persib-blue/25 border-cyan-400/50 shadow-sm' : 'bg-slate-950/60 border-slate-800/70'}">
-                <div class="flex items-center justify-between text-[9px] mb-1">
+              <div class="p-2.5 rounded-lg border ${m.is_persib ? 'bg-persib-blue/25 border-cyan-400/50 shadow-sm' : 'bg-slate-950/60 border-slate-800/70'}">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[9px] mb-2">
                   <span class="font-bold ${m.is_persib ? 'text-cyan-200' : 'text-slate-400'}">${m.code} • ${m.label}</span>
-                  <span class="text-slate-400 font-medium">${m.date}</span>
+                  <span class="text-slate-400 font-medium shrink-0">${m.date}</span>
                 </div>
-                <div class="space-y-1 text-[11px]">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-semibold ${m.team_a.includes('Persib') ? 'text-white font-black' : 'text-slate-300'} truncate">${m.team_a}</span>
-                    <span class="text-[8px] text-slate-400 shrink-0">${m.team_a_note || ''}</span>
+                <div class="space-y-2 text-[11px]">
+                  <!-- Tim 1 -->
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-1.5 leading-snug">
+                      ${m.team_a.includes('Persib') ? '<img src="assets/logos/persib.png" alt="Persib" class="w-3.5 h-3.5 object-contain shrink-0">' : ''}
+                      <span class="${m.team_a.includes('Persib') ? 'text-white font-black' : 'font-semibold text-slate-200'}">${m.team_a}</span>
+                    </div>
+                    ${m.team_a_note ? `<span class="text-[9px] text-slate-400 leading-tight">${m.team_a_note}</span>` : ''}
                   </div>
-                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
-                    <span class="font-semibold ${m.team_b.includes('Persib') ? 'text-white font-black flex items-center gap-1.5' : 'text-slate-300'} truncate">
+
+                  <!-- Tim 2 -->
+                  <div class="flex flex-col gap-0.5 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-1.5 leading-snug">
                       ${m.team_b.includes('Persib') ? '<img src="assets/logos/persib.png" alt="Persib" class="w-3.5 h-3.5 object-contain shrink-0">' : ''}
-                      <span class="truncate">${m.team_b}</span>
-                    </span>
-                    <span class="text-[8px] ${m.team_b.includes('Persib') ? 'text-cyan-300 font-bold' : 'text-slate-400'} shrink-0">${m.team_b_note || ''}</span>
+                      <span class="${m.team_b.includes('Persib') ? 'text-white font-black' : 'font-semibold text-slate-200'}">${m.team_b}</span>
+                    </div>
+                    ${m.team_b_note ? `<span class="text-[9px] ${m.team_b.includes('Persib') ? 'text-cyan-300 font-semibold' : 'text-slate-400'} leading-tight">${m.team_b_note}</span>` : ''}
                   </div>
                 </div>
               </div>
