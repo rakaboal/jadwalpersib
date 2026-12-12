@@ -820,6 +820,17 @@
           </button>
 
           <p id="push-feedback-msg" class="hidden text-[10px] leading-relaxed text-center font-medium"></p>
+
+          <!-- Tombol Tes Khusus Device Admin (Hanya tampil jika aktifkan ?admin=bobotoh di device ini) -->
+          <div id="admin-push-test-box" class="hidden pt-2 border-t border-cyan-400/20 space-y-1.5">
+            <div class="flex items-center justify-between text-[9px] text-slate-400">
+              <span class="font-bold text-cyan-300 uppercase tracking-wider">Mode Admin (Khusus Device Ini)</span>
+              <button onclick="disableAdminMode()" class="text-slate-400 hover:text-white underline">Sembunyikan</button>
+            </div>
+            <button onclick="sendTestPushToSelf()" id="btn-test-push" class="w-full py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-cyan-400/35 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+              <span>🧪 Tes Kirim Notif Laga ke Device Ini</span>
+            </button>
+          </div>
         </div>
 
         <!-- 2. Alternatif Kalender HP (100% Jalan di Semua HP Tanpa Install) -->
@@ -2039,9 +2050,13 @@
       const toggleBtn = document.getElementById('btn-toggle-push');
       const toggleText = document.getElementById('btn-toggle-push-text');
       const iosGuide = document.getElementById('ios-pwa-guide');
+      const adminBox = document.getElementById('admin-push-test-box');
 
       if (iosGuide) {
         iosGuide.classList.toggle('hidden', !pushState.isIosNonPwa);
+      }
+      if (adminBox) {
+        adminBox.classList.toggle('hidden', !isAdminDevice());
       }
 
       const isActive = Boolean(pushState.subscription);
@@ -2083,7 +2098,73 @@
       }
     }
 
+    function isAdminDevice() {
+      try {
+        return localStorage.getItem('jp_admin_mode') === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function checkAdminQueryParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const val = params.get('admin');
+        if (val === 'bobotoh') {
+          localStorage.setItem('jp_admin_mode', '1');
+          params.delete('admin');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        } else if (val === '0') {
+          localStorage.removeItem('jp_admin_mode');
+          params.delete('admin');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch (_) {}
+    }
+
+    function disableAdminMode() {
+      try {
+        localStorage.removeItem('jp_admin_mode');
+      } catch (_) {}
+      updatePushUI();
+    }
+
+    async function sendTestPushToSelf() {
+      const btn = document.getElementById('btn-test-push');
+      if (!pushState.subscription) {
+        showPushFeedback('Klik "Aktifkan Notifikasi Otomatis" dulu di atas sebelum mengetes kirim notif.', true);
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Mengirim tes notifikasi...';
+      }
+      try {
+        const res = await fetch('/api/push/test-self', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(pushState.subscription.toJSON())
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showPushFeedback(`✅ Sukses (HTTP ${data.status})! Cek banner notifikasi di layar device Anda.`);
+        } else {
+          showPushFeedback(`❌ Gagal (HTTP ${data.status || res.status}): ${data.detail || data.error || 'Unknown error'}`, true);
+        }
+      } catch (err) {
+        showPushFeedback('❌ Error jaringan: ' + (err.message || err), true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>🧪 Tes Kirim Notif Laga ke Device Ini</span>';
+        }
+      }
+    }
+
     async function initPushReminder() {
+      checkAdminQueryParam();
       const ua = navigator.userAgent || '';
       const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;

@@ -159,10 +159,18 @@ async function sendPushNotification(subscription, payloadObj, env) {
     body
   });
 
+  let detail = '';
+  if (!response.ok) {
+    try {
+      detail = (await response.text()).slice(0, 300);
+    } catch (_) {}
+  }
+
   return {
     ok: response.ok,
     status: response.status,
-    gone: response.status === 404 || response.status === 410
+    gone: response.status === 404 || response.status === 410,
+    detail
   };
 }
 
@@ -363,6 +371,63 @@ export default {
         return jsonResponse({ ok: true });
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message }, 500);
+      }
+    }
+
+    // 3b. Tes Kirim Notifikasi Laga Khusus ke 1 Device Pemanggil (Anti-Spam, tidak broadcast ke D1)
+    if (url.pathname === '/api/push/test-self' && request.method === 'POST') {
+      if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_JWK) {
+        return jsonResponse({ ok: false, error: 'VAPID secrets belum terpasang.' }, 503);
+      }
+      try {
+        const body = await request.json();
+        const endpoint = body && body.endpoint;
+        const p256dh = body && body.keys && body.keys.p256dh;
+        const auth = body && body.keys && body.keys.auth;
+
+        if (!endpoint || !p256dh || !auth) {
+          return jsonResponse({ ok: false, error: 'Aktifkan notifikasi terlebih dahulu di perangkat ini.' }, 400);
+        }
+
+        // Ambil laga terdekat asli agar format tes sama persis dengan notif 1 jam sebelum kick-off
+        let payload = {
+          title: '🔥 1 Jam Lagi Kick-off! (Tes)',
+          body: 'Persib Bandung segera bertanding! Ini adalah simulasi notifikasi 1 jam sebelum kick-off.',
+          url: '/',
+          tag: `jadwalpersib-test-${Date.now()}`
+        };
+
+        try {
+          const dataRes = await env.ASSETS.fetch(new Request('https://assets.local/data/persib_data.json'));
+          if (dataRes.ok) {
+            const data = await dataRes.json();
+            const nm = data && data.next_match;
+            if (nm) {
+              const homeName = (nm.home_team && nm.home_team.name) || 'Persib Bandung';
+              const awayName = (nm.away_team && nm.away_team.name) || 'Lawan';
+              const comp = nm.competition || 'Persib Matchday';
+              const kickoffWib = nm.kickoff_wib || '';
+              const stadium = nm.stadium || '';
+              const channels = (nm.broadcasts || []).map((b) => b.channel).join(' / ');
+              payload = {
+                title: `🔥 1 Jam Lagi Kick-off! (${comp})`,
+                body: `${homeName} vs ${awayName} • ${kickoffWib}${stadium ? ` di ${stadium}` : ''}${channels ? ` | Live: ${channels}` : ''}`,
+                url: '/',
+                tag: `jadwalpersib-test-${Date.now()}`
+              };
+            }
+          }
+        } catch (_) {}
+
+        const res = await sendPushNotification({ endpoint, p256dh, auth }, payload, env);
+        return jsonResponse({
+          ok: res.ok,
+          status: res.status,
+          detail: res.detail || null,
+          payload
+        }, res.ok ? 200 : 502);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || 'Gagal mengirim tes notifikasi.' }, 500);
       }
     }
 
