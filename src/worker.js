@@ -63,7 +63,17 @@ async function createVapidAuthHeader(endpoint, env) {
   );
   const signingInput = `${header}.${claims}`;
 
-  const privateJwk = JSON.parse(env.VAPID_PRIVATE_JWK);
+  let rawJwk = String(env.VAPID_PRIVATE_JWK || '').trim();
+  if (rawJwk.startsWith('"{') || rawJwk.startsWith("'{")) {
+    rawJwk = rawJwk.slice(1).trim();
+  }
+  if (rawJwk.endsWith('}"') || rawJwk.endsWith("}'")) {
+    rawJwk = rawJwk.slice(0, -1).trim();
+  }
+  let privateJwk = JSON.parse(rawJwk);
+  if (typeof privateJwk === 'string') {
+    privateJwk = JSON.parse(privateJwk);
+  }
   const privateKey = await crypto.subtle.importKey(
     'jwk',
     privateJwk,
