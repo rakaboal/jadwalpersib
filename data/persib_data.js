@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-12T19:45:46+07:00",
-    "last_updated_formatted": "19:45:46 WIB",
+    "last_updated": "2026-12-16T13:19:11+07:00",
+    "last_updated_formatted": "13:19:11 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -18,12 +18,6 @@ window.PERSIB_DATA = {
     ]
   },
   "recent_form": [
-    {
-      "result": "W",
-      "score": "3 - 1",
-      "opponent": "FC Seoul",
-      "competition": "ACL 2"
-    },
     {
       "result": "L",
       "score": "2 - 1",
@@ -47,12 +41,18 @@ window.PERSIB_DATA = {
       "score": "3 - 0",
       "opponent": "Lion City Sailors FC",
       "competition": "Shopee Cup"
+    },
+    {
+      "result": "W",
+      "score": "4 - 2",
+      "opponent": "PSS Sleman",
+      "competition": "Super League"
     }
   ],
   "next_match": {
-    "id": "match-next-6011952",
-    "competition": "Super League",
-    "stage": null,
+    "id": "match-next-1000014464",
+    "competition": "Shopee Cup",
+    "stage": "Fase Grup",
     "is_home": true,
     "home_team": {
       "name": "Persib Bandung",
@@ -61,66 +61,41 @@ window.PERSIB_DATA = {
       "logo": "assets/logos/persib.png"
     },
     "away_team": {
-      "name": "PSS Sleman",
-      "short_name": "PSS",
-      "id": 585847,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png"
+      "name": "Johor Darul Ta'zim",
+      "short_name": "JDT",
+      "id": 165228,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165228.png"
     },
-    "kickoff_utc": "2026-12-14T12:00:00.000Z",
+    "kickoff_utc": "2026-12-17T12:00:00.000Z",
     "kickoff_wib": "19:00 WIB",
-    "date_formatted": "Senin, 14 Desember 2026",
+    "date_formatted": "Kamis, 17 Desember 2026",
     "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
     "city": "Bandung",
     "broadcasts": [
       {
-        "channel": "Indosiar",
+        "channel": "RCTI / iNews",
         "type": "TV",
         "is_stream": false,
         "label": "Siaran TV (Gratis)"
       },
       {
-        "channel": "Vidio",
+        "channel": "Vision+",
         "type": "STREAMING",
         "is_stream": true,
-        "url": "https://www.vidio.com/live",
+        "url": "https://www.visionplus.id",
         "label": "Live Streaming"
+      },
+      {
+        "channel": "YouTube",
+        "type": "YOUTUBE",
+        "is_stream": true,
+        "url": "https://www.youtube.com/@RansEntertainment",
+        "label": "Live YouTube RANS Entertainment"
       }
     ],
     "ticket_url": "https://persib.co.id/tickets"
   },
   "matches": [
-    {
-      "id": "m-6011952",
-      "competition": "Super League",
-      "stage": null,
-      "date": "14 Des 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Persib Bandung",
-      "away": "PSS Sleman",
-      "home_id": 165196,
-      "away_id": 585847,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
     {
       "id": "m-1000014464",
       "competition": "Shopee Cup",
@@ -926,6 +901,38 @@ window.PERSIB_DATA = {
       "status": "UPCOMING",
       "is_home": true,
       "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011952",
+      "competition": "Super League",
+      "stage": null,
+      "date": "14 Des 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "PSS Sleman",
+      "home_id": 165196,
+      "away_id": 585847,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "4 - 2",
       "broadcasts": [
         {
           "channel": "Indosiar",
@@ -1881,51 +1888,66 @@ window.PERSIB_DATA = {
     "super_league": [
       {
         "rank": 1,
-        "team": "Persita",
-        "id": 165206,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 13,
-        "w": 8,
+        "team": "Dewa United FC",
+        "id": 585860,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
+        "m": 14,
+        "w": 9,
         "d": 3,
         "l": 2,
-        "gf": 28,
-        "ga": 17,
-        "gd": "+11",
-        "pts": 27,
+        "gf": 29,
+        "ga": 14,
+        "gd": "+15",
+        "pts": 30,
         "is_persib": false
       },
       {
         "rank": 2,
-        "team": "Dewa United FC",
-        "id": 585860,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
-        "m": 13,
-        "w": 8,
-        "d": 3,
-        "l": 2,
-        "gf": 23,
-        "ga": 14,
-        "gd": "+9",
-        "pts": 27,
-        "is_persib": false
-      },
-      {
-        "rank": 3,
         "team": "Persija Jakarta",
         "id": 165191,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
         "m": 14,
-        "w": 8,
-        "d": 3,
+        "w": 9,
+        "d": 2,
         "l": 3,
-        "gf": 25,
+        "gf": 28,
         "ga": 11,
-        "gd": "+14",
-        "pts": 27,
+        "gd": "+17",
+        "pts": 29,
+        "is_persib": false
+      },
+      {
+        "rank": 3,
+        "team": "Persita",
+        "id": 165206,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+        "m": 14,
+        "w": 8,
+        "d": 4,
+        "l": 2,
+        "gf": 29,
+        "ga": 18,
+        "gd": "+11",
+        "pts": 28,
         "is_persib": false
       },
       {
         "rank": 4,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 13,
+        "w": 8,
+        "d": 1,
+        "l": 4,
+        "gf": 26,
+        "ga": 16,
+        "gd": "+10",
+        "pts": 25,
+        "is_persib": true
+      },
+      {
+        "rank": 5,
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
@@ -1940,97 +1962,112 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 5,
+        "rank": 6,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
         "m": 14,
         "w": 7,
-        "d": 3,
-        "l": 4,
+        "d": 2,
+        "l": 5,
         "gf": 32,
-        "ga": 14,
-        "gd": "+18",
-        "pts": 24,
+        "ga": 17,
+        "gd": "+15",
+        "pts": 23,
         "is_persib": false
-      },
-      {
-        "rank": 6,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 12,
-        "w": 7,
-        "d": 1,
-        "l": 4,
-        "gf": 22,
-        "ga": 14,
-        "gd": "+8",
-        "pts": 22,
-        "is_persib": true
       },
       {
         "rank": 7,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 13,
+        "m": 14,
         "w": 6,
         "d": 5,
-        "l": 2,
+        "l": 3,
         "gf": 21,
-        "ga": 14,
-        "gd": "+7",
+        "ga": 15,
+        "gd": "+6",
         "pts": 21,
         "is_persib": false
       },
       {
         "rank": 8,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
         "m": 13,
-        "w": 4,
-        "d": 7,
-        "l": 2,
-        "gf": 15,
+        "w": 6,
+        "d": 2,
+        "l": 5,
+        "gf": 16,
         "ga": 15,
-        "gd": "0",
-        "pts": 19,
+        "gd": "+1",
+        "pts": 20,
         "is_persib": false
       },
       {
         "rank": 9,
-        "team": "Arema",
-        "id": 165200,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 13,
-        "w": 5,
-        "d": 3,
-        "l": 5,
-        "gf": 25,
-        "ga": 25,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 14,
+        "w": 4,
+        "d": 8,
+        "l": 2,
+        "gf": 16,
+        "ga": 16,
         "gd": "0",
-        "pts": 18,
+        "pts": 20,
         "is_persib": false
       },
       {
         "rank": 10,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 12,
+        "team": "Arema",
+        "id": 165200,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+        "m": 14,
         "w": 5,
-        "d": 2,
-        "l": 5,
-        "gf": 15,
-        "ga": 15,
-        "gd": "0",
-        "pts": 17,
+        "d": 3,
+        "l": 6,
+        "gf": 25,
+        "ga": 27,
+        "gd": "-2",
+        "pts": 18,
         "is_persib": false
       },
       {
         "rank": 11,
+        "team": "PSM Makassar",
+        "id": 165198,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
+        "m": 14,
+        "w": 4,
+        "d": 6,
+        "l": 4,
+        "gf": 15,
+        "ga": 20,
+        "gd": "-5",
+        "pts": 18,
+        "is_persib": false
+      },
+      {
+        "rank": 12,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 14,
+        "w": 5,
+        "d": 2,
+        "l": 7,
+        "gf": 22,
+        "ga": 24,
+        "gd": "-2",
+        "pts": 17,
+        "is_persib": false
+      },
+      {
+        "rank": 13,
         "team": "Isenmulang Kalteng",
         "id": 2132560,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
@@ -2045,48 +2082,18 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 12,
-        "team": "PSM Makassar",
-        "id": 165198,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
-        "m": 13,
-        "w": 3,
-        "d": 6,
-        "l": 4,
-        "gf": 14,
-        "ga": 20,
-        "gd": "-6",
-        "pts": 15,
-        "is_persib": false
-      },
-      {
-        "rank": 13,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 13,
-        "w": 4,
-        "d": 2,
-        "l": 7,
-        "gf": 18,
-        "ga": 23,
-        "gd": "-5",
-        "pts": 14,
-        "is_persib": false
-      },
-      {
         "rank": 14,
-        "team": "Persebaya Surabaya",
-        "id": 930525,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 13,
-        "w": 3,
-        "d": 5,
-        "l": 5,
-        "gf": 12,
-        "ga": 16,
-        "gd": "-4",
-        "pts": 14,
+        "team": "PSIM Yogyakarta",
+        "id": 585850,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
+        "m": 14,
+        "w": 4,
+        "d": 3,
+        "l": 7,
+        "gf": 14,
+        "ga": 19,
+        "gd": "-5",
+        "pts": 15,
         "is_persib": false
       },
       {
@@ -2094,29 +2101,29 @@ window.PERSIB_DATA = {
         "team": "Garudayaksa FC",
         "id": 1118023,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
-        "m": 13,
+        "m": 14,
         "w": 4,
         "d": 2,
-        "l": 7,
+        "l": 8,
         "gf": 14,
-        "ga": 25,
-        "gd": "-11",
+        "ga": 31,
+        "gd": "-17",
         "pts": 14,
         "is_persib": false
       },
       {
         "rank": 16,
-        "team": "PSIM Yogyakarta",
-        "id": 585850,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 13,
+        "team": "Persebaya Surabaya",
+        "id": 930525,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+        "m": 14,
         "w": 3,
-        "d": 3,
-        "l": 7,
+        "d": 5,
+        "l": 6,
         "gf": 12,
-        "ga": 19,
-        "gd": "-7",
-        "pts": 12,
+        "ga": 17,
+        "gd": "-5",
+        "pts": 14,
         "is_persib": false
       },
       {
@@ -2124,13 +2131,13 @@ window.PERSIB_DATA = {
         "team": "PSS Sleman",
         "id": 585847,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 13,
+        "m": 14,
         "w": 2,
         "d": 2,
-        "l": 9,
-        "gf": 18,
-        "ga": 28,
-        "gd": "-10",
+        "l": 10,
+        "gf": 20,
+        "ga": 32,
+        "gd": "-12",
         "pts": 8,
         "is_persib": false
       },
@@ -2139,13 +2146,13 @@ window.PERSIB_DATA = {
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 13,
+        "m": 14,
         "w": 0,
         "d": 2,
-        "l": 11,
-        "gf": 8,
-        "ga": 28,
-        "gd": "-20",
+        "l": 12,
+        "gf": 9,
+        "ga": 32,
+        "gd": "-23",
         "pts": 2,
         "is_persib": false
       }
@@ -2153,51 +2160,66 @@ window.PERSIB_DATA = {
     "liga1": [
       {
         "rank": 1,
-        "team": "Persita",
-        "id": 165206,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 13,
-        "w": 8,
+        "team": "Dewa United FC",
+        "id": 585860,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
+        "m": 14,
+        "w": 9,
         "d": 3,
         "l": 2,
-        "gf": 28,
-        "ga": 17,
-        "gd": "+11",
-        "pts": 27,
+        "gf": 29,
+        "ga": 14,
+        "gd": "+15",
+        "pts": 30,
         "is_persib": false
       },
       {
         "rank": 2,
-        "team": "Dewa United FC",
-        "id": 585860,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585860.png",
-        "m": 13,
-        "w": 8,
-        "d": 3,
-        "l": 2,
-        "gf": 23,
-        "ga": 14,
-        "gd": "+9",
-        "pts": 27,
-        "is_persib": false
-      },
-      {
-        "rank": 3,
         "team": "Persija Jakarta",
         "id": 165191,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165191.png",
         "m": 14,
-        "w": 8,
-        "d": 3,
+        "w": 9,
+        "d": 2,
         "l": 3,
-        "gf": 25,
+        "gf": 28,
         "ga": 11,
-        "gd": "+14",
-        "pts": 27,
+        "gd": "+17",
+        "pts": 29,
+        "is_persib": false
+      },
+      {
+        "rank": 3,
+        "team": "Persita",
+        "id": 165206,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
+        "m": 14,
+        "w": 8,
+        "d": 4,
+        "l": 2,
+        "gf": 29,
+        "ga": 18,
+        "gd": "+11",
+        "pts": 28,
         "is_persib": false
       },
       {
         "rank": 4,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 13,
+        "w": 8,
+        "d": 1,
+        "l": 4,
+        "gf": 26,
+        "ga": 16,
+        "gd": "+10",
+        "pts": 25,
+        "is_persib": true
+      },
+      {
+        "rank": 5,
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
@@ -2212,97 +2234,112 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 5,
+        "rank": 6,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
         "m": 14,
         "w": 7,
-        "d": 3,
-        "l": 4,
+        "d": 2,
+        "l": 5,
         "gf": 32,
-        "ga": 14,
-        "gd": "+18",
-        "pts": 24,
+        "ga": 17,
+        "gd": "+15",
+        "pts": 23,
         "is_persib": false
-      },
-      {
-        "rank": 6,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 12,
-        "w": 7,
-        "d": 1,
-        "l": 4,
-        "gf": 22,
-        "ga": 14,
-        "gd": "+8",
-        "pts": 22,
-        "is_persib": true
       },
       {
         "rank": 7,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 13,
+        "m": 14,
         "w": 6,
         "d": 5,
-        "l": 2,
+        "l": 3,
         "gf": 21,
-        "ga": 14,
-        "gd": "+7",
+        "ga": 15,
+        "gd": "+6",
         "pts": 21,
         "is_persib": false
       },
       {
         "rank": 8,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
         "m": 13,
-        "w": 4,
-        "d": 7,
-        "l": 2,
-        "gf": 15,
+        "w": 6,
+        "d": 2,
+        "l": 5,
+        "gf": 16,
         "ga": 15,
-        "gd": "0",
-        "pts": 19,
+        "gd": "+1",
+        "pts": 20,
         "is_persib": false
       },
       {
         "rank": 9,
-        "team": "Arema",
-        "id": 165200,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 13,
-        "w": 5,
-        "d": 3,
-        "l": 5,
-        "gf": 25,
-        "ga": 25,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 14,
+        "w": 4,
+        "d": 8,
+        "l": 2,
+        "gf": 16,
+        "ga": 16,
         "gd": "0",
-        "pts": 18,
+        "pts": 20,
         "is_persib": false
       },
       {
         "rank": 10,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 12,
+        "team": "Arema",
+        "id": 165200,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+        "m": 14,
         "w": 5,
-        "d": 2,
-        "l": 5,
-        "gf": 15,
-        "ga": 15,
-        "gd": "0",
-        "pts": 17,
+        "d": 3,
+        "l": 6,
+        "gf": 25,
+        "ga": 27,
+        "gd": "-2",
+        "pts": 18,
         "is_persib": false
       },
       {
         "rank": 11,
+        "team": "PSM Makassar",
+        "id": 165198,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
+        "m": 14,
+        "w": 4,
+        "d": 6,
+        "l": 4,
+        "gf": 15,
+        "ga": 20,
+        "gd": "-5",
+        "pts": 18,
+        "is_persib": false
+      },
+      {
+        "rank": 12,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 14,
+        "w": 5,
+        "d": 2,
+        "l": 7,
+        "gf": 22,
+        "ga": 24,
+        "gd": "-2",
+        "pts": 17,
+        "is_persib": false
+      },
+      {
+        "rank": 13,
         "team": "Isenmulang Kalteng",
         "id": 2132560,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/2132560.png",
@@ -2317,48 +2354,18 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 12,
-        "team": "PSM Makassar",
-        "id": 165198,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
-        "m": 13,
-        "w": 3,
-        "d": 6,
-        "l": 4,
-        "gf": 14,
-        "ga": 20,
-        "gd": "-6",
-        "pts": 15,
-        "is_persib": false
-      },
-      {
-        "rank": 13,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 13,
-        "w": 4,
-        "d": 2,
-        "l": 7,
-        "gf": 18,
-        "ga": 23,
-        "gd": "-5",
-        "pts": 14,
-        "is_persib": false
-      },
-      {
         "rank": 14,
-        "team": "Persebaya Surabaya",
-        "id": 930525,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 13,
-        "w": 3,
-        "d": 5,
-        "l": 5,
-        "gf": 12,
-        "ga": 16,
-        "gd": "-4",
-        "pts": 14,
+        "team": "PSIM Yogyakarta",
+        "id": 585850,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
+        "m": 14,
+        "w": 4,
+        "d": 3,
+        "l": 7,
+        "gf": 14,
+        "ga": 19,
+        "gd": "-5",
+        "pts": 15,
         "is_persib": false
       },
       {
@@ -2366,29 +2373,29 @@ window.PERSIB_DATA = {
         "team": "Garudayaksa FC",
         "id": 1118023,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1118023.png",
-        "m": 13,
+        "m": 14,
         "w": 4,
         "d": 2,
-        "l": 7,
+        "l": 8,
         "gf": 14,
-        "ga": 25,
-        "gd": "-11",
+        "ga": 31,
+        "gd": "-17",
         "pts": 14,
         "is_persib": false
       },
       {
         "rank": 16,
-        "team": "PSIM Yogyakarta",
-        "id": 585850,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 13,
+        "team": "Persebaya Surabaya",
+        "id": 930525,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
+        "m": 14,
         "w": 3,
-        "d": 3,
-        "l": 7,
+        "d": 5,
+        "l": 6,
         "gf": 12,
-        "ga": 19,
-        "gd": "-7",
-        "pts": 12,
+        "ga": 17,
+        "gd": "-5",
+        "pts": 14,
         "is_persib": false
       },
       {
@@ -2396,13 +2403,13 @@ window.PERSIB_DATA = {
         "team": "PSS Sleman",
         "id": 585847,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 13,
+        "m": 14,
         "w": 2,
         "d": 2,
-        "l": 9,
-        "gf": 18,
-        "ga": 28,
-        "gd": "-10",
+        "l": 10,
+        "gf": 20,
+        "ga": 32,
+        "gd": "-12",
         "pts": 8,
         "is_persib": false
       },
@@ -2411,13 +2418,13 @@ window.PERSIB_DATA = {
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 13,
+        "m": 14,
         "w": 0,
         "d": 2,
-        "l": 11,
-        "gf": 8,
-        "ga": 28,
-        "gd": "-20",
+        "l": 12,
+        "gf": 9,
+        "ga": 32,
+        "gd": "-23",
         "pts": 2,
         "is_persib": false
       }
@@ -2667,9 +2674,9 @@ window.PERSIB_DATA = {
     "scenarios": {
       "super_league": {
         "title": "Skenario Dinamis Juara",
-        "badge": "Posisi Mengejar Puncak",
-        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 5 poin dari Persita di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Persita lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>1 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
-        "next_action": "Laga Terdekat: vs PSS Sleman (14 Des)",
+        "badge": "Zona Kejar 4 Besar",
+        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 5 poin dari Dewa United FC di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Dewa United FC lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>1 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
+        "next_action": "Laga Terdekat: vs Arema (20 Des)",
         "next_sub": "Menang ➔ Pangkas Jarak Riil ke Puncak"
       },
       "acl_two": {
@@ -2702,16 +2709,7 @@ window.PERSIB_DATA = {
       "tm_id": "474524",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 8.05,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 3,
-        "saves": 5,
-        "matches": 4,
-        "minutes": 360,
-        "rank_rating": 6
-      }
+      "acl_stats": null
     },
     {
       "number": 81,
@@ -2726,16 +2724,7 @@ window.PERSIB_DATA = {
       "tm_id": "1221253",
       "contract_until": null,
       "contract_formatted": null,
-      "acl_stats": {
-        "rating": null,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 1,
-        "saves": 0,
-        "matches": 2,
-        "minutes": 180,
-        "rank_rating": null
-      }
+      "acl_stats": null
     },
     {
       "number": 60,
@@ -2765,16 +2754,7 @@ window.PERSIB_DATA = {
       "tm_id": "366287",
       "contract_until": null,
       "contract_formatted": null,
-      "acl_stats": {
-        "rating": 7.46,
-        "goals": 0,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 5,
-        "minutes": 361,
-        "rank_rating": 41
-      }
+      "acl_stats": null
     },
     {
       "number": 3,
@@ -2804,16 +2784,7 @@ window.PERSIB_DATA = {
       "tm_id": "283585",
       "contract_until": "2028-06-30",
       "contract_formatted": "30 Jun 2028",
-      "acl_stats": {
-        "rating": 7.11,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 6,
-        "minutes": 423,
-        "rank_rating": 141
-      }
+      "acl_stats": null
     },
     {
       "number": 4,
@@ -2828,16 +2799,7 @@ window.PERSIB_DATA = {
       "tm_id": "347019",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 7.46,
-        "goals": 1,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 6,
-        "minutes": 484,
-        "rank_rating": 41
-      }
+      "acl_stats": null
     },
     {
       "number": 2,
@@ -2852,16 +2814,7 @@ window.PERSIB_DATA = {
       "tm_id": "538057",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 7.22,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 5,
-        "minutes": 450,
-        "rank_rating": 102
-      }
+      "acl_stats": null
     },
     {
       "number": 6,
@@ -2876,16 +2829,7 @@ window.PERSIB_DATA = {
       "tm_id": "187329",
       "contract_until": "2029-06-30",
       "contract_formatted": "30 Jun 2029",
-      "acl_stats": {
-        "rating": 7.27,
-        "goals": 0,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 4,
-        "minutes": 360,
-        "rank_rating": 90
-      }
+      "acl_stats": null
     },
     {
       "number": 5,
@@ -2900,16 +2844,7 @@ window.PERSIB_DATA = {
       "tm_id": "817899",
       "contract_until": "2029-06-30",
       "contract_formatted": "30 Jun 2029",
-      "acl_stats": {
-        "rating": 6.74,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 3,
-        "minutes": 225,
-        "rank_rating": 286
-      }
+      "acl_stats": null
     },
     {
       "number": 33,
@@ -2924,16 +2859,7 @@ window.PERSIB_DATA = {
       "tm_id": "178219",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 7.45,
-        "goals": 0,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 6,
-        "minutes": 362,
-        "rank_rating": 44
-      }
+      "acl_stats": null
     },
     {
       "number": 11,
@@ -2966,16 +2892,7 @@ window.PERSIB_DATA = {
       "tm_id": "218277",
       "contract_until": null,
       "contract_formatted": null,
-      "acl_stats": {
-        "rating": 7.05,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 4,
-        "minutes": 267,
-        "rank_rating": 159
-      }
+      "acl_stats": null
     },
     {
       "number": 23,
@@ -2990,16 +2907,7 @@ window.PERSIB_DATA = {
       "tm_id": "272708",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 6.8,
-        "goals": 0,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 4,
-        "minutes": 180,
-        "rank_rating": 259
-      }
+      "acl_stats": null
     },
     {
       "number": 18,
@@ -3014,16 +2922,7 @@ window.PERSIB_DATA = {
       "tm_id": "505890",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 7.12,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 5,
-        "minutes": 349,
-        "rank_rating": 138
-      }
+      "acl_stats": null
     },
     {
       "number": 19,
@@ -3053,16 +2952,7 @@ window.PERSIB_DATA = {
       "tm_id": "525617",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 7.08,
-        "goals": 0,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 3,
-        "minutes": 163,
-        "rank_rating": 152
-      }
+      "acl_stats": null
     },
     {
       "number": 8,
@@ -3077,16 +2967,7 @@ window.PERSIB_DATA = {
       "tm_id": "265082",
       "contract_until": "2027-05-31",
       "contract_formatted": "31 Mei 2027",
-      "acl_stats": {
-        "rating": 6.57,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 3,
-        "minutes": 145,
-        "rank_rating": 362
-      }
+      "acl_stats": null
     },
     {
       "number": 77,
@@ -3101,16 +2982,7 @@ window.PERSIB_DATA = {
       "tm_id": "410854",
       "contract_until": null,
       "contract_formatted": null,
-      "acl_stats": {
-        "rating": 7.09,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 3,
-        "minutes": 164,
-        "rank_rating": 149
-      }
+      "acl_stats": null
     },
     {
       "number": 9,
@@ -3125,16 +2997,7 @@ window.PERSIB_DATA = {
       "tm_id": "316047",
       "contract_until": "2027-06-30",
       "contract_formatted": "30 Jun 2027",
-      "acl_stats": {
-        "rating": 6.97,
-        "goals": 2,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 4,
-        "minutes": 142,
-        "rank_rating": 192
-      }
+      "acl_stats": null
     },
     {
       "number": 30,
@@ -3164,16 +3027,7 @@ window.PERSIB_DATA = {
       "tm_id": "748602",
       "contract_until": "2028-06-30",
       "contract_formatted": "30 Jun 2028",
-      "acl_stats": {
-        "rating": 7.29,
-        "goals": 2,
-        "assists": 1,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 6,
-        "minutes": 290,
-        "rank_rating": 87
-      }
+      "acl_stats": null
     },
     {
       "number": 7,
@@ -3188,16 +3042,7 @@ window.PERSIB_DATA = {
       "tm_id": "662777",
       "contract_until": "2028-05-31",
       "contract_formatted": "31 Mei 2028",
-      "acl_stats": {
-        "rating": null,
-        "goals": 1,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 2,
-        "minutes": 37,
-        "rank_rating": null
-      }
+      "acl_stats": null
     },
     {
       "number": 13,
@@ -3230,16 +3075,7 @@ window.PERSIB_DATA = {
       "tm_id": "1156320",
       "contract_until": "2028-05-31",
       "contract_formatted": "31 Mei 2028",
-      "acl_stats": {
-        "rating": 7.16,
-        "goals": 0,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 3,
-        "minutes": 213,
-        "rank_rating": 126
-      }
+      "acl_stats": null
     },
     {
       "number": 99,
@@ -3254,16 +3090,7 @@ window.PERSIB_DATA = {
       "tm_id": "455594",
       "contract_until": "2028-06-30",
       "contract_formatted": "30 Jun 2028",
-      "acl_stats": {
-        "rating": 7.11,
-        "goals": 3,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 5,
-        "minutes": 263,
-        "rank_rating": 143
-      }
+      "acl_stats": null
     },
     {
       "number": 94,
@@ -3278,332 +3105,23 @@ window.PERSIB_DATA = {
       "tm_id": "547009",
       "contract_until": "2028-06-30",
       "contract_formatted": "30 Jun 2028",
-      "acl_stats": {
-        "rating": 6.78,
-        "goals": 1,
-        "assists": 0,
-        "clean_sheets": 0,
-        "saves": 0,
-        "matches": 4,
-        "minutes": 179,
-        "rank_rating": 270
-      }
+      "acl_stats": null
     }
   ],
   "acl_player_stats": {
     "tournament": "AFC Champions League Two",
     "season": "2026/2027",
     "top_ratings": [
-      {
-        "name": "Teja Paku Alam",
-        "number": 14,
-        "position": "Kiper",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
-        "rating": 8.05,
-        "rank": 6,
-        "matches": 4,
-        "minutes": 360
-      },
-      {
-        "name": "Danijel Loncar",
-        "number": 22,
-        "position": "Bek Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
-        "rating": 7.46,
-        "rank": 41,
-        "matches": 5,
-        "minutes": 361
-      },
-      {
-        "name": "Júlio César",
-        "number": 4,
-        "position": "Bek Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
-        "rating": 7.46,
-        "rank": 41,
-        "matches": 6,
-        "minutes": 484
-      },
-      {
-        "name": "Thom Haye",
-        "number": 33,
-        "position": "Gelandang Bertahan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
-        "rating": 7.45,
-        "rank": 44,
-        "matches": 6,
-        "minutes": 362
-      },
-      {
-        "name": "Mariano Peralta",
-        "number": 10,
-        "position": "Sayap Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
-        "rating": 7.29,
-        "rank": 87,
-        "matches": 6,
-        "minutes": 290
-      },
-      {
-        "name": "Sandy Walsh",
-        "number": 6,
-        "position": "Bek Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
-        "rating": 7.27,
-        "rank": 90,
-        "matches": 4,
-        "minutes": 360
-      },
-      {
-        "name": "Eliano Reijnders",
-        "number": 2,
-        "position": "Bek Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/538057-1756360506.jpg",
-        "rating": 7.22,
-        "rank": 102,
-        "matches": 5,
-        "minutes": 450
-      },
-      {
-        "name": "Ikhwan Tanamal",
-        "number": 40,
-        "position": "Sayap Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1156320-1737702071.png",
-        "rating": 7.16,
-        "rank": 126,
-        "matches": 3,
-        "minutes": 213
-      },
-      {
-        "name": "Adam Alis",
-        "number": 18,
-        "position": "Gelandang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/505890-1737431465.png",
-        "rating": 7.12,
-        "rank": 138,
-        "matches": 5,
-        "minutes": 349
-      },
-      {
-        "name": "Patricio Matricardi",
-        "number": 48,
-        "position": "Bek Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/283585-1691671463.png",
-        "rating": 7.11,
-        "rank": 141,
-        "matches": 6,
-        "minutes": 423
-      },
-      {
-        "name": "Balsa Sekulic",
-        "number": 99,
-        "position": "Penyerang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
-        "rating": 7.11,
-        "rank": 143,
-        "matches": 5,
-        "minutes": 263
-      },
-      {
-        "name": "Ragnar Oratmangoen",
-        "number": 77,
-        "position": "Sayap Kiri",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/410854-1789636282.png",
-        "rating": 7.09,
-        "rank": 149,
-        "matches": 3,
-        "minutes": 164
-      },
-      {
-        "name": "Berguinho",
-        "number": 97,
-        "position": "Gelandang Serang",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
-        "rating": 7.08,
-        "rank": 152,
-        "matches": 3,
-        "minutes": 163
-      },
-      {
-        "name": "Gakuto Notsuda",
-        "number": 17,
-        "position": "Gelandang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/218277-1758466151.jpg",
-        "rating": 7.05,
-        "rank": 159,
-        "matches": 4,
-        "minutes": 267
-      },
-      {
-        "name": "Luka Menalo",
-        "number": 9,
-        "position": "Sayap Kiri",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
-        "rating": 6.97,
-        "rank": 192,
-        "matches": 4,
-        "minutes": 142
-      },
-      {
-        "name": "Marc Klok",
-        "number": 23,
-        "position": "Gelandang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
-        "rating": 6.8,
-        "rank": 259,
-        "matches": 4,
-        "minutes": 180
-      },
-      {
-        "name": "Uilliam",
-        "number": 94,
-        "position": "Penyerang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
-        "rating": 6.78,
-        "rank": 270,
-        "matches": 4,
-        "minutes": 179
-      },
-      {
-        "name": "Kakang Rudianto",
-        "number": 5,
-        "position": "Bek Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/817899-1789636503.png",
-        "rating": 6.74,
-        "rank": 286,
-        "matches": 3,
-        "minutes": 225
-      },
-      {
-        "name": "Luciano Guaycochea",
-        "number": 8,
-        "position": "Gelandang Serang",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/265082-1789635946.png",
-        "rating": 6.57,
-        "rank": 362,
-        "matches": 3,
-        "minutes": 145
-      }
+
     ],
     "top_scorers": [
-      {
-        "name": "Balsa Sekulic",
-        "number": 99,
-        "position": "Penyerang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/455594-1726732569.png",
-        "goals": 3,
-        "matches": 5
-      },
-      {
-        "name": "Luka Menalo",
-        "number": 9,
-        "position": "Sayap Kiri",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/316047-1605122508.jpg",
-        "goals": 2,
-        "matches": 4
-      },
-      {
-        "name": "Mariano Peralta",
-        "number": 10,
-        "position": "Sayap Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
-        "goals": 2,
-        "matches": 6
-      },
-      {
-        "name": "Júlio César",
-        "number": 4,
-        "position": "Bek Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/347019-1789636445.png",
-        "goals": 1,
-        "matches": 6
-      },
-      {
-        "name": "Beckham Putra",
-        "number": 7,
-        "position": "Sayap Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/662777-1737431497.png",
-        "goals": 1,
-        "matches": 2
-      },
-      {
-        "name": "Uilliam",
-        "number": 94,
-        "position": "Penyerang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/547009-1789636337.png",
-        "goals": 1,
-        "matches": 4
-      }
+
     ],
     "top_assists": [
-      {
-        "name": "Danijel Loncar",
-        "number": 22,
-        "position": "Bek Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/366287-1726213691.png",
-        "assists": 1,
-        "matches": 5
-      },
-      {
-        "name": "Sandy Walsh",
-        "number": 6,
-        "position": "Bek Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/187329-1705489109.jpg",
-        "assists": 1,
-        "matches": 4
-      },
-      {
-        "name": "Thom Haye",
-        "number": 33,
-        "position": "Gelandang Bertahan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/178219-1789636671.png",
-        "assists": 1,
-        "matches": 6
-      },
-      {
-        "name": "Marc Klok",
-        "number": 23,
-        "position": "Gelandang Tengah",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/272708-1789636624.png",
-        "assists": 1,
-        "matches": 4
-      },
-      {
-        "name": "Berguinho",
-        "number": 97,
-        "position": "Gelandang Serang",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/525617-1737546456.png",
-        "assists": 1,
-        "matches": 3
-      },
-      {
-        "name": "Mariano Peralta",
-        "number": 10,
-        "position": "Sayap Kanan",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/748602-1771091732.jpg",
-        "assists": 1,
-        "matches": 6
-      }
+
     ],
     "top_goalkeepers": [
-      {
-        "name": "Teja Paku Alam",
-        "number": 14,
-        "position": "Kiper",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
-        "clean_sheets": 3,
-        "saves": 5,
-        "matches": 4
-      },
-      {
-        "name": "Fitrah Maulana",
-        "number": 81,
-        "position": "Kiper",
-        "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/1221253-1737430465.png",
-        "clean_sheets": 1,
-        "saves": 0,
-        "matches": 2
-      }
+
     ]
   }
 };
