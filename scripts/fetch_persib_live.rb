@@ -174,9 +174,42 @@ end
 
 puts "✅ Berhasil mengambil data mentah dari FotMob!"
 
-# 1. NEXT MATCH (Laga Terdekat yang menjadi Highlight Utama)
-nm = team.dig("overview", "nextMatch") || {}
-utc_str = nm.dig("status", "utcTime")
+# 1. NEXT MATCH / LIVE MATCH (Laga Sedang Berlangsung atau Terdekat sebagai Highlight Utama)
+all_fx_preview = team.dig("fixtures", "allFixtures", "fixtures") || []
+ongoing_match = all_fx_preview.find do |f|
+  st = f["status"] || {}
+  st["started"] == true && st["finished"] != true && st["cancelled"] != true
+end
+
+nm = ongoing_match || team.dig("overview", "nextMatch") || {}
+nm_status = nm["status"] || {}
+is_live = !ongoing_match.nil? || (nm_status["started"] == true && nm_status["finished"] != true && nm_status["cancelled"] != true)
+live_short = nm_status.dig("liveTime", "short").to_s.strip
+live_long = nm_status.dig("liveTime", "long").to_s.strip
+is_halftime = is_live && (live_short =~ /\AHT\z/i || live_long =~ /half\s*time/i)
+live_label = if is_halftime
+               "HT"
+             elsif !live_short.empty?
+               live_short
+             elsif is_live
+               "LIVE"
+             else
+               nil
+             end
+live_score_str = if is_live
+                   s = nm_status["scoreStr"].to_s.strip
+                   if s.empty?
+                     hs = nm.dig("home", "score")
+                     as = nm.dig("away", "score")
+                     (!hs.nil? && !as.nil?) ? "#{hs} - #{as}" : "0 - 0"
+                   else
+                     s
+                   end
+                 else
+                   nil
+                 end
+
+utc_str = nm_status["utcTime"]
 if utc_str
   utc_dt = DateTime.parse(utc_str)
   wib_dt = utc_dt.new_offset("+07:00")
@@ -205,6 +238,10 @@ next_match_data = {
   "competition" => comp,
   "stage" => comp == "Super League" ? nil : "Fase Grup",
   "is_home" => is_home,
+  "is_live" => is_live,
+  "is_halftime" => is_halftime,
+  "live_label" => live_label,
+  "score_str" => live_score_str,
   "home_team" => {
     "name" => home_name,
     "short_name" => resolve_short_name(home_name),

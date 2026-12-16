@@ -152,9 +152,9 @@
             <span class="text-[9px] text-slate-400 font-medium mt-0.5 uppercase tracking-wider">HOME</span>
           </div>
 
-          <!-- VS / Tanggal Tengah -->
+          <!-- VS / Skor Live & Tanggal Tengah -->
           <div class="flex flex-col items-center justify-center px-2 shrink-0">
-            <div class="w-7 h-7 rounded-full bg-blue-950/90 border border-cyan-400/60 flex items-center justify-center font-black text-[10px] text-cyan-300 shadow-md shadow-cyan-900/40">
+            <div id="hero-vs-badge" class="w-7 h-7 rounded-full bg-blue-950/90 border border-cyan-400/60 flex items-center justify-center font-black text-[10px] text-cyan-300 shadow-md shadow-cyan-900/40">
               VS
             </div>
             <span id="hero-match-date" class="text-[10px] text-slate-300 mt-1 font-semibold text-center whitespace-nowrap">Minggu, 18 Okt</span>
@@ -170,8 +170,8 @@
           </div>
         </div>
 
-        <!-- COUNTDOWN TIMER REALTIME: SLEEK SCOREBOARD STRIP -->
-        <div class="my-3 py-2 px-3.5 rounded-xl bg-black/45 border border-white/10 backdrop-blur-md flex items-center justify-between relative z-10 shadow-inner">
+        <!-- COUNTDOWN TIMER REALTIME / STATUS LIVE: SLEEK SCOREBOARD STRIP -->
+        <div id="hero-countdown-strip" class="my-3 py-2 px-3.5 rounded-xl bg-black/45 border border-white/10 backdrop-blur-md flex items-center justify-between relative z-10 shadow-inner">
           <div class="flex items-center gap-1.5 text-slate-400 text-[11px] font-medium">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-400"></i>
             <span>Kickoff Dalam</span>
@@ -1601,8 +1601,34 @@
       }
 
       const kickoffTime = document.getElementById('hero-kickoff-time');
-      if (kickoffTime) {
-        kickoffTime.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i> KICK-OFF ${nextMatch.kickoff_wib}`;
+      const vsBadge = document.getElementById('hero-vs-badge');
+      const cdStrip = document.getElementById('hero-countdown-strip');
+
+      if (nextMatch.is_live) {
+        if (kickoffTime) {
+          if (nextMatch.is_halftime) {
+            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-black text-[10px]">⏸ HALFTIME (HT)</span>`;
+          } else {
+            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600/90 border border-red-400/60 text-white font-black text-[10px] animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE ${nextMatch.live_label && nextMatch.live_label !== 'LIVE' ? nextMatch.live_label : ''}</span>`;
+          }
+        }
+        if (vsBadge) {
+          vsBadge.className = "px-3 py-1 rounded-xl bg-slate-950/95 border border-cyan-400/70 flex items-center justify-center font-black text-base text-white tracking-wider shadow-lg shadow-cyan-900/50";
+          vsBadge.innerText = nextMatch.score_str || '0 - 0';
+        }
+        if (cdStrip) {
+          cdStrip.innerHTML = nextMatch.is_halftime
+            ? `<span class="text-[11px] font-bold text-cyan-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Turun Minum (Halftime)</span><span class="text-[10px] text-slate-300 font-semibold">Babak 1 Selesai</span>`
+            : `<span class="text-[11px] font-bold text-red-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>Pertandingan Berlangsung</span><span class="text-[10px] text-white font-bold">Auto-Update Aktif</span>`;
+        }
+      } else {
+        if (kickoffTime) {
+          kickoffTime.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i> KICK-OFF ${nextMatch.kickoff_wib}`;
+        }
+        if (vsBadge) {
+          vsBadge.className = "w-7 h-7 rounded-full bg-blue-950/90 border border-cyan-400/60 flex items-center justify-center font-black text-[10px] text-cyan-300 shadow-md shadow-cyan-900/40";
+          vsBadge.innerText = 'VS';
+        }
       }
 
       const isHomePersib = nextMatch.is_home;
@@ -1663,7 +1689,9 @@
         venueEl.innerText = nextMatch.stadium;
       }
 
-      startCountdown(nextMatch.kickoff_utc);
+      if (!nextMatch.is_live) {
+        startCountdown(nextMatch.kickoff_utc);
+      }
       renderHeroBroadcast(nextMatch.broadcasts);
     }
 
