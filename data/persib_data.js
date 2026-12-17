@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-17T14:33:38+07:00",
-    "last_updated_formatted": "14:33:38 WIB",
+    "last_updated": "2026-12-17T14:51:50+07:00",
+    "last_updated_formatted": "14:51:50 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -2877,6 +2877,136 @@ window.PERSIB_DATA = {
         "semi_final": "21 Apr 2027",
         "final": "19 Mei 2027"
       },
+      "tree": {
+        "final": {
+          "code": "FINAL",
+          "team_a": "Juara Bagan 2 (Jalur Persib)",
+          "team_b": "Juara Bagan 1 (Jalur Borneo)",
+          "date": "19 Mei 2027"
+        },
+        "persib_side": {
+          "label": "Bagan 2 • Jalur Persib",
+          "r12": [
+            {
+              "code": "R12-3",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "Kendal Tornado FC",
+              "team_b": "Java United FC"
+            },
+            {
+              "code": "BYE 8 BESAR",
+              "date": "Lolos Otomatis",
+              "is_bye": true,
+              "is_persib": true,
+              "team_a": "Persib Bandung",
+              "logo_a": "assets/logos/persib.png",
+              "note": "Langsung ke QF 3 (AWAY)"
+            },
+            {
+              "code": "R12-4",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "Persikad Depok",
+              "team_b": "Persik Kediri"
+            },
+            {
+              "code": "R12-5",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "Madura United",
+              "team_b": "Garudayaksa FC"
+            }
+          ],
+          "qf": [
+            {
+              "code": "QF 3",
+              "date": "26–27 Jan",
+              "is_persib_path": true,
+              "team_a": "Pemenang R12-3 (HOME)",
+              "team_b": "Persib Bandung (AWAY)",
+              "logo_b": "assets/logos/persib.png"
+            },
+            {
+              "code": "QF 4",
+              "date": "26–27 Jan",
+              "is_persib_path": false,
+              "team_a": "Pemenang R12-4",
+              "team_b": "Pemenang R12-5"
+            }
+          ],
+          "sf": {
+            "code": "SF 2",
+            "date": "21 Apr 2027",
+            "is_persib_path": true,
+            "team_a": "Pemenang QF 3",
+            "team_b": "Pemenang QF 4"
+          }
+        },
+        "other_side": {
+          "label": "Bagan 1 • Jalur Borneo & Persija",
+          "r12": [
+            {
+              "code": "BYE 8 BESAR",
+              "date": "Lolos Otomatis",
+              "is_bye": true,
+              "is_persib": false,
+              "team_a": "Borneo FC Samarinda",
+              "note": "Langsung ke QF 1"
+            },
+            {
+              "code": "R12-1",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "PSM Makassar",
+              "team_b": "Bhayangkara Presisi"
+            },
+            {
+              "code": "R12-2",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "Persija Jakarta",
+              "team_b": "Bali United FC"
+            },
+            {
+              "code": "R12-6",
+              "date": "12–13 Jan",
+              "is_bye": false,
+              "is_persib": false,
+              "team_a": "Arema FC",
+              "team_b": "Dewa United"
+            }
+          ],
+          "qf": [
+            {
+              "code": "QF 1",
+              "date": "26–27 Jan",
+              "is_persib_path": false,
+              "team_a": "Borneo FC Samarinda",
+              "team_b": "Pemenang R12-1"
+            },
+            {
+              "code": "QF 2",
+              "date": "26–27 Jan",
+              "is_persib_path": false,
+              "team_a": "Pemenang R12-2",
+              "team_b": "Pemenang R12-6"
+            }
+          ],
+          "sf": {
+            "code": "SF 1",
+            "date": "21 Apr 2027",
+            "is_persib_path": false,
+            "team_a": "Pemenang QF 1",
+            "team_b": "Pemenang QF 2"
+          }
+        }
+      },
       "brackets": [
         {
           "name": "Bagan 2 • Jalur Persib Bandung",
@@ -2981,7 +3111,7 @@ window.PERSIB_DATA = {
         "goals": 0,
         "assists": 0,
         "clean_sheets": 3,
-        "saves": 5,
+        "saves": 21,
         "matches": 4,
         "minutes": 360,
         "rank_rating": 6
@@ -3866,7 +3996,7 @@ window.PERSIB_DATA = {
         "position": "Kiper",
         "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
         "clean_sheets": 3,
-        "saves": 5,
+        "saves": 21,
         "matches": 4
       },
       {

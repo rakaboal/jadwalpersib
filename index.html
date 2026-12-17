@@ -250,25 +250,29 @@
 
     <!-- TAB 1: JADWAL & LINIMASA LAGA LINTAS 5 KOMPETISI -->
     <main id="tab-content-jadwal" class="px-4 pt-3 space-y-3">
-      <!-- Filter 5 Kompetisi -->
+      <!-- Filter 5 Kompetisi (dengan Icon Logo Resmi Liga) -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
-        <button onclick="filterMatches('ALL')" id="filter-all" class="px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0">
-          Semua
+        <button onclick="filterMatches('ALL')" id="filter-all" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0">
+          <span>Semua</span>
         </button>
-        <button onclick="filterMatches('Super League')" id="filter-superleague" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          Super League
+        <button onclick="filterMatches('Super League')" id="filter-superleague" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          <img src="assets/logos/leagues/super_league.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+          <span>Super League</span>
         </button>
-        <button onclick="filterMatches('ACL 2')" id="filter-acl" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          ACL 2
+        <button onclick="filterMatches('ACL 2')" id="filter-acl" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          <img src="assets/logos/leagues/acl2.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+          <span>ACL 2</span>
         </button>
-        <button onclick="filterMatches('Shopee Cup')" id="filter-shopee" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          Shopee Cup
+        <button onclick="filterMatches('Shopee Cup')" id="filter-shopee" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          <img src="assets/logos/leagues/shopee_cup.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+          <span>Shopee Cup</span>
         </button>
-        <button onclick="filterMatches('League Cup')" id="filter-leaguecup" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          Piala Liga
+        <button onclick="filterMatches('League Cup')" id="filter-leaguecup" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          <svg class="w-3.5 h-3.5 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>Piala Liga</span>
         </button>
-        <button onclick="filterMatches('Piala Presiden')" id="filter-pialapresiden" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          Piala Presiden
+        <button onclick="filterMatches('Piala Presiden')" id="filter-pialapresiden" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+          <span>Piala Presiden</span>
         </button>
       </div>
 
@@ -294,14 +298,57 @@
       </div>
     </main>
 
-    <!-- TAB 2: KLASEMEN 3 KOMPETISI AKTIF (FORMAT "M W D L GF GA GD Pts") -->
-    <main id="tab-content-klasemen" class="px-4 pt-3 space-y-4 hidden">
+    <!-- TAB 2: KLASEMEN & BAGAN 4 KOMPETISI (SUB-TAB GRID 2x2 DENGAN LOGO LIGA) -->
+    <main id="tab-content-klasemen" class="px-4 pt-3 space-y-3 hidden">
+      <!-- Navigasi Grid 2x2 Kompetisi (Opsi 2) -->
+      <div class="grid grid-cols-2 gap-2" id="klasemen-grid-tabs">
+        <button onclick="setKlasemenTab('superleague')" id="ktab-superleague" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50">
+          <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-cyan-400/35 flex items-center justify-center shrink-0">
+            <img src="assets/logos/leagues/super_league.png" alt="Super League" class="w-5 h-5 object-contain">
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-white leading-tight truncate">Super League</div>
+            <div id="ktab-sub-superleague" class="text-[10px] text-cyan-300 font-semibold leading-tight mt-0.5 truncate">18 Klub</div>
+          </div>
+        </button>
+
+        <button onclick="setKlasemenTab('acl')" id="ktab-acl" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+          <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
+            <img src="assets/logos/leagues/acl2.png" alt="ACL 2" class="w-5 h-5 object-contain">
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-200 leading-tight truncate">ACL 2</div>
+            <div id="ktab-sub-acl" class="text-[10px] text-slate-400 font-medium leading-tight mt-0.5 truncate">16 Besar ★</div>
+          </div>
+        </button>
+
+        <button onclick="setKlasemenTab('shopee')" id="ktab-shopee" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+          <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
+            <img src="assets/logos/leagues/shopee_cup.png" alt="Shopee Cup" class="w-5 h-5 object-contain">
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-200 leading-tight truncate">Shopee Cup</div>
+            <div id="ktab-sub-shopee" class="text-[10px] text-slate-400 font-medium leading-tight mt-0.5 truncate">Grup B</div>
+          </div>
+        </button>
+
+        <button onclick="setKlasemenTab('leaguecup')" id="ktab-leaguecup" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+          <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-200 leading-tight truncate">Piala Liga</div>
+            <div id="ktab-sub-leaguecup" class="text-[10px] text-slate-400 font-medium leading-tight mt-0.5 truncate">Bye 8 Besar</div>
+          </div>
+        </button>
+      </div>
+
       <!-- 1. Klasemen Super League (Liga 1) -->
-      <div class="bg-persib-card/60 rounded-2xl p-3.5 border border-slate-800/80">
+      <div id="section-klasemen-superleague" class="bg-persib-card/60 rounded-2xl p-3.5 border border-slate-800/80">
         <div class="flex items-center justify-between mb-2.5">
-          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-white"></span>
-            Super League (Liga 1)
+          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-2">
+            <img src="assets/logos/leagues/super_league.png" alt="Super League" class="w-4 h-4 object-contain shrink-0">
+            <span>Super League (Liga 1)</span>
           </h2>
           <span class="text-[10px] text-white font-semibold" id="sub-superleague">18 Klub</span>
         </div>
@@ -348,11 +395,11 @@
       </div>
 
       <!-- 2. ACL 2 (Bagan 16 Besar Fase Gugur + Klasemen Akhir Grup E + Statistik Pemain) -->
-      <div id="section-klasemen-acl" class="bg-persib-card/60 rounded-2xl p-3.5 border border-cyan-500/35 space-y-3">
+      <div id="section-klasemen-acl" class="hidden bg-persib-card/60 rounded-2xl p-3.5 border border-cyan-500/35 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            ACL 2 • Babak 16 Besar
+          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-2">
+            <img src="assets/logos/leagues/acl2.png" alt="ACL 2" class="w-4 h-4 object-contain shrink-0">
+            <span>ACL 2 • Babak 16 Besar</span>
           </h2>
           <span class="px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[10px] font-bold shrink-0" id="sub-acl-bracket">
             Drawing 16 Besar
@@ -476,11 +523,11 @@
       </div>
 
       <!-- 3. Klasemen Shopee Cup (ASEAN Club Championship - Grup B) -->
-      <div class="bg-persib-card/60 rounded-2xl p-3.5 border border-emerald-900/40">
+      <div id="section-klasemen-shopee" class="hidden bg-persib-card/60 rounded-2xl p-3.5 border border-emerald-900/40">
         <div class="flex items-center justify-between mb-2.5">
-          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Shopee Cup - Grup B
+          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-2">
+            <img src="assets/logos/leagues/shopee_cup.png" alt="Shopee Cup" class="w-4 h-4 object-contain shrink-0">
+            <span>Shopee Cup - Grup B</span>
           </h2>
           <span class="text-[10px] text-emerald-400 font-semibold" id="sub-shopee">Fase Grup</span>
         </div>
@@ -526,45 +573,41 @@
         </div>
       </div>
 
-      <!-- 4. Piala Liga (I.League Cup 2026/27 - Bagan Fase Gugur / Perempat Final) -->
-      <div id="section-klasemen-leaguecup" class="bg-persib-card/60 rounded-2xl p-3.5 border border-purple-800/50 scroll-mt-16">
-        <div class="flex items-center justify-between mb-2.5 gap-2">
-          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-            Piala Liga (I.League Cup)
+      <!-- 4. Piala Liga (I.League Cup 2026/27 - Bagan Pohon Horizontal 12 Besar -> Final) -->
+      <div id="section-klasemen-leaguecup" class="hidden bg-persib-card/60 rounded-2xl p-3.5 border border-cyan-500/35 space-y-3 scroll-mt-16">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Piala Liga (I.League Cup)</span>
           </h2>
-          <span class="text-[10px] text-cyan-300 font-semibold shrink-0" id="sub-leaguecup">Bye Perempat Final</span>
+          <span class="px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[10px] font-bold shrink-0" id="sub-leaguecup">Bye 8 Besar</span>
         </div>
 
-        <!-- Strip Timeline Fase Gugur -->
-        <div class="grid grid-cols-4 gap-1.5 mb-3 text-center" id="leaguecup-timeline">
-          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <span class="text-[8px] text-slate-400 block uppercase font-bold">12 Besar</span>
-            <span class="text-[9px] text-slate-200 font-semibold">12–13 Jan</span>
-          </div>
-          <div class="p-1.5 rounded-lg bg-blue-950/70 border border-cyan-400/50">
-            <span class="text-[8px] text-cyan-300 block uppercase font-black">8 Besar ★</span>
-            <span class="text-[9px] text-white font-bold">26–27 Jan</span>
-          </div>
-          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <span class="text-[8px] text-slate-400 block uppercase font-bold">Semifinal</span>
-            <span class="text-[9px] text-slate-200 font-semibold">21 Apr</span>
-          </div>
-          <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <span class="text-[8px] text-slate-400 block uppercase font-bold">Final</span>
-            <span class="text-[9px] text-slate-200 font-semibold">19 Mei</span>
-          </div>
+        <!-- Sub-Tab Bagan Piala Liga (Jalur Persib vs Jalur Borneo & Persija) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/75 border border-slate-800/90">
+          <button onclick="setLeagueCupSide('persib_side')" id="lc-tab-persib" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow">
+            Bagan 2 • Persib ★
+          </button>
+          <button onclick="setLeagueCupSide('other_side')" id="lc-tab-other" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white">
+            Bagan 1 • Borneo
+          </button>
         </div>
 
-        <!-- Kontainer Bagan Perempat Final (Diisi otomatis via JS) -->
-        <div id="leaguecup-bracket-container" class="space-y-2.5">
+        <!-- Petunjuk Geser Kanan-Kiri -->
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[10px] text-cyan-300">
+          <span>👆 Geser kanan-kiri untuk lihat jalur ke Final</span>
+          <span class="text-[9px] text-slate-400 shrink-0 ml-2">12B → Final</span>
+        </div>
+
+        <!-- Kontainer Bagan Pohon Horizontal Piala Liga (Anti Teks Terpotong) -->
+        <div id="leaguecup-bracket-container" class="acl-tree-scroll overflow-x-auto pb-2 -mx-0.5 px-0.5">
           <!-- Diisi otomatis via renderLeagueCupBracket() -->
         </div>
 
         <!-- Keterangan Status Bye & Jalur Juara Piala Liga -->
-        <div class="mt-3 p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
+        <div class="p-3 rounded-xl bg-blue-950/45 border border-cyan-400/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-purple-200 flex items-center gap-1.5">
+            <span class="text-[11px] font-bold text-cyan-200 flex items-center gap-1.5">
               <i data-lucide="git-branch" class="w-3.5 h-3.5 text-cyan-300"></i>
               Status & Jalur Perempat Final
             </span>
@@ -575,7 +618,7 @@
           <p id="sc-leaguecup-summary" class="text-[11px] text-slate-300 leading-relaxed">
             Persib Bandung mendapat hak istimewa bye langsung ke Perempat Final (8 Besar) I.League Cup 2026/27.
           </p>
-          <div class="mt-0.5 pt-2 border-t border-purple-900/50 text-[10px] text-slate-400 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <div class="mt-0.5 pt-2 border-t border-blue-900/50 text-[10px] text-slate-400 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span id="sc-leaguecup-action">Perempat Final: 26–27 Jan 2027</span>
             <span id="sc-leaguecup-sub" class="text-cyan-300 font-semibold">Menang ➔ Semifinal</span>
           </div>
@@ -1274,7 +1317,7 @@
       ['all', 'superleague', 'acl', 'shopee', 'leaguecup', 'pialapresiden'].forEach(f => {
         const el = document.getElementById(`filter-${f}`);
         if (!el) return;
-        el.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0";
+        el.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0";
       });
 
       const activeMap = {
@@ -1288,7 +1331,7 @@
       const activeId = activeMap[comp] || 'filter-all';
       const activeEl = document.getElementById(activeId);
       if (activeEl) {
-        activeEl.className = "px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0";
+        activeEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0";
       }
 
       // Smart UX: jika kompetisi yang dipilih semua laganya sudah selesai (misal Piala Presiden / ACL 2 fase grup),
@@ -1353,10 +1396,47 @@
     // Lompat langsung ke bagan Piala Liga di Tab Klasemen
     function goToLeagueCupBracket() {
       switchTab('klasemen');
-      setTimeout(() => {
-        const el = document.getElementById('section-klasemen-leaguecup');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+      setKlasemenTab('leaguecup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navigasi Sub-Tab Klasemen (Grid 2x2)
+    let currentKlasemenTab = 'superleague';
+
+    function setKlasemenTab(tabId) {
+      const validTabs = ['superleague', 'acl', 'shopee', 'leaguecup'];
+      currentKlasemenTab = validTabs.includes(tabId) ? tabId : 'superleague';
+
+      validTabs.forEach(t => {
+        const sec = document.getElementById(`section-klasemen-${t}`);
+        const btn = document.getElementById(`ktab-${t}`);
+        const sub = document.getElementById(`ktab-sub-${t}`);
+        const isAct = (t === currentKlasemenTab);
+
+        if (sec) sec.classList.toggle('hidden', !isAct);
+        if (btn) {
+          btn.className = isAct
+            ? 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50'
+            : 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600';
+          const iconBox = btn.querySelector('div:first-child');
+          const titleEl = btn.querySelector('div:last-child > div:first-child');
+          if (iconBox) {
+            iconBox.className = isAct
+              ? 'w-8 h-8 rounded-lg bg-slate-950/75 border border-cyan-400/35 flex items-center justify-center shrink-0'
+              : 'w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0';
+          }
+          if (titleEl) {
+            titleEl.className = isAct
+              ? 'text-[11px] font-bold text-white leading-tight truncate'
+              : 'text-[11px] font-bold text-slate-200 leading-tight truncate';
+          }
+        }
+        if (sub) {
+          sub.className = isAct
+            ? 'text-[10px] text-cyan-300 font-semibold leading-tight mt-0.5 truncate'
+            : 'text-[10px] text-slate-400 font-medium leading-tight mt-0.5 truncate';
+        }
+      });
     }
 
     // Helper membuat 1 kartu pertandingan (dibedakan visual Akan Datang vs Selesai)
@@ -1894,8 +1974,12 @@
         tbodySuperLeague.innerHTML = superLeagueData.map(formatRow).join('');
         const persibRow = superLeagueData.find(r => r.is_persib);
         const sub = document.getElementById('sub-superleague');
+        const ksub = document.getElementById('ktab-sub-superleague');
         if (sub && persibRow) {
           sub.innerText = `Persib Peringkat ${persibRow.rank} (${persibRow.pts} Poin)`;
+        }
+        if (ksub && persibRow) {
+          ksub.innerText = `#${persibRow.rank} • ${persibRow.pts} Pts`;
         }
       }
 
@@ -1906,8 +1990,13 @@
         tbodyAcl.innerHTML = aclData.map(formatRow).join('');
         const persibRow = aclData.find(r => r.is_persib);
         const sub = document.getElementById('sub-acl');
+        const ksub = document.getElementById('ktab-sub-acl');
         if (sub && persibRow) {
           sub.innerText = `Persib Peringkat ${persibRow.rank} (${persibRow.pts} Poin)`;
+        }
+        if (ksub) {
+          const br = currentData.standings.acl_two_bracket;
+          ksub.innerText = (br && br.status === 'drawn') ? '16 Besar ★' : (persibRow ? `#${persibRow.rank} • ${persibRow.pts} Pts` : '16 Besar ★');
         }
       }
 
@@ -1918,10 +2007,17 @@
         tbodyShopee.innerHTML = shopeeData.map(formatRow).join('');
         const persibRow = shopeeData.find(r => r.is_persib);
         const sub = document.getElementById('sub-shopee');
+        const ksub = document.getElementById('ktab-sub-shopee');
         if (sub && persibRow) {
           sub.innerText = `Persib Peringkat ${persibRow.rank} (${persibRow.pts} Poin)`;
         }
+        if (ksub && persibRow) {
+          ksub.innerText = `#${persibRow.rank} • ${persibRow.pts} Pts`;
+        }
       }
+
+      // Pastikan state sub-tab grid 2x2 sinkron
+      setKlasemenTab(currentKlasemenTab);
 
       // 4. Update Keterangan Skenario Lolos/Juara Secara Dinamis
       renderScenarios();
@@ -2130,56 +2226,187 @@
       }
     }
 
-    // Render Bagan Fase Gugur Piala Liga (I.League Cup 2026/27)
+    // Render Bagan Pohon Horizontal Piala Liga (I.League Cup 2026/27: 12 Besar -> 8 Besar -> Semifinal -> Final)
+    let currentLeagueCupSide = 'persib_side';
+
+    function setLeagueCupSide(side) {
+      currentLeagueCupSide = side === 'other_side' ? 'other_side' : 'persib_side';
+      const tabP = document.getElementById('lc-tab-persib');
+      const tabO = document.getElementById('lc-tab-other');
+      if (tabP) {
+        tabP.className = currentLeagueCupSide === 'persib_side'
+          ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow'
+          : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white';
+      }
+      if (tabO) {
+        tabO.className = currentLeagueCupSide === 'other_side'
+          ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow'
+          : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white';
+      }
+      renderLeagueCupBracket();
+    }
+
     function renderLeagueCupBracket() {
       const container = document.getElementById('leaguecup-bracket-container');
       const lc = currentData && currentData.standings && currentData.standings.league_cup;
       if (!container || !lc) return;
 
       const subEl = document.getElementById('sub-leaguecup');
-      if (subEl && lc.persib_status) {
-        subEl.innerText = 'Bye 8 Besar';
-      }
+      const ksubEl = document.getElementById('ktab-sub-leaguecup');
+      if (subEl && lc.persib_status) subEl.innerText = 'Bye 8 Besar';
+      if (ksubEl) ksubEl.innerText = 'Bye 8 Besar';
 
-      container.innerHTML = (lc.brackets || []).map(br => `
-        <div class="rounded-xl p-2.5 border ${br.is_persib_path ? 'bg-blue-950/40 border-cyan-400/40' : 'bg-slate-900/60 border-slate-800/80'} space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider ${br.is_persib_path ? 'text-cyan-300' : 'text-slate-400'}">
-              ${br.name}
-            </span>
-            ${br.is_persib_path ? '<span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[8px] font-bold shrink-0">JALUR PERSIB</span>' : ''}
-          </div>
-          <div class="space-y-2">
-            ${(br.matches || []).map(m => `
-              <div class="p-2.5 rounded-lg border ${m.is_persib ? 'bg-persib-blue/25 border-cyan-400/50 shadow-sm' : 'bg-slate-950/60 border-slate-800/70'}">
-                <div class="flex flex-wrap items-center justify-between gap-1 text-[9px] mb-2">
-                  <span class="font-bold ${m.is_persib ? 'text-cyan-200' : 'text-slate-400'}">${m.code} • ${m.label}</span>
-                  <span class="text-slate-400 font-medium shrink-0">${m.date}</span>
-                </div>
-                <div class="space-y-2 text-[11px]">
-                  <!-- Tim 1 -->
-                  <div class="flex flex-col gap-0.5">
-                    <div class="flex items-center gap-1.5 leading-snug">
-                      ${m.team_a.includes('Persib') ? '<img src="assets/logos/persib.png" alt="Persib" class="w-3.5 h-3.5 object-contain shrink-0">' : ''}
-                      <span class="${m.team_a.includes('Persib') ? 'text-white font-black' : 'font-semibold text-slate-200'}">${m.team_a}</span>
-                    </div>
-                    ${m.team_a_note ? `<span class="text-[9px] text-slate-400 leading-tight">${m.team_a_note}</span>` : ''}
-                  </div>
+      const tree = lc.tree;
+      const side = tree && tree[currentLeagueCupSide];
+      if (!tree || !side || !side.r12 || side.r12.length < 4) return;
 
-                  <!-- Tim 2 -->
-                  <div class="flex flex-col gap-0.5 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-1.5 leading-snug">
-                      ${m.team_b.includes('Persib') ? '<img src="assets/logos/persib.png" alt="Persib" class="w-3.5 h-3.5 object-contain shrink-0">' : ''}
-                      <span class="${m.team_b.includes('Persib') ? 'text-white font-black' : 'font-semibold text-slate-200'}">${m.team_b}</span>
-                    </div>
-                    ${m.team_b_note ? `<span class="text-[9px] ${m.team_b.includes('Persib') ? 'text-cyan-300 font-semibold' : 'text-slate-400'} leading-tight">${m.team_b_note}</span>` : ''}
-                  </div>
-                </div>
+      const r12 = side.r12;
+      const qf = side.qf || [];
+      const sf = side.sf || {};
+      const fin = tree.final || { team_a: 'Juara Bagan 2', team_b: 'Juara Bagan 1', date: '19 Mei 2027' };
+
+      const qf0Persib = Boolean(qf[0] && qf[0].is_persib_path);
+      const qf1Persib = Boolean(qf[1] && qf[1].is_persib_path);
+      const sfPersib = Boolean(sf && sf.is_persib_path);
+
+      // Semua teks memakai whitespace-normal + leading-snug (TIDAK ada truncate / ...) agar 100% terbaca
+      const renderR12Node = (m) => {
+        const isP = Boolean(m.is_persib);
+        const cardStyle = isP
+          ? 'bg-gradient-to-br from-persib-blue/50 to-[#0B1936] border border-cyan-400/70 shadow-md shadow-cyan-950/50'
+          : 'bg-slate-950/85 border border-slate-800/90';
+
+        if (m.is_bye) {
+          return `
+            <div class="w-[178px] min-h-[78px] rounded-xl p-2.5 ${cardStyle} flex flex-col justify-center gap-1 shrink-0">
+              <div class="flex items-center justify-between gap-1 text-[9px]">
+                <span class="font-black ${isP ? 'text-cyan-300' : 'text-slate-300'}">${m.code}</span>
+                <span class="px-1.5 py-0.5 rounded ${isP ? 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/35' : 'bg-slate-800 text-slate-300'} text-[8px] font-bold">BYE</span>
               </div>
-            `).join('')}
+              <div class="flex items-center gap-1.5 text-[11px] leading-snug whitespace-normal break-words">
+                ${m.logo_a ? `<img src="${m.logo_a}" alt="" class="w-4 h-4 object-contain shrink-0">` : ''}
+                <span class="${isP ? 'text-white font-black' : 'text-slate-100 font-bold'}">${m.team_a}</span>
+              </div>
+              <div class="text-[9px] ${isP ? 'text-cyan-200 font-semibold' : 'text-slate-400'} leading-tight">${m.note || m.date}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="w-[178px] min-h-[78px] rounded-xl p-2 ${cardStyle} flex flex-col justify-center gap-1.5 shrink-0">
+            <div class="flex items-center justify-between gap-1 text-[9px]">
+              <span class="font-bold text-slate-400">${m.code}</span>
+              <span class="text-slate-500">${m.date || ''}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-100 leading-snug whitespace-normal break-words">${m.team_a}</div>
+            <div class="border-t border-white/10 pt-1 text-[11px] font-semibold text-slate-200 leading-snug whitespace-normal break-words">${m.team_b}</div>
+          </div>
+        `;
+      };
+
+      const renderStageNode = (m, isHighlight, widthClass = 'w-[172px]') => {
+        const aIsP = (m.team_a || '').toLowerCase().includes('persib');
+        const bIsP = (m.team_b || '').toLowerCase().includes('persib');
+        const aMuted = (m.team_a || '').includes('Pemenang');
+        const bMuted = (m.team_b || '').includes('Pemenang');
+        const cardStyle = isHighlight
+          ? 'bg-gradient-to-br from-persib-blue/45 to-[#0B1936] border border-cyan-400/65 shadow-md shadow-cyan-950/50'
+          : 'bg-slate-950/85 border border-slate-800/90';
+
+        return `
+          <div class="${widthClass} rounded-xl p-2.5 ${cardStyle} space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between gap-1 text-[9px]">
+              <span class="font-black ${isHighlight ? 'text-cyan-300' : 'text-slate-400'}">${m.code || ''}</span>
+              <span class="text-slate-400">${m.date || ''}</span>
+            </div>
+            <div class="flex items-start gap-1.5 text-[11px] leading-snug whitespace-normal break-words">
+              ${m.logo_a ? `<img src="${m.logo_a}" alt="" class="w-3.5 h-3.5 object-contain shrink-0 mt-0.5">` : ''}
+              <span class="${aIsP ? 'text-white font-black' : aMuted ? 'text-slate-300 font-medium' : 'text-slate-100 font-semibold'}">${m.team_a || 'TBD'}</span>
+            </div>
+            <div class="border-t border-white/10 pt-1.5 flex items-start gap-1.5 text-[11px] leading-snug whitespace-normal break-words">
+              ${m.logo_b ? `<img src="${m.logo_b}" alt="" class="w-3.5 h-3.5 object-contain shrink-0 mt-0.5">` : ''}
+              <span class="${bIsP ? 'text-white font-black' : bMuted ? 'text-slate-300 font-medium' : 'text-slate-100 font-semibold'}">${m.team_b || 'TBD'}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const cTop = qf0Persib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cTopLine = qf0Persib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+      const cBot = qf1Persib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cBotLine = qf1Persib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+      const cSf = sfPersib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cSfLine = sfPersib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+
+      container.innerHTML = `
+        <div class="min-w-[754px] py-1.5">
+          <!-- Header Kolom Babak -->
+          <div class="grid grid-cols-[178px_26px_172px_26px_162px_26px_156px] items-center mb-2.5 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">12 Besar (12–13 Jan)</div>
+            <div></div>
+            <div class="text-[10px] font-black uppercase tracking-wider text-cyan-300">8 Besar ★ (26–27 Jan)</div>
+            <div></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Semifinal (21 Apr)</div>
+            <div></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Final (19 Mei)</div>
+          </div>
+
+          <!-- Pohon Bagan 4 Kolom -->
+          <div class="grid grid-cols-[178px_26px_172px_26px_162px_26px_156px] items-center">
+            <!-- Kolom 1: 12 Besar (3 Partai + 1 Bye) -->
+            <div class="space-y-3">
+              ${renderR12Node(r12[0])}
+              ${renderR12Node(r12[1])}
+              ${renderR12Node(r12[2])}
+              ${renderR12Node(r12[3])}
+            </div>
+
+            <!-- Konektor 12B -> 8B -->
+            <div class="flex flex-col justify-around h-full py-10">
+              <div class="h-[96px] border-r-2 border-t-2 border-b-2 ${cTop} rounded-r-lg relative">
+                <div class="w-3 h-0.5 ${cTopLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+              <div class="h-[96px] border-r-2 border-t-2 border-b-2 ${cBot} rounded-r-lg relative mt-7">
+                <div class="w-3 h-0.5 ${cBotLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+            </div>
+
+            <!-- Kolom 2: 8 Besar / QF (2 Partai) -->
+            <div class="flex flex-col justify-around h-full py-8 gap-20">
+              ${renderStageNode(qf[0] || { code: 'QF 1', team_a: 'TBD', team_b: 'TBD' }, qf0Persib, 'w-[172px]')}
+              ${renderStageNode(qf[1] || { code: 'QF 2', team_a: 'TBD', team_b: 'TBD' }, qf1Persib, 'w-[172px]')}
+            </div>
+
+            <!-- Konektor 8B -> Semifinal -->
+            <div class="flex items-center h-full">
+              <div class="w-full h-[196px] border-r-2 border-t-2 border-b-2 ${cSf} rounded-r-lg relative">
+                <div class="w-3 h-0.5 ${cSfLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+            </div>
+
+            <!-- Kolom 3: Semifinal (1 Partai) -->
+            <div class="flex items-center h-full">
+              ${renderStageNode(sf, sfPersib, 'w-[162px]')}
+            </div>
+
+            <!-- Konektor Semifinal -> Final -->
+            <div class="flex items-center h-full">
+              <div class="w-full h-0.5 ${cSfLine}"></div>
+            </div>
+
+            <!-- Kolom 4: Final Piala Liga -->
+            <div class="flex items-center h-full">
+              <div class="w-[156px] rounded-xl p-2.5 bg-gradient-to-b from-persib-blue/50 to-slate-950 border border-cyan-400/50 text-center space-y-1.5 shadow-lg shadow-cyan-950/40">
+                <div class="text-[10px] font-black text-cyan-300 tracking-wide">🏆 FINAL PIALA LIGA</div>
+                <div class="text-[11px] font-bold text-white leading-snug whitespace-normal">${fin.team_a}</div>
+                <div class="text-[9px] text-slate-400">vs</div>
+                <div class="text-[11px] font-bold text-slate-200 leading-snug whitespace-normal">${fin.team_b}</div>
+                <div class="text-[9px] text-slate-400 pt-1 border-t border-white/10">${fin.date || '19 Mei 2027'}</div>
+              </div>
+            </div>
           </div>
         </div>
-      `).join('');
+      `;
 
       if (lc.scenario) {
         const badgeEl = document.getElementById('sc-leaguecup-badge');
