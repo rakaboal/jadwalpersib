@@ -256,6 +256,141 @@ function jsonResponse(data, status = 200) {
   });
 }
 
+// Ekstrak __NEXT_DATA__ JSON dari halaman FotMob
+function extractFotmobNextData(html) {
+  const match = String(html || '').match(/<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
+  if (!match || !match[1]) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch (_) {
+    return null;
+  }
+}
+
+// Ambil Live Score + Menit + Pencetak Gol Persib dari FotMob (di-cache 60 detik di Cloudflare Edge)
+async function fetchPersibLiveScore() {
+  const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+  const teamRes = await fetch('https://www.fotmob.com/teams/165196/overview/persib-bandung', {
+    headers: { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml' }
+  });
+  if (!teamRes.ok) {
+    throw new Error(`FotMob team page HTTP ${teamRes.status}`);
+  }
+  const teamHtml = await teamRes.text();
+  const parsed = extractFotmobNextData(teamHtml);
+  const team = parsed?.props?.pageProps?.fallback?.['team-165196'];
+  if (!team) {
+    throw new Error('Gagal membaca struktur data FotMob.');
+  }
+
+  const allFixtures = team?.fixtures?.allFixtures?.fixtures || [];
+  const nowMs = Date.now();
+
+  // Cari laga yang sedang LIVE atau paling dekat dalam jendela matchday (-30 menit s/d +3.5 jam dari kick-off)
+  let target =
+    allFixtures.find((f) => f?.status?.started && !f?.status?.finished && !f?.status?.cancelled) ||
+    team?.overview?.nextMatch ||
+    null;
+
+  // Jika tidak ada yang sedang started, cek laga dalam jendela hari ini (termasuk yang baru saja FT < 3 jam lalu)
+  if (!target || !target?.status?.started) {
+    const windowMatch = allFixtures.find((f) => {
+      const utc = f?.status?.utcTime;
+      if (!utc || f?.status?.cancelled) return false;
+      const diffMin = (nowMs - Date.parse(utc)) / 60000;
+      return diffMin >= -30 && diffMin <= 210;
+    });
+    if (windowMatch) target = windowMatch;
+  }
+
+  if (!target) {
+    return {
+      ok: true,
+      hasMatch: false,
+      fetchedAt: new Date().toISOString()
+    };
+  }
+
+  const status = target.status || {};
+  let started = Boolean(status.started);
+  let finished = Boolean(status.finished);
+  let homeScore = target.home?.score ?? 0;
+  let awayScore = target.away?.score ?? 0;
+  let scoreStr = status.scoreStr || (started ? `${homeScore} - ${awayScore}` : null);
+  let liveShort = (status.liveTime?.short || status.reason?.short || '').replace(/[\u200E\u200F]/g, '').trim();
+  let isHalftime = /^HT$/i.test(liveShort) || /^half/i.test(status.reason?.long || '');
+  let goals = [];
+  let redCards = { home: 0, away: 0 };
+
+  // Jika punya pageUrl & masuk jendela matchday, tarik detail halaman laga untuk menit live + pencetak gol real-time!
+  const kickoffMs = status.utcTime ? Date.parse(status.utcTime) : 0;
+  const minsFromKickoff = kickoffMs ? (nowMs - kickoffMs) / 60000 : -999;
+  const pageUrl = target.pageUrl;
+
+  if (pageUrl && (started || (minsFromKickoff >= -15 && minsFromKickoff <= 210))) {
+    try {
+      const cleanPath = String(pageUrl).split('#')[0];
+      const matchRes = await fetch(`https://www.fotmob.com${cleanPath}`, {
+        headers: { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml' }
+      });
+      if (matchRes.ok) {
+        const matchHtml = await matchRes.text();
+        const mp = extractFotmobNextData(matchHtml);
+        const hdr = mp?.props?.pageProps?.header;
+        if (hdr) {
+          const hs = hdr.status || {};
+          started = Boolean(hs.started);
+          finished = Boolean(hs.finished);
+          const teams = Array.isArray(hdr.teams) ? hdr.teams : [];
+          if (teams.length >= 2) {
+            homeScore = teams[0]?.score ?? homeScore;
+            awayScore = teams[1]?.score ?? awayScore;
+          }
+          scoreStr = hs.scoreStr || (started ? `${homeScore} - ${awayScore}` : scoreStr);
+          liveShort = (hs.liveTime?.short || hs.reason?.short || liveShort || '').replace(/[\u200E\u200F]/g, '').trim();
+          isHalftime = /^HT$/i.test(liveShort) || /^half/i.test(hs.reason?.long || '');
+          redCards = {
+            home: Number(hs.numberOfHomeRedCards || 0),
+            away: Number(hs.numberOfAwayRedCards || 0)
+          };
+        }
+        const evList = mp?.props?.pageProps?.content?.matchFacts?.events?.events || [];
+        goals = evList
+          .filter((e) => e && (e.type === 'Goal' || e.type === 'OwnGoal'))
+          .map((e) => ({
+            time: String(e.timeStr || e.time || '').trim(),
+            player: e.player?.name || e.nameStr || 'Gol',
+            isHome: Boolean(e.isHome),
+            isOwnGoal: Boolean(e.ownGoal || e.type === 'OwnGoal'),
+            isPenalty: Boolean(e.isPenalty)
+          }));
+      }
+    } catch (_) {
+      // Fallback ke data team page jika detail match gagal sementara
+    }
+  }
+
+  return {
+    ok: true,
+    hasMatch: true,
+    matchId: String(target.id || ''),
+    homeName: target.home?.name || 'Persib Bandung',
+    awayName: target.away?.name || target.opponent?.name || 'Lawan',
+    homeScore: Number(homeScore || 0),
+    awayScore: Number(awayScore || 0),
+    scoreStr: scoreStr || `${homeScore} - ${awayScore}`,
+    started,
+    finished,
+    isLive: started && !finished,
+    isHalftime: started && !finished && isHalftime,
+    liveLabel: finished ? 'FT' : (liveShort || (started ? 'LIVE' : '')),
+    kickoffUtc: status.utcTime || null,
+    goals,
+    redCards,
+    fetchedAt: new Date().toISOString()
+  };
+}
+
 // Proses pengiriman batch notifikasi 1 jam sebelum kick-off (dipanggil oleh Cron)
 async function processMatchReminders(env) {
   if (!env.PUSH_DB || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_JWK) {
@@ -715,6 +850,35 @@ export default {
         });
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message || 'Gagal menyimpan status pemain.' }, 500);
+      }
+    }
+
+    // 3g. Publik API: Live Score Real-time per 1 Menit (Edge-Cached 55 Detik di Cloudflare)
+    if (url.pathname === '/api/live-score' && request.method === 'GET') {
+      const cacheKey = new Request('https://jadwalpersib.fans/api/live-score?v=1', { method: 'GET' });
+      const cache = caches.default;
+      const forceBypass = url.searchParams.get('fresh') === '1';
+
+      if (!forceBypass) {
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          return cached;
+        }
+      }
+
+      try {
+        const liveData = await fetchPersibLiveScore();
+        const res = new Response(JSON.stringify(liveData), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=55, s-maxage=55'
+          }
+        });
+        ctx.waitUntil(cache.put(cacheKey, res.clone()));
+        return res;
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || 'Gagal memuat live score.' }, 502);
       }
     }
 
