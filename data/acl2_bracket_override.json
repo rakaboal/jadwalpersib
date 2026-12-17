@@ -1,0 +1,181 @@
+{
+  "enabled": true,
+  "status": "drawn",
+  "status_label": "16 Besar Resmi",
+  "source": "Hasil Drawing Resmi AFC (17 Des 2026)",
+  "persib_draw_summary": "Persib Bandung bertemu <strong class=\"text-white\">BG Pathum United</strong> (Thailand) di Babak 16 Besar (Leg 1 <strong class=\"text-cyan-200\">AWAY</strong>, Leg 2 <strong class=\"text-cyan-200\">HOME</strong>). Jika lolos ke Perempat Final (QF-E2), Persib akan menghadapi pemenang <strong class=\"text-white\">Phnom Penh Crown FC vs FC Machida Zelvia</strong>.",
+  "final": {
+    "code": "FINAL",
+    "team_a": "Juara Zona Timur",
+    "team_b": "Juara Zona Barat",
+    "score_a": "-",
+    "score_b": "-",
+    "date": "Mei 2027"
+  },
+  "east": {
+    "r16": [
+      {
+        "code": "R16-E1",
+        "is_persib": false,
+        "team_a": "Shanghai Shenhua FC",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/6628.png",
+        "team_b": "Lion City Sailors FC",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-E2",
+        "is_persib": false,
+        "team_a": "FC Seoul",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+        "team_b": "Gangwon FC",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/164734.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-E3",
+        "is_persib": true,
+        "team_a": "BG Pathum United",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+        "team_b": "Persib Bandung",
+        "logo_b": "assets/logos/persib.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-E4",
+        "is_persib": false,
+        "team_a": "Phnom Penh Crown FC",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/202520.png",
+        "team_b": "FC Machida Zelvia",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/194011.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      }
+    ],
+    "qf": [
+      {
+        "code": "QF-E1",
+        "is_persib_path": false,
+        "team_a": "Pemenang R16-E1",
+        "logo_a": "",
+        "team_b": "Pemenang R16-E2",
+        "logo_b": "",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Mar 2027"
+      },
+      {
+        "code": "QF-E2",
+        "is_persib_path": true,
+        "team_a": "Pemenang R16-E3",
+        "logo_a": "",
+        "team_b": "Pemenang R16-E4",
+        "logo_b": "",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Mar 2027"
+      }
+    ],
+    "sf": {
+      "code": "SF-TIMUR",
+      "is_persib_path": true,
+      "team_a": "Pemenang QF-E1",
+      "logo_a": "",
+      "team_b": "Pemenang QF-E2",
+      "logo_b": "",
+      "score_a": "-",
+      "score_b": "-",
+      "date": "Apr 2027"
+    }
+  },
+  "west": {
+    "r16": [
+      {
+        "code": "R16-W1",
+        "is_persib": false,
+        "team_a": "Kuwait SC",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101713.png",
+        "team_b": "Al Shorta",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/101655.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-W2",
+        "is_persib": false,
+        "team_a": "Al Rayyan SC",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101898.png",
+        "team_b": "Al Jazira Club",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/102101.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-W3",
+        "is_persib": false,
+        "team_a": "FC Arkadag",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/1689659.png",
+        "team_b": "Al Taawoun FC",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/205686.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      },
+      {
+        "code": "R16-W4",
+        "is_persib": false,
+        "team_a": "Al Hussein",
+        "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101688.png",
+        "team_b": "Al Wahda FC",
+        "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/102122.png",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Feb 2027"
+      }
+    ],
+    "qf": [
+      {
+        "code": "QF-W1",
+        "is_persib_path": false,
+        "team_a": "Pemenang R16-W1",
+        "logo_a": "",
+        "team_b": "Pemenang R16-W2",
+        "logo_b": "",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Mar 2027"
+      },
+      {
+        "code": "QF-W2",
+        "is_persib_path": false,
+        "team_a": "Pemenang R16-W3",
+        "logo_a": "",
+        "team_b": "Pemenang R16-W4",
+        "logo_b": "",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Mar 2027"
+      }
+    ],
+    "sf": {
+      "code": "SF-BARAT",
+      "is_persib_path": false,
+      "team_a": "Pemenang QF-W1",
+      "logo_a": "",
+      "team_b": "Pemenang QF-W2",
+      "logo_b": "",
+      "score_a": "-",
+      "score_b": "-",
+      "date": "Apr 2027"
+    }
+  }
+}

@@ -2101,12 +2101,15 @@
       // Update catatan di bawah bagan
       if (noteEl) {
         if (br.status === 'drawn') {
+          const detailCopy = (regKey === 'east' && br.persib_draw_summary)
+            ? br.persib_draw_summary
+            : 'Babak 16 Besar hingga Semifinal dimainkan format <strong class="text-white">2 Leg (HOME & AWAY)</strong>. Pemenang Zona Barat akan bertemu Juara Zona Timur di Final ACL 2.';
           noteEl.innerHTML = `
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-bold text-cyan-300">✅ Hasil Drawing 16 Besar Resmi</span>
-              <span class="text-[9px] text-slate-400">${br.source || 'FotMob'}</span>
+              <span class="text-[9px] text-slate-400">${br.source || 'AFC / FotMob'}</span>
             </div>
-            <p class="text-slate-300">Babak 16 Besar hingga Semifinal dimainkan format <strong class="text-white">2 Leg (HOME & AWAY)</strong>. Jalur Persib disorot warna biru & cyan.</p>
+            <p class="text-slate-300">${detailCopy}</p>
           `;
         } else if (regKey === 'east') {
           const opps = (br.persib_possible_opponents || []).join(' • ') || 'Runner-up Grup F / G / H';
