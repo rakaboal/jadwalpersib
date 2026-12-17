@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-17T18:26:13+07:00",
-    "last_updated_formatted": "18:26:13 WIB",
+    "last_updated": "2026-12-17T18:58:05+07:00",
+    "last_updated_formatted": "18:58:05 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -3280,12 +3280,9 @@ window.PERSIB_DATA = {
       "nation": "Jepang",
       "market_value": "Rp 6,95 Miliar",
       "stat": "Gelandang Tengah • Persib Bandung",
-      "status": "INJURED",
+      "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/218277-1758466151.jpg",
-      "note": {
-        "label": "Cedera Otot Betis",
-        "detail": "Evaluasi Tim Medis"
-      },
+      "note": null,
       "tm_id": "218277",
       "contract_until": null,
       "contract_formatted": null,
@@ -3448,12 +3445,9 @@ window.PERSIB_DATA = {
       "nation": "Indonesia",
       "market_value": "Rp 1,30 Miliar",
       "stat": "Sayap Kanan • Persib Bandung",
-      "status": "INJURED",
+      "status": "FIT",
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/506019-1737431818.png",
-      "note": {
-        "label": "Pemulihan Ligamen ACL Pasca Operasi",
-        "detail": "November 2026"
-      },
+      "note": null,
       "tm_id": "506019",
       "contract_until": null,
       "contract_formatted": null,

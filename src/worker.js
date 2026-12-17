@@ -217,6 +217,35 @@ async function ensureSchema(db) {
     .run();
 }
 
+async function ensureSquadOverrideSchema(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS squad_overrides (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        player_name TEXT NOT NULL,
+        competition TEXT NOT NULL DEFAULT 'Semua Kompetisi',
+        status TEXT NOT NULL,
+        label TEXT NOT NULL DEFAULT '',
+        detail TEXT NOT NULL DEFAULT '',
+        updated_at TEXT NOT NULL,
+        UNIQUE(player_name, competition)
+      )`
+    )
+    .run();
+}
+
+async function listSquadOverrides(db) {
+  await ensureSquadOverrideSchema(db);
+  const { results } = await db
+    .prepare(
+      `SELECT id, player_name, competition, status, label, detail, updated_at
+       FROM squad_overrides
+       ORDER BY updated_at DESC, id DESC`
+    )
+    .all();
+  return results || [];
+}
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -578,6 +607,114 @@ export default {
         }, 502);
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message || 'Gagal menghubungi GitHub API.' }, 500);
+      }
+    }
+
+    // 3e. Publik API: Ambil daftar aktif override Cedera & Sanksi pemain dari Cloudflare D1 (Instant Live)
+    if (url.pathname === '/api/squad-overrides' && request.method === 'GET') {
+      if (!env.PUSH_DB) {
+        return jsonResponse({ ok: true, overrides: [] });
+      }
+      try {
+        const overrides = await listSquadOverrides(env.PUSH_DB);
+        return jsonResponse({ ok: true, overrides });
+      } catch (err) {
+        return jsonResponse({ ok: false, overrides: [], error: err.message || 'Gagal memuat status skuad.' }, 500);
+      }
+    }
+
+    // 3f. Admin API: Tambah / Ubah / Hapus status Cedera & Sanksi pemain per kompetisi (Dilindungi ADMIN_PIN)
+    if (url.pathname === '/api/admin/squad-override' && request.method === 'POST') {
+      if (!env.PUSH_DB) {
+        return jsonResponse({ ok: false, error: 'Database Cloudflare D1 (PUSH_DB) belum terhubung.' }, 503);
+      }
+      const hasPin = Boolean(env.ADMIN_PIN && env.ADMIN_PIN.trim());
+      if (!hasPin) {
+        return jsonResponse({ ok: false, error: 'Secret ADMIN_PIN belum dipasang di Cloudflare Workers.' }, 503);
+      }
+
+      try {
+        let body = {};
+        try {
+          body = await request.json();
+        } catch (_) {}
+
+        const providedPin = ((request.headers.get('X-Admin-Pin') || (body && body.pin) || '') + '').trim();
+        if (!providedPin || providedPin !== env.ADMIN_PIN.trim()) {
+          return jsonResponse({ ok: false, unauthorized: true, error: 'PIN Admin salah. Periksa kembali PIN kamu.' }, 401);
+        }
+
+        await ensureSquadOverrideSchema(env.PUSH_DB);
+        const action = String((body && body.action) || 'upsert').toLowerCase();
+
+        if (action === 'delete') {
+          if (body && body.id != null) {
+            await env.PUSH_DB.prepare('DELETE FROM squad_overrides WHERE id = ?').bind(Number(body.id)).run();
+          } else if (body && body.player_name) {
+            const pName = String(body.player_name).trim();
+            const comp = String(body.competition || '').trim();
+            if (comp && comp !== 'Semua Kompetisi') {
+              await env.PUSH_DB.prepare('DELETE FROM squad_overrides WHERE player_name = ? AND competition = ?')
+                .bind(pName, comp)
+                .run();
+            } else {
+              await env.PUSH_DB.prepare('DELETE FROM squad_overrides WHERE player_name = ?').bind(pName).run();
+            }
+          }
+          const overrides = await listSquadOverrides(env.PUSH_DB);
+          return jsonResponse({ ok: true, overrides });
+        }
+
+        const playerName = String((body && body.player_name) || '').trim();
+        const statusRaw = String((body && body.status) || '').trim().toUpperCase();
+        const competition = String((body && body.competition) || 'Semua Kompetisi').trim() || 'Semua Kompetisi';
+        const label = String((body && body.label) || '').trim();
+        const detail = String((body && body.detail) || '').trim();
+
+        if (!playerName) {
+          return jsonResponse({ ok: false, error: 'Pilih nama pemain terlebih dahulu.' }, 400);
+        }
+
+        if (statusRaw === 'FIT' || statusRaw === 'ACTIVE' || statusRaw === 'NORMAL') {
+          if (competition === 'Semua Kompetisi') {
+            await env.PUSH_DB.prepare('DELETE FROM squad_overrides WHERE player_name = ?').bind(playerName).run();
+          } else {
+            await env.PUSH_DB.prepare('DELETE FROM squad_overrides WHERE player_name = ? AND competition = ?')
+              .bind(playerName, competition)
+              .run();
+          }
+          const overrides = await listSquadOverrides(env.PUSH_DB);
+          return jsonResponse({ ok: true, message: `${playerName} dikembalikan ke status Fit.`, overrides });
+        }
+
+        if (statusRaw !== 'INJURED' && statusRaw !== 'SUSPENDED') {
+          return jsonResponse({ ok: false, error: 'Status harus FIT, INJURED, atau SUSPENDED.' }, 400);
+        }
+
+        const finalLabel = label || (statusRaw === 'INJURED' ? 'Cedera' : 'Sanksi / Akumulasi Kartu');
+        const finalDetail = detail || (statusRaw === 'INJURED' ? 'Dalam pemantauan tim medis' : `Absen di ${competition}`);
+        const nowIso = new Date().toISOString();
+
+        await env.PUSH_DB.prepare(
+          `INSERT INTO squad_overrides (player_name, competition, status, label, detail, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?)
+           ON CONFLICT(player_name, competition) DO UPDATE SET
+             status = excluded.status,
+             label = excluded.label,
+             detail = excluded.detail,
+             updated_at = excluded.updated_at`
+        )
+          .bind(playerName, competition, statusRaw, finalLabel, finalDetail, nowIso)
+          .run();
+
+        const overrides = await listSquadOverrides(env.PUSH_DB);
+        return jsonResponse({
+          ok: true,
+          message: `Status ${playerName} (${competition}) langsung live!`,
+          overrides
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || 'Gagal menyimpan status pemain.' }, 500);
       }
     }
 

@@ -1139,52 +1139,148 @@
           </div>
         </div>
 
-        <!-- 2. Tombol Utama: Update Data Sekarang -->
-        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/45 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-black text-white uppercase tracking-wide inline-flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
-              <span>Update Data Live</span>
-            </span>
-            <span id="admin-bot-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">
-              Siap
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            Memicu bot GitHub Actions untuk langsung menarik skor, klasemen tim lain, jadwal, &amp; skuad terbaru dari FotMob + Transfermarkt. Live di <strong class="text-white">jadwalpersib.fans</strong> dalam <strong class="text-cyan-300">±60–90 detik</strong>.
-          </p>
-
-          <button onclick="triggerAdminDataUpdate()" id="btn-admin-trigger-update" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
-            <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
-            <span>Update Data Sekarang</span>
+        <!-- Navigasi 2 Sub-Tab Panel Admin (Update Bot | Cedera & Sanksi) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800">
+          <button onclick="switchAdminTab('bot')" id="admin-tab-btn-bot" class="min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Update Bot</span>
           </button>
+          <button onclick="switchAdminTab('squad')" id="admin-tab-btn-squad" class="min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all text-slate-400 hover:text-white inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="heart-pulse" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Cedera &amp; Sanksi</span>
+            <span id="admin-override-count" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold leading-none">0</span>
+          </button>
+        </div>
 
-          <!-- Feedback & Progress Polling -->
-          <div id="admin-update-feedback" class="hidden p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 text-[11px] leading-relaxed space-y-2">
-            <p id="admin-update-feedback-text" class="text-slate-200"></p>
+        <!-- TAB ADMIN 1: UPDATE BOT & NOTIF -->
+        <div id="admin-pane-bot" class="space-y-3">
+          <!-- 2. Tombol Utama: Update Data Sekarang -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/45 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <a id="admin-run-link" href="https://github.com/rakaboal/jadwalpersib/actions" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 hover:underline font-semibold inline-flex items-center gap-1">
-                <span>Lihat Log GitHub</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-              <button id="btn-admin-reload" onclick="window.location.reload()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[10px] active:scale-95 transition-all inline-flex items-center gap-1">
-                <i data-lucide="rotate-cw" class="w-3 h-3"></i>
-                <span>Refresh Web</span>
-              </button>
+              <span class="text-[11px] font-black text-white uppercase tracking-wide inline-flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+                <span>Update Data Live</span>
+              </span>
+              <span id="admin-bot-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">
+                Siap
+              </span>
             </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Memicu bot GitHub Actions untuk langsung menarik skor, klasemen tim lain, jadwal, &amp; skuad terbaru dari FotMob + Transfermarkt. Live di <strong class="text-white">jadwalpersib.fans</strong> dalam <strong class="text-cyan-300">±60–90 detik</strong>.
+            </p>
+
+            <button onclick="triggerAdminDataUpdate()" id="btn-admin-trigger-update" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
+              <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
+              <span>Update Data Sekarang</span>
+            </button>
+
+            <!-- Feedback & Progress Polling -->
+            <div id="admin-update-feedback" class="hidden p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 text-[11px] leading-relaxed space-y-2">
+              <p id="admin-update-feedback-text" class="text-slate-200"></p>
+              <div class="flex items-center justify-between gap-2">
+                <a id="admin-run-link" href="https://github.com/rakaboal/jadwalpersib/actions" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 hover:underline font-semibold inline-flex items-center gap-1">
+                  <span>Lihat Log GitHub</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+                <button id="btn-admin-reload" onclick="window.location.reload()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[10px] active:scale-95 transition-all inline-flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                  <span>Refresh Web</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Aksi Tambahan Admin -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="closeAdminModal(); openReminderModal();" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+              <span>Tes Notif HP</span>
+            </button>
+            <button onclick="checkAdminBotStatus(true)" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+              <span>Cek Status Bot</span>
+            </button>
           </div>
         </div>
 
-        <!-- 3. Aksi Tambahan Admin -->
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="closeAdminModal(); openReminderModal();" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
-            <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
-            <span>Tes Notif HP</span>
-          </button>
-          <button onclick="checkAdminBotStatus(true)" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
-            <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
-            <span>Cek Status Bot</span>
-          </button>
+        <!-- TAB ADMIN 2: KELOLA CEDERA & SANKSI PER KOMPETISI (INSTANT D1 LIVE) -->
+        <div id="admin-pane-squad" class="hidden space-y-3">
+          <!-- Daftar Pemain Absen Aktif -->
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Pemain Absen Saat Ini</span>
+              <span class="text-[10px] text-cyan-300 font-semibold">Live 1 Detik (D1)</span>
+            </div>
+            <div id="admin-overrides-list" class="space-y-1.5">
+              <p class="text-[11px] text-slate-400">Semua pemain berstatus Fit.</p>
+            </div>
+          </div>
+
+          <!-- Form Tambah / Ubah Status Pemain -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/40 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-white uppercase tracking-wide inline-flex items-center gap-1.5">
+                <i data-lucide="user-cog" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+                <span>Atur Status Pemain</span>
+              </span>
+              <button onclick="resetAdminOverrideForm()" class="text-[10px] text-slate-400 hover:text-white underline">Reset</button>
+            </div>
+
+            <!-- 1. Pilih Pemain -->
+            <div class="space-y-1">
+              <label for="admin-ov-player" class="text-[10px] font-bold text-slate-300 block">Nama Pemain</label>
+              <select id="admin-ov-player" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white">
+                <option value="">-- Pilih Pemain Persib --</option>
+              </select>
+            </div>
+
+            <!-- 2. Pilih Status (3 Tombol Besar) -->
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-slate-300 block">Status Kondisi</span>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="selectAdminOvStatus('INJURED')" id="ov-status-injured" class="min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all bg-rose-600/30 border-rose-400/60 text-rose-100">
+                  Cedera
+                </button>
+                <button type="button" onclick="selectAdminOvStatus('SUSPENDED')" id="ov-status-suspended" class="min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-all bg-slate-900 border-slate-700 text-slate-300">
+                  Sanksi / Kartu
+                </button>
+                <button type="button" onclick="selectAdminOvStatus('FIT')" id="ov-status-fit" class="min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-all bg-slate-900 border-slate-700 text-slate-300">
+                  Fit (Normal)
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Berlaku di Kompetisi (Per Kompetisi vs Semua) -->
+            <div id="admin-ov-details-wrap" class="space-y-3">
+              <div class="space-y-1.5">
+                <span class="text-[10px] font-bold text-slate-300 block">Berlaku di Kompetisi</span>
+                <div class="flex flex-wrap gap-1.5" id="admin-ov-comp-chips">
+                  <!-- Diisi otomatis via JS -->
+                </div>
+                <p id="admin-ov-comp-hint" class="text-[10px] text-slate-400 leading-snug"></p>
+              </div>
+
+              <!-- 4. Preset Alasan Cepat -->
+              <div class="space-y-1.5">
+                <span class="text-[10px] font-bold text-slate-300 block">Alasan Singkat (Tap Preset atau Ketik)</span>
+                <div class="flex flex-wrap gap-1.5" id="admin-ov-preset-chips"></div>
+                <input id="admin-ov-label" type="text" placeholder="Contoh: Kartu Merah / Cedera Hamstring" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white placeholder-slate-500" />
+              </div>
+
+              <!-- 5. Estimasi / Keterangan -->
+              <div class="space-y-1">
+                <label for="admin-ov-detail" class="text-[10px] font-bold text-slate-300 block">Keterangan / Estimasi Kembali</label>
+                <input id="admin-ov-detail" type="text" placeholder="Contoh: Absen 3 laga Super League / Pulih 2 pekan" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white placeholder-slate-500" />
+              </div>
+            </div>
+
+            <button onclick="saveAdminSquadOverride()" id="btn-admin-save-override" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+              <span>Simpan Status (Langsung Live)</span>
+            </button>
+
+            <p id="admin-ov-feedback" class="hidden text-[11px] leading-relaxed text-center font-medium"></p>
+          </div>
         </div>
 
         <!-- Footer Modal Admin -->
@@ -1857,15 +1953,16 @@
       return list;
     }
 
-    // Render Skuad Pemain (dengan Filter Posisi & Kartu Lebih Tajam)
+    // Render Skuad Pemain (dengan Filter Posisi, Override D1 Per-Kompetisi, & Kartu Lebih Tajam)
     function renderPlayers() {
       const container = document.getElementById('players-container');
       if (!container || !currentData) return;
 
       const allPlayers = currentData.players || [];
+      const absentCount = allPlayers.filter(p => (p.active_overrides && p.active_overrides.length > 0) || p.status === 'INJURED' || p.status === 'SUSPENDED').length;
       const countEl = document.getElementById('squad-count');
       if (countEl) {
-        countEl.innerText = `${allPlayers.length} Pemain`;
+        countEl.innerText = absentCount > 0 ? `${allPlayers.length} Pemain • ${absentCount} Absen` : `${allPlayers.length} Pemain`;
       }
 
       // Update counter pada pil filter posisi
@@ -1883,34 +1980,61 @@
       const sorted = getSortedPlayers(filtered);
 
       container.innerHTML = sorted.map(p => {
-        const isInjured = p.status === 'INJURED';
-        const isSuspended = p.status === 'SUSPENDED';
+        // Kumpulkan semua status absen aktif (dukung multi-kompetisi dari D1 + fallback legacy p.note)
+        const overrides = (p.active_overrides && p.active_overrides.length > 0)
+          ? p.active_overrides
+          : ((p.status === 'INJURED' || p.status === 'SUSPENDED') && p.note
+              ? [{ status: p.status, competition: 'Semua Kompetisi', label: p.note.label, detail: p.note.detail }]
+              : []);
 
-        const borderCard = isInjured ? 'border-rose-800/60 bg-rose-950/20' : 
-                           isSuspended ? 'border-slate-700/70 bg-slate-800/45' : 
+        const hasInjured = overrides.some(o => o.status === 'INJURED');
+        const hasSuspended = overrides.some(o => o.status === 'SUSPENDED');
+        const isInjured = hasInjured;
+
+        const borderCard = hasInjured ? 'border-rose-800/60 bg-rose-950/20' : 
+                           hasSuspended ? 'border-cyan-700/50 bg-slate-900/75' : 
                            'border-slate-800/80 bg-persib-card/55 hover:border-blue-700/60';
 
+        // Badge ringkas di sebelah nama (per kompetisi jika spesifik!)
+        const headerStatusPills = overrides.map(ov => {
+          const isCompSpecific = ov.competition && ov.competition !== 'Semua Kompetisi';
+          const suffix = isCompSpecific ? ` • ${ov.competition}` : '';
+          if (ov.status === 'INJURED') {
+            return `<span class="px-1.5 py-0.5 rounded bg-rose-600/35 text-rose-200 border border-rose-500/35 text-[10px] font-bold">Cedera${suffix}</span>`;
+          }
+          return `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-200 border border-cyan-500/40 text-[10px] font-bold">Sanksi${suffix}</span>`;
+        }).join('');
+
+        // Kotak detail catatan di bawah kartu pemain
         let statusBadge = '';
-        if (isInjured && p.note) {
-          statusBadge = `
-            <div class="mt-2.5 pt-2 border-t border-rose-900/40 flex flex-col gap-0.5 text-left">
-              <div class="flex items-center gap-1.5 text-rose-300 font-bold text-[11px]">
-                <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
-                <span>${p.note.label}</span>
+        if (overrides.length > 0) {
+          statusBadge = overrides.map(ov => {
+            const isInj = ov.status === 'INJURED';
+            const isCompSpecific = ov.competition && ov.competition !== 'Semua Kompetisi';
+            const borderTop = isInj ? 'border-rose-900/40' : 'border-slate-700/60';
+            const titleColor = isInj ? 'text-rose-300' : 'text-slate-100';
+            const iconName = isInj ? 'alert-circle' : 'shield-alert';
+            const iconColor = isInj ? 'text-rose-400' : 'text-cyan-300';
+            const compSuffix = isCompSpecific ? ` — Khusus ${ov.competition}` : '';
+
+            return `
+              <div class="mt-2.5 pt-2 border-t ${borderTop} flex flex-col gap-1 text-left">
+                <div class="flex items-center gap-1.5 ${titleColor} font-bold text-[11px]">
+                  <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${iconColor} shrink-0"></i>
+                  <span>${ov.label || (isInj ? 'Cedera' : 'Sanksi')}${compSuffix}</span>
+                </div>
+                ${ov.detail ? `<p class="text-[10px] text-slate-400 pl-5 leading-relaxed">${ov.detail}</p>` : ''}
+                ${isCompSpecific ? `
+                  <div class="pl-5 pt-0.5">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold">
+                      <i data-lucide="check" class="w-3 h-3 shrink-0"></i>
+                      <span>Tetap bisa main di kompetisi lain</span>
+                    </span>
+                  </div>
+                ` : ''}
               </div>
-              <p class="text-[10px] text-slate-400 pl-5">${p.note.detail}</p>
-            </div>
-          `;
-        } else if (isSuspended && p.note) {
-          statusBadge = `
-            <div class="mt-2.5 pt-2 border-t border-slate-700/50 flex flex-col gap-0.5 text-left">
-              <div class="flex items-center gap-1.5 text-slate-200 font-bold text-[11px]">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
-                <span>${p.note.label}</span>
-              </div>
-              <p class="text-[10px] text-slate-400 pl-5">${p.note.detail}</p>
-            </div>
-          `;
+            `;
+          }).join('');
         }
 
         let aclBadge = '';
@@ -1943,8 +2067,7 @@
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <h3 class="font-bold text-xs text-white leading-snug">${p.name}</h3>
-                    ${isInjured ? '<span class="px-1.5 py-0.5 rounded bg-rose-600/35 text-rose-200 border border-rose-500/35 text-[10px] font-bold">Cedera</span>' : ''}
-                    ${isSuspended ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600/60 text-[10px] font-bold">Sanksi</span>' : ''}
+                    ${headerStatusPills}
                     ${aclBadge}
                   </div>
                   <p class="text-[11px] text-slate-400 mt-0.5 truncate">${p.position} • ${p.nation}</p>
@@ -2890,16 +3013,8 @@
       }
 
       if (currentData) {
-        // Coba sinkronkan override_medical_squad.csv secara dinamis jika didukung browser
-        try {
-          const csvRes = await fetch('./data/override_medical_squad.csv?t=' + Date.now());
-          if (csvRes.ok) {
-            const csvText = await csvRes.text();
-            applyCsvOverride(csvText);
-          }
-        } catch (e) {
-          // Fallback ke data yang sudah terkompilasi
-        }
+        // Ambil override Cedera & Sanksi instan langsung dari Cloudflare D1
+        await fetchAndApplyLiveSquadOverrides();
 
         if (currentData.meta) {
           renderLastUpdated(currentData.meta);
@@ -3180,14 +3295,346 @@
       const card = document.getElementById('admin-modal-card');
       if (!backdrop || !card) return;
       syncAdminPinUI();
+      populateAdminPlayerSelect();
+      renderAdminOverridesList();
+      renderAdminOvCompChips();
+      renderAdminOvPresetChips();
       backdrop.classList.remove('opacity-0', 'pointer-events-none');
       backdrop.classList.add('opacity-100', 'pointer-events-auto');
       card.classList.remove('translate-y-full', 'sm:translate-y-4');
       card.classList.add('translate-y-0');
       document.body.classList.add('overflow-hidden');
       refreshIcons();
+      fetchAndApplyLiveSquadOverrides().then(() => renderAdminOverridesList());
       if (getSavedAdminPin()) {
         checkAdminBotStatus(false);
+      }
+    }
+
+    // === KELOLA OVERRIDE CEDERA & SANKSI PER KOMPETISI (CLOUDFLARE D1 INSTANT LIVE) ===
+    let liveSquadOverrides = [];
+    let currentAdminTab = 'bot';
+    let adminOvStatus = 'INJURED';
+    let adminOvComp = 'Semua Kompetisi';
+
+    const ADMIN_OV_COMPETITIONS = [
+      'Semua Kompetisi',
+      'Super League',
+      'ACL 2',
+      'Shopee Cup',
+      'Piala Liga'
+    ];
+
+    const ADMIN_OV_PRESETS = {
+      INJURED: ['Cedera Hamstring', 'Cedera Otot Betis', 'Cedera Lutut / ACL', 'Pemulihan Cedera', 'Sakit / Demam'],
+      SUSPENDED: ['Kartu Merah', 'Akumulasi Kartu Kuning', 'Sanksi Komdis', 'Larangan Bermain']
+    };
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab === 'squad' ? 'squad' : 'bot';
+      const paneBot = document.getElementById('admin-pane-bot');
+      const paneSquad = document.getElementById('admin-pane-squad');
+      const btnBot = document.getElementById('admin-tab-btn-bot');
+      const btnSquad = document.getElementById('admin-tab-btn-squad');
+      if (paneBot) paneBot.classList.toggle('hidden', currentAdminTab !== 'bot');
+      if (paneSquad) paneSquad.classList.toggle('hidden', currentAdminTab !== 'squad');
+      if (btnBot) {
+        btnBot.className = currentAdminTab === 'bot'
+          ? 'min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow inline-flex items-center justify-center gap-1.5'
+          : 'min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all text-slate-400 hover:text-white inline-flex items-center justify-center gap-1.5';
+      }
+      if (btnSquad) {
+        btnSquad.className = currentAdminTab === 'squad'
+          ? 'min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow inline-flex items-center justify-center gap-1.5'
+          : 'min-h-[34px] py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all text-slate-400 hover:text-white inline-flex items-center justify-center gap-1.5';
+      }
+      refreshIcons();
+    }
+
+    function applyLiveSquadOverrides(overrides) {
+      liveSquadOverrides = Array.isArray(overrides) ? overrides : [];
+      if (!currentData || !Array.isArray(currentData.players)) return;
+
+      // Reset dulu semua pemain ke FIT agar hapus/pulih langsung bersih
+      currentData.players.forEach(p => {
+        p.status = 'FIT';
+        p.note = null;
+        p.active_overrides = [];
+      });
+
+      liveSquadOverrides.forEach(ov => {
+        const targetName = String(ov.player_name || '').trim().toLowerCase();
+        if (!targetName) return;
+        const player = currentData.players.find(p => {
+          const pn = String(p.name || '').trim().toLowerCase();
+          return pn === targetName || pn.includes(targetName) || targetName.includes(pn);
+        });
+        if (player) {
+          player.active_overrides.push(ov);
+          // Prioritas status ringkas: INJURED > SUSPENDED
+          if (ov.status === 'INJURED') {
+            player.status = 'INJURED';
+          } else if (player.status !== 'INJURED' && ov.status === 'SUSPENDED') {
+            player.status = 'SUSPENDED';
+          }
+          if (!player.note) {
+            player.note = { label: ov.label, detail: ov.detail };
+          }
+        }
+      });
+
+      const badge = document.getElementById('admin-override-count');
+      if (badge) {
+        badge.innerText = liveSquadOverrides.length;
+        badge.className = liveSquadOverrides.length > 0
+          ? 'px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/40 text-[10px] font-bold leading-none'
+          : 'px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold leading-none';
+      }
+    }
+
+    async function fetchAndApplyLiveSquadOverrides() {
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+      try {
+        const res = await fetch('/api/squad-overrides?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.overrides)) {
+            applyLiveSquadOverrides(data.overrides);
+            renderPlayers();
+          }
+        }
+      } catch (_) {
+        // Offline / local static fallback
+      }
+    }
+
+    function populateAdminPlayerSelect() {
+      const sel = document.getElementById('admin-ov-player');
+      if (!sel || !currentData || !Array.isArray(currentData.players)) return;
+      const prev = sel.value;
+      const sorted = [...currentData.players].sort((a, b) => a.name.localeCompare(b.name));
+      sel.innerHTML = '<option value="">-- Pilih Pemain Persib --</option>' + sorted.map(p =>
+        `<option value="${p.name.replace(/"/g, '&quot;')}">#${p.number} — ${p.name} (${p.position})</option>`
+      ).join('');
+      if (prev) sel.value = prev;
+    }
+
+    function selectAdminOvStatus(st) {
+      adminOvStatus = st;
+      const bInj = document.getElementById('ov-status-injured');
+      const bSus = document.getElementById('ov-status-suspended');
+      const bFit = document.getElementById('ov-status-fit');
+      const detWrap = document.getElementById('admin-ov-details-wrap');
+
+      if (bInj) bInj.className = st === 'INJURED'
+        ? 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all bg-rose-600/30 border-rose-400/60 text-rose-100'
+        : 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-all bg-slate-900 border-slate-700 text-slate-300';
+      if (bSus) bSus.className = st === 'SUSPENDED'
+        ? 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all bg-persib-blue/60 border-cyan-400/70 text-white'
+        : 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-all bg-slate-900 border-slate-700 text-slate-300';
+      if (bFit) bFit.className = st === 'FIT'
+        ? 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all bg-emerald-600/30 border-emerald-400/60 text-emerald-100'
+        : 'min-h-[34px] py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-all bg-slate-900 border-slate-700 text-slate-300';
+
+      if (detWrap) detWrap.classList.toggle('hidden', st === 'FIT');
+
+      // Default pintar: Cedera -> Semua Kompetisi; Sanksi -> Super League (bisa diganti 1 tap)
+      if (st === 'INJURED') {
+        adminOvComp = 'Semua Kompetisi';
+      } else if (st === 'SUSPENDED' && adminOvComp === 'Semua Kompetisi') {
+        adminOvComp = 'Super League';
+      }
+      renderAdminOvCompChips();
+      renderAdminOvPresetChips();
+    }
+
+    function selectAdminOvComp(comp) {
+      adminOvComp = comp;
+      renderAdminOvCompChips();
+    }
+
+    function renderAdminOvCompChips() {
+      const box = document.getElementById('admin-ov-comp-chips');
+      const hint = document.getElementById('admin-ov-comp-hint');
+      if (!box) return;
+      box.innerHTML = ADMIN_OV_COMPETITIONS.map(c => {
+        const isAct = adminOvComp === c;
+        return `<button type="button" onclick="selectAdminOvComp('${c}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition-all active:scale-95 ${
+          isAct
+            ? 'bg-cyan-400/20 border-cyan-400/70 text-cyan-100'
+            : 'bg-slate-950/80 border-slate-700 text-slate-400 hover:text-white'
+        }">${c}</button>`;
+      }).join('');
+      if (hint) {
+        hint.innerText = adminOvComp === 'Semua Kompetisi'
+          ? 'Pemain ditandai absen di seluruh kompetisi.'
+          : `Hanya absen di ${adminOvComp} — kartu pemain otomatis menampilkan "Tetap bisa main di kompetisi lain".`;
+      }
+    }
+
+    function renderAdminOvPresetChips() {
+      const box = document.getElementById('admin-ov-preset-chips');
+      if (!box) return;
+      const list = ADMIN_OV_PRESETS[adminOvStatus] || ADMIN_OV_PRESETS.INJURED;
+      box.innerHTML = list.map(text =>
+        `<button type="button" onclick="applyAdminOvPreset('${text}')" class="px-2 py-1 rounded-md bg-slate-950/90 hover:bg-slate-800 border border-slate-700/90 text-[10px] text-slate-300 font-medium transition-all active:scale-95">${text}</button>`
+      ).join('');
+    }
+
+    function applyAdminOvPreset(text) {
+      const inp = document.getElementById('admin-ov-label');
+      if (inp) inp.value = text;
+    }
+
+    function resetAdminOverrideForm() {
+      const sel = document.getElementById('admin-ov-player');
+      const lbl = document.getElementById('admin-ov-label');
+      const det = document.getElementById('admin-ov-detail');
+      if (sel) sel.value = '';
+      if (lbl) lbl.value = '';
+      if (det) det.value = '';
+      selectAdminOvStatus('INJURED');
+    }
+
+    function showAdminOvFeedback(msg, isError = false) {
+      const el = document.getElementById('admin-ov-feedback');
+      if (!el) return;
+      el.innerText = msg;
+      el.className = `text-[11px] leading-relaxed text-center font-medium ${isError ? 'text-rose-300' : 'text-emerald-300'}`;
+      el.classList.remove('hidden');
+    }
+
+    function editAdminOverride(id) {
+      const ov = liveSquadOverrides.find(x => x.id === id);
+      if (!ov) return;
+      const sel = document.getElementById('admin-ov-player');
+      const lbl = document.getElementById('admin-ov-label');
+      const det = document.getElementById('admin-ov-detail');
+      if (sel) sel.value = ov.player_name;
+      adminOvComp = ov.competition || 'Semua Kompetisi';
+      selectAdminOvStatus(ov.status || 'INJURED');
+      selectAdminOvComp(ov.competition || 'Semua Kompetisi');
+      if (lbl) lbl.value = ov.label || '';
+      if (det) det.value = ov.detail || '';
+      showAdminOvFeedback(`Mengedit ${ov.player_name} (${ov.competition}). Ubah lalu klik Simpan.`);
+    }
+
+    function renderAdminOverridesList() {
+      const listEl = document.getElementById('admin-overrides-list');
+      if (!listEl) return;
+      if (!liveSquadOverrides.length) {
+        listEl.innerHTML = '<p class="text-[11px] text-slate-400">Semua pemain Persib saat ini berstatus Fit.</p>';
+        return;
+      }
+      listEl.innerHTML = liveSquadOverrides.map(ov => {
+        const isInj = ov.status === 'INJURED';
+        const compTag = ov.competition && ov.competition !== 'Semua Kompetisi' ? ` • ${ov.competition}` : '';
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-950/85 border ${isInj ? 'border-rose-800/60' : 'border-cyan-800/50'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-[11px] text-white">${ov.player_name}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isInj ? 'bg-rose-600/30 text-rose-200 border border-rose-500/35' : 'bg-slate-800 text-cyan-200 border border-cyan-500/35'}">
+                  ${isInj ? 'Cedera' : 'Sanksi'}${compTag}
+                </span>
+              </div>
+              <p class="text-[10px] text-slate-400 truncate mt-0.5">${ov.label || ''}${ov.detail ? ' — ' + ov.detail : ''}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editAdminOverride(${ov.id})" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold">Edit</button>
+              <button type="button" onclick="deleteAdminSquadOverride(${ov.id})" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold">Pulih</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAdminSquadOverride() {
+      const pin = getSavedAdminPin();
+      if (!pin) {
+        showAdminOvFeedback('Masukkan dan klik "Simpan" PIN Admin dulu di bagian atas.', true);
+        const inp = document.getElementById('admin-pin-input');
+        if (inp) inp.focus();
+        return;
+      }
+
+      const playerName = (document.getElementById('admin-ov-player')?.value || '').trim();
+      if (!playerName) {
+        showAdminOvFeedback('Pilih nama pemain terlebih dahulu.', true);
+        return;
+      }
+
+      const label = (document.getElementById('admin-ov-label')?.value || '').trim();
+      const detail = (document.getElementById('admin-ov-detail')?.value || '').trim();
+      const btn = document.getElementById('btn-admin-save-override');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Menyimpan ke server...</span>';
+      }
+
+      try {
+        const res = await fetch('/api/admin/squad-override', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': pin
+          },
+          body: JSON.stringify({
+            action: 'upsert',
+            player_name: playerName,
+            status: adminOvStatus,
+            competition: adminOvStatus === 'FIT' ? 'Semua Kompetisi' : adminOvComp,
+            label,
+            detail
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAdminOvFeedback(data.error || `Gagal menyimpan (HTTP ${res.status}).`, true);
+          return;
+        }
+        applyLiveSquadOverrides(data.overrides || []);
+        renderPlayers();
+        renderAdminOverridesList();
+        showAdminOvFeedback(data.message || 'Status tersimpan & langsung live!');
+        resetAdminOverrideForm();
+      } catch (err) {
+        showAdminOvFeedback('Error jaringan: ' + (err.message || err), true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>Simpan Status (Langsung Live)</span>';
+          refreshIcons();
+        }
+      }
+    }
+
+    async function deleteAdminSquadOverride(id) {
+      const pin = getSavedAdminPin();
+      if (!pin) {
+        showAdminOvFeedback('Masukkan dan klik "Simpan" PIN Admin dulu di bagian atas.', true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin/squad-override', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': pin
+          },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAdminOvFeedback(data.error || 'Gagal menghapus status.', true);
+          return;
+        }
+        applyLiveSquadOverrides(data.overrides || []);
+        renderPlayers();
+        renderAdminOverridesList();
+        showAdminOvFeedback('Status pemain dikembalikan ke Fit & langsung live!');
+      } catch (err) {
+        showAdminOvFeedback('Error jaringan: ' + (err.message || err), true);
       }
     }
 
