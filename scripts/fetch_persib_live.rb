@@ -1116,32 +1116,39 @@ if persib_acl
   }
 end
 
-# Skenario Shopee Cup (Grup B - Single Round-Robin: 5 Laga Total, Top 2 Lolos ke Semifinal)
+# Skenario Shopee Cup 2026/27 (Grup B berisi 7 tim: Single Round-Robin 6 Laga Total, Top 4 Lolos ke Perempat Final / 8 Besar)
+# Peringkat 1 & 2 menjadi Tuan Rumah (HOME) Perempat Final 1 Leg; Peringkat 3 & 4 bermain Tandang (AWAY)
 persib_shopee = standings_shopee_cup.find { |r| r["is_persib"] }
 if persib_shopee
+  total_shopee_matches = [standings_shopee_cup.size - 1, 6].max
   played_shopee = persib_shopee["m"]
-  remaining_shopee = 5 - played_shopee # Format setengah kompetisi: 5 laga per tim
+  remaining_shopee = [total_shopee_matches - played_shopee, 0].max
   pts_shopee = persib_shopee["pts"]
   rank_shopee = persib_shopee["rank"]
-  target_shopee = 12 # 12 poin dari 15 poin maksimal = jaminan lolos
-  pts_needed_shopee = [target_shopee - pts_shopee, 0].max
-  wins_needed_shopee = (pts_needed_shopee / 3.0).ceil
+  target_top4 = 10 # Estimasi aman mengunci 4 besar dari 6 laga (maks 18 poin)
+  pts_needed_top4 = [target_top4 - pts_shopee, 0].max
+  wins_needed_top4 = (pts_needed_top4 / 3.0).ceil
 
   next_shopee = matches_data.find { |m| m["competition"] == "Shopee Cup" && m["status"] == "UPCOMING" }
   next_shopee_str = next_shopee ? "vs #{next_shopee["is_home"] ? next_shopee["away"] : next_shopee["home"]} (#{next_shopee["date"].split.first(2).join(' ')})" : "Laga Mendatang"
 
   if rank_shopee <= 2
-    badge_shopee = "Zona Lolos Semifinal"
-    summary_shopee = "Hanya 2 tim teratas yang melaju ke Semifinal. Berkat kemenangan 3-1 atas Port FC, Persib mengantongi 3 poin dan keunggulan <em>head-to-head</em> di peringkat 2. Format Shopee Cup menggunakan sistem setengah kompetisi (<strong>total 5 pertandingan</strong>, menyisakan <strong>#{remaining_shopee} laga lagi</strong>). Skenario mandiri paling aman bagi Persib adalah <strong>meraih minimal #{wins_needed_shopee} kemenangan lagi dari #{remaining_shopee} laga tersisa</strong> (mencapai total #{target_shopee} poin dari 15 poin maksimal) untuk menyegel tiket Semifinal tanpa bergantung hasil klub lain."
-    sub_shopee = "Pertahankan Posisi 2 Besar Grup B"
+    badge_shopee = "Zona 8 Besar (HOME)"
+    summary_shopee = "Format resmi Shopee Cup 2026/27: <strong class=\"text-white\">4 tim teratas</strong> dari masing-masing grup (7 tim, total <strong>#{total_shopee_matches} laga</strong>) lolos ke <strong class=\"text-white\">Perempat Final (8 Besar, 1 Leg)</strong>. Persib saat ini di <strong class=\"text-cyan-300\">peringkat #{rank_shopee} (#{pts_shopee} poin dari #{played_shopee} laga)</strong> — posisi Top 2 yang berhak menjadi <strong class=\"text-white\">tuan rumah (HOME)</strong> di Perempat Final! #{remaining_shopee > 0 ? "Tersisa <strong>#{remaining_shopee} laga lagi</strong> untuk mengamankan posisi 2 besar." : "Fase grup selesai."}"
+    sub_shopee = "Pertahankan Top 2 (Tuan Rumah 8 Besar)"
+  elsif rank_shopee <= 4
+    badge_shopee = "Zona Lolos 8 Besar"
+    need_str = pts_needed_top4 == 0 ? "sudah mencapai ambang aman lolos" : "butuh minimal <strong class=\"text-white\">#{pts_needed_top4} poin tambahan (~#{wins_needed_top4} kemenangan)</strong> dari <strong>#{remaining_shopee} laga tersisa</strong>"
+    summary_shopee = "Format resmi Shopee Cup 2026/27: <strong class=\"text-white\">4 tim teratas</strong> dari grup berisi 7 tim (total <strong>#{total_shopee_matches} laga</strong>) melaju ke <strong class=\"text-white\">Perempat Final (8 Besar, 1 Leg)</strong>. Persib kini menempati <strong class=\"text-emerald-300\">peringkat #{rank_shopee} (#{pts_shopee} poin dari #{played_shopee} laga)</strong> dan #{need_str} untuk mengunci tiket 8 Besar — atau tembus <strong class=\"text-cyan-300\">Top 2</strong> demi keuntungan tuan rumah (HOME)."
+    sub_shopee = "Kunci 4 Besar • Incar Top 2 (HOME)"
   else
-    badge_shopee = "Mengejar Zona 2 Besar"
-    summary_shopee = "Persib berada di luar zona semifinal. Dari #{remaining_shopee} laga sisa sistem setengah kompetisi, Persib wajib menyapu bersih kemenangan untuk merebut tiket ke 4 besar Asia Tenggara."
-    sub_shopee = "Wajib Maksimalkan Laga Sisa"
+    badge_shopee = "Mengejar 4 Besar"
+    summary_shopee = "Format resmi Shopee Cup 2026/27 meloloskan <strong class=\"text-white\">4 tim teratas</strong> dari 6 laga fase grup ke <strong class=\"text-white\">Perempat Final (8 Besar)</strong>. Persib kini di peringkat #{rank_shopee} (#{pts_shopee} poin dari #{played_shopee} laga) dan wajib memaksimalkan <strong>#{remaining_shopee} laga tersisa</strong> untuk menembus zona 4 besar."
+    sub_shopee = "Wajib Menang Demi Zona 4 Besar"
   end
 
   scenarios["shopee_cup"] = {
-    "title" => "Skenario Lolos Semifinal",
+    "title" => "Skenario Lolos Perempat Final (8 Besar)",
     "badge" => badge_shopee,
     "summary" => summary_shopee,
     "next_action" => "Laga Terdekat: #{next_shopee_str}",

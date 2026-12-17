@@ -614,28 +614,29 @@
             </tbody>
           </table>
         </div>
-        <!-- Legenda Zona Shopee Cup -->
-        <div class="mt-2 pt-2 border-t border-slate-800/70 flex items-center gap-3 text-[10px] text-slate-400">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-emerald-400"></span>Top 2 Lolos Semifinal ASEAN</span>
+        <!-- Legenda Zona Shopee Cup 2026/27 (Top 4 Lolos Perempat Final / 8 Besar) -->
+        <div class="mt-2 pt-2 border-t border-slate-800/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-cyan-400"></span>#1–#2: Lolos 8 Besar (HOME)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-emerald-400"></span>#3–#4: Lolos 8 Besar (AWAY)</span>
         </div>
 
-        <!-- Keterangan Skenario Lolos Semifinal Shopee Cup -->
+        <!-- Keterangan Skenario Lolos Perempat Final (8 Besar) Shopee Cup 2026/27 -->
         <div class="mt-3 p-3 rounded-xl bg-emerald-950/30 border border-emerald-600/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-              Skenario Lolos Semifinal
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span>Skenario Lolos 8 Besar</span>
             </span>
-            <span id="sc-shopee-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
-              Posisi 2 Besar Aman
+            <span id="sc-shopee-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/30 shrink-0">
+              Zona Lolos 8 Besar
             </span>
           </div>
           <p id="sc-shopee-summary" class="text-[11px] text-slate-300 leading-relaxed">
-            Hanya 2 tim teratas yang melaju ke Semifinal. Setelah melibas Port FC 3-1, Persib mengantongi <strong class="text-white">3 poin</strong>. Persib membutuhkan <strong class="text-persib-gold">2 hingga 3 kemenangan lagi</strong> dari 4 laga tersisa (vs Shan Utd, LCS, JDT, Svay Rieng) untuk menyegel tiket Semifinal.
+            Format resmi Shopee Cup 2026/27 meloloskan 4 tim teratas dari grup berisi 7 tim (total 6 laga) ke Perempat Final (8 Besar, 1 Leg).
           </p>
-          <div class="mt-0.5 pt-2 border-t border-emerald-900/50 text-[10px] text-slate-400 flex items-center justify-between">
-            <span id="sc-shopee-action">Laga Terdekat: vs Shan United (19 Nov)</span>
-            <span id="sc-shopee-sub" class="text-emerald-400 font-semibold">Target 3 Poin di Laga Home</span>
+          <div class="mt-0.5 pt-2 border-t border-emerald-900/50 text-[10px] text-slate-400 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <span id="sc-shopee-action">Laga Terdekat</span>
+            <span id="sc-shopee-sub" class="text-emerald-400 font-semibold">Kunci 4 Besar • Incar Top 2 (HOME)</span>
           </div>
         </div>
       </div>
@@ -2232,7 +2233,8 @@
         } else if (zoneType === 'acl') {
           if (row.rank <= 2) zoneBar = 'bg-cyan-400';
         } else if (zoneType === 'shopee') {
-          if (row.rank <= 2) zoneBar = 'bg-emerald-400';
+          if (row.rank <= 2) zoneBar = 'bg-cyan-400';
+          else if (row.rank <= 4) zoneBar = 'bg-emerald-400';
         }
         return `
           <tr class="${row.is_persib ? 'bg-persib-blue/30 font-bold text-white' : 'text-slate-300'} text-[11px]">
@@ -2825,27 +2827,30 @@
         if (shopeeActionEl) shopeeActionEl.innerText = scShopee.next_action;
         if (shopeeSubEl) shopeeSubEl.innerText = scShopee.next_sub;
       } else if (shopeeRow) {
-        const remaining = 5 - shopeeRow.m;
-        const targetShopee = 12;
-        const ptsNeeded = Math.max(targetShopee - shopeeRow.pts, 0);
+        const totalMatches = 6;
+        const remaining = Math.max(totalMatches - shopeeRow.m, 0);
+        const targetTop4 = 10;
+        const ptsNeeded = Math.max(targetTop4 - shopeeRow.pts, 0);
         const winsNeeded = Math.ceil(ptsNeeded / 3);
 
         if (shopeeRow.rank <= 2) {
-          if (shopeeBadgeEl) shopeeBadgeEl.innerText = "Zona Lolos Semifinal";
+          if (shopeeBadgeEl) shopeeBadgeEl.innerText = "Zona 8 Besar (HOME)";
           if (shopeeSummaryEl) {
-            shopeeSummaryEl.innerHTML = `
-              Hanya 2 tim teratas yang melaju ke Semifinal. Berkat kemenangan 3-1 atas Port FC, Persib mengantongi 3 poin dan keunggulan <em>head-to-head</em> di peringkat 2. Format Shopee Cup menggunakan sistem setengah kompetisi (<strong>total 5 pertandingan</strong>, menyisakan <strong class="text-white">${remaining} laga lagi</strong>). Skenario mandiri paling aman bagi Persib adalah <strong class="text-persib-gold">meraih minimal ${winsNeeded} kemenangan lagi dari ${remaining} laga tersisa</strong> (mencapai total ${targetShopee} poin dari 15 poin maksimal) untuk menyegel tiket Semifinal tanpa bergantung hasil klub lain.
-            `;
+            shopeeSummaryEl.innerHTML = `Format resmi Shopee Cup 2026/27: <strong class="text-white">4 tim teratas</strong> dari 6 laga grup lolos ke <strong class="text-white">Perempat Final (8 Besar, 1 Leg)</strong>. Persib di peringkat ${shopeeRow.rank} (${shopeeRow.pts} poin) — zona Top 2 yang mendapat hak tuan rumah (HOME) di Perempat Final.`;
           }
-          if (shopeeSubEl) shopeeSubEl.innerText = "Pertahankan Posisi 2 Besar Grup B";
+          if (shopeeSubEl) shopeeSubEl.innerText = "Pertahankan Top 2 (Tuan Rumah 8 Besar)";
+        } else if (shopeeRow.rank <= 4) {
+          if (shopeeBadgeEl) shopeeBadgeEl.innerText = "Zona Lolos 8 Besar";
+          if (shopeeSummaryEl) {
+            shopeeSummaryEl.innerHTML = `Format resmi Shopee Cup 2026/27: <strong class="text-white">4 tim teratas</strong> dari 6 laga grup lolos ke <strong class="text-white">Perempat Final (8 Besar, 1 Leg)</strong>. Persib kini di peringkat ${shopeeRow.rank} (${shopeeRow.pts} poin, sisa ${remaining} laga) dan butuh minimal ${winsNeeded} kemenangan lagi untuk mengunci tiket 8 Besar.`;
+          }
+          if (shopeeSubEl) shopeeSubEl.innerText = "Kunci 4 Besar • Incar Top 2 (HOME)";
         } else {
-          if (shopeeBadgeEl) shopeeBadgeEl.innerText = "Mengejar Zona 2 Besar";
+          if (shopeeBadgeEl) shopeeBadgeEl.innerText = "Mengejar 4 Besar";
           if (shopeeSummaryEl) {
-            shopeeSummaryEl.innerHTML = `
-              Persib berada di luar zona semifinal. Dari ${remaining} laga sisa sistem setengah kompetisi, Persib wajib menyapu bersih kemenangan untuk merebut tiket ke 4 besar Asia Tenggara.
-            `;
+            shopeeSummaryEl.innerHTML = `Persib berada di luar zona 4 besar. Dari ${remaining} laga sisa fase grup, Persib wajib memaksimalkan poin demi tiket Perempat Final (8 Besar).`;
           }
-          if (shopeeSubEl) shopeeSubEl.innerText = "Wajib Maksimalkan Laga Sisa";
+          if (shopeeSubEl) shopeeSubEl.innerText = "Wajib Menang Demi Zona 4 Besar";
         }
       }
     }
