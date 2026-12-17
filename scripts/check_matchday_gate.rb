@@ -21,8 +21,10 @@ now_wib = now_utc + (7 * 3600)
 wib_hour = now_wib.hour
 wib_min = now_wib.min
 
-# Jam rutin harian: 06:00, 12:00, 18:00 WIB (toleransi 0..14 menit karena jitter cron GitHub)
-if [6, 12, 18].include?(wib_hour) && wib_min < 15
+# Jam rutin harian: 06:00, 12:00, 18:00 WIB
+# Jam 06 & 12 aman penuh 00..59 menit (tidak bentrok cron matchday 14:00-23:45 WIB);
+# Jam 18 diberi toleransi 00..29 menit untuk antisipasi antrean delay GitHub Actions.
+if [6, 12].include?(wib_hour) || (wib_hour == 18 && wib_min < 30)
   puts "RUN: Jam rutin harian (#{format('%02d:%02d', wib_hour, wib_min)} WIB)"
   exit 0
 end

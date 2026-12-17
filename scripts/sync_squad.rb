@@ -93,7 +93,7 @@ if csv_content
 end
 
 # 3. Simpan perubahan
-now = Time.now
+now = Time.now.getlocal('+07:00')
 data['players'] = players
 data['meta']['last_updated'] = now.strftime('%Y-%m-%dT%H:%M:%S+07:00')
 data['meta']['last_updated_formatted'] = now.strftime('%H:%M:%S WIB')

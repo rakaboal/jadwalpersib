@@ -1042,7 +1042,7 @@ rescue => e
 end
 
 # 6. SUSUN STRUKTUR DATA BARU (LENGKAP 4 KOMPETISI)
-now = Time.now
+now = Time.now.getlocal('+07:00')
 final_data = {
   "meta" => {
     "app_name" => "JadwalPersib",
