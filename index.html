@@ -6,15 +6,26 @@
   <title>JadwalPersib - Kalender & Info Esensial Bobotoh</title>
   <meta name="description" content="Jadwal pertandingan Persib Bandung, klasemen Super League, ACL 2 & Shopee Cup, serta info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
   <meta name="theme-color" content="#070D1E">
+  <link rel="canonical" href="https://jadwalpersib.fans/">
+
+  <!-- Normalisasi www -> root domain agar Web Push & PWA konsisten di 1 origin -->
+  <script>
+    if (location.hostname === 'www.jadwalpersib.fans') {
+      location.replace('https://jadwalpersib.fans' + location.pathname + location.search + location.hash);
+    }
+  </script>
 
   <!-- Open Graph / WhatsApp & Social Share Preview -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JadwalPersib">
+  <meta property="og:url" content="https://jadwalpersib.fans/">
   <meta property="og:title" content="JadwalPersib - Kalender & Info Esensial Bobotoh">
-  <meta property="og:description" content="Jadwal lengkap Persib Bandung (Super League, ACL 2, Shopee Cup), klasemen, skenario lolos, dan info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
-  <meta property="og:image" content="assets/logos/logo.png">
+  <meta property="og:description" content="Jadwal lengkap Persib Bandung (Super League, ACL 2, Shopee Cup, Piala Liga), klasemen, info skuad, & pengingat 1 jam sebelum kick-off. Dari Bobotoh, untuk Bobotoh.">
+  <meta property="og:image" content="https://jadwalpersib.fans/assets/logos/logo_512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="JadwalPersib - Kalender & Info Esensial Bobotoh">
-  <meta name="twitter:description" content="Jadwal lengkap Persib Bandung, klasemen, dan info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
+  <meta name="twitter:description" content="Jadwal lengkap Persib Bandung, klasemen, info skuad, & pengingat 1 jam sebelum kick-off. Dari Bobotoh, untuk Bobotoh.">
+  <meta name="twitter:image" content="https://jadwalpersib.fans/assets/logos/logo_512.png">
   
   <!-- PWA Manifest & Mobile Web App Meta (Wajib untuk Web Push di iOS & Android) -->
   <link rel="manifest" href="/manifest.json">

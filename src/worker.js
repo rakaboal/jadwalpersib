@@ -84,7 +84,7 @@ async function createVapidAuthHeader(endpoint, env) {
       JSON.stringify({
         aud: origin,
         exp: Math.floor(Date.now() / 1000) + 12 * 3600,
-        sub: env.VAPID_SUBJECT || 'mailto:admin@jadwalpersib.com'
+        sub: env.VAPID_SUBJECT || 'https://jadwalpersib.fans'
       })
     )
   );
