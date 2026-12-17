@@ -853,33 +853,15 @@ export default {
       }
     }
 
-    // 3g. Publik API: Live Score Real-time per 1 Menit (Edge-Cached 55 Detik di Cloudflare)
+    // 3g. Publik API: Live Score (dinonaktifkan sementara dari scraping FotMob karena Turnstile anti-bot)
+    // Menunggu integrasi API resmi (API-Football) atau kontrol Live Score D1 dari Panel Admin
     if (url.pathname === '/api/live-score' && request.method === 'GET') {
-      const cacheKey = new Request('https://jadwalpersib.fans/api/live-score?v=1', { method: 'GET' });
-      const cache = caches.default;
-      const forceBypass = url.searchParams.get('fresh') === '1';
-
-      if (!forceBypass) {
-        const cached = await cache.match(cacheKey);
-        if (cached) {
-          return cached;
-        }
-      }
-
-      try {
-        const liveData = await fetchPersibLiveScore();
-        const res = new Response(JSON.stringify(liveData), {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'public, max-age=55, s-maxage=55'
-          }
-        });
-        ctx.waitUntil(cache.put(cacheKey, res.clone()));
-        return res;
-      } catch (err) {
-        return jsonResponse({ ok: false, error: err.message || 'Gagal memuat live score.' }, 502);
-      }
+      return jsonResponse({
+        ok: true,
+        hasMatch: false,
+        liveEnabled: false,
+        message: 'Live score real-time menunggu sumber API resmi / kontrol Admin.'
+      });
     }
 
     // 4. Fallback: layani semua file statis (index.html, sw.js, manifest.json, assets/, data/)

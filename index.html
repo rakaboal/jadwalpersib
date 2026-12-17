@@ -1469,18 +1469,26 @@
     }
 
     // Hitung Mundur Realtime
+    let countdownInterval = null;
     function startCountdown(targetUtc) {
+      if (countdownInterval) clearInterval(countdownInterval);
       const targetDate = new Date(targetUtc).getTime();
       
       function update() {
         const now = new Date().getTime();
         const diff = targetDate - now;
 
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-minutes');
+        const sEl = document.getElementById('cd-seconds');
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
         if (diff <= 0) {
-          document.getElementById('cd-days').innerText = "00";
-          document.getElementById('cd-hours').innerText = "00";
-          document.getElementById('cd-minutes').innerText = "00";
-          document.getElementById('cd-seconds').innerText = "00";
+          dEl.innerText = "00";
+          hEl.innerText = "00";
+          mEl.innerText = "00";
+          sEl.innerText = "00";
           return;
         }
 
@@ -1489,14 +1497,14 @@
         const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-        document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
-        document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
-        document.getElementById('cd-minutes').innerText = String(m).padStart(2, '0');
-        document.getElementById('cd-seconds').innerText = String(s).padStart(2, '0');
+        dEl.innerText = String(d).padStart(2, '0');
+        hEl.innerText = String(h).padStart(2, '0');
+        mEl.innerText = String(m).padStart(2, '0');
+        sEl.innerText = String(s).padStart(2, '0');
       }
 
       update();
-      setInterval(update, 1000);
+      countdownInterval = setInterval(update, 1000);
     }
 
     // Filter Pertandingan Lintas 5 Kompetisi + Status (Akan Datang / Selesai / Semua)
