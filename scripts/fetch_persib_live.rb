@@ -378,6 +378,54 @@ unless has_upcoming_league_cup
   }
 end
 
+# Tambahkan laga Babak 16 Besar ACL 2 (2 Leg vs BG Pathum United) secara kronologis jika belum tersedia di FotMob
+# Hasil drawing resmi AFC 17 Desember 2026: Leg 1 AWAY (10–11 Feb 2027), Leg 2 HOME (17–18 Feb 2027)
+has_upcoming_acl2 = upcoming_entries.any? { |e| e["match"]["competition"] == "ACL 2" }
+unless has_upcoming_acl2
+  upcoming_entries << {
+    "sort_utc" => "2027-02-10T12:00:00.000Z",
+    "match" => {
+      "id" => "m-acl2-r16-leg1-2027",
+      "competition" => "ACL 2",
+      "stage" => "16 Besar • Leg 1",
+      "date" => "10–11 Feb 2027",
+      "time_wib" => "TBA",
+      "home" => "BG Pathum United",
+      "away" => "Persib Bandung",
+      "home_id" => 165250,
+      "away_id" => 165196,
+      "home_logo" => "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+      "away_logo" => "assets/logos/persib.png",
+      "venue" => "BG Stadium, Pathum Thani (Thailand)",
+      "status" => "UPCOMING",
+      "is_home" => false,
+      "score" => nil,
+      "broadcasts" => resolve_broadcasts("ACL 2")
+    }
+  }
+  upcoming_entries << {
+    "sort_utc" => "2027-02-17T12:00:00.000Z",
+    "match" => {
+      "id" => "m-acl2-r16-leg2-2027",
+      "competition" => "ACL 2",
+      "stage" => "16 Besar • Leg 2",
+      "date" => "17–18 Feb 2027",
+      "time_wib" => "TBA",
+      "home" => "Persib Bandung",
+      "away" => "BG Pathum United",
+      "home_id" => 165196,
+      "away_id" => 165250,
+      "home_logo" => "assets/logos/persib.png",
+      "away_logo" => "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+      "venue" => "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status" => "UPCOMING",
+      "is_home" => true,
+      "score" => nil,
+      "broadcasts" => resolve_broadcasts("ACL 2")
+    }
+  }
+end
+
 upcoming_entries.sort_by { |e| e["sort_utc"] }.each { |e| matches_data << e["match"] }
 
 # Masukkan juga laga selesai musim ini (agar tab Piala Liga & riwayat 4 kompetisi terisi)

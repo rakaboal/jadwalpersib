@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-17T14:29:06+07:00",
-    "last_updated_formatted": "14:29:06 WIB",
+    "last_updated": "2026-12-17T14:33:38+07:00",
+    "last_updated_formatted": "14:33:38 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -456,6 +456,84 @@ window.PERSIB_DATA = {
           "is_stream": true,
           "url": "https://www.vidio.com/live",
           "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-acl2-r16-leg1-2027",
+      "competition": "ACL 2",
+      "stage": "16 Besar • Leg 1",
+      "date": "10–11 Feb 2027",
+      "time_wib": "TBA",
+      "home": "BG Pathum United",
+      "away": "Persib Bandung",
+      "home_id": 165250,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "BG Stadium, Pathum Thani (Thailand)",
+      "status": "UPCOMING",
+      "is_home": false,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
+        }
+      ]
+    },
+    {
+      "id": "m-acl2-r16-leg2-2027",
+      "competition": "ACL 2",
+      "stage": "16 Besar • Leg 2",
+      "date": "17–18 Feb 2027",
+      "time_wib": "TBA",
+      "home": "Persib Bandung",
+      "away": "BG Pathum United",
+      "home_id": 165196,
+      "away_id": 165250,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "UPCOMING",
+      "is_home": true,
+      "score": null,
+      "broadcasts": [
+        {
+          "channel": "RCTI",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vision+",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.visionplus.id",
+          "label": "Live Streaming"
+        },
+        {
+          "channel": "YouTube",
+          "type": "YOUTUBE",
+          "is_stream": true,
+          "url": "https://www.youtube.com/@RansEntertainment",
+          "label": "Live YouTube RANS Entertainment"
         }
       ]
     },
@@ -2872,7 +2950,7 @@ window.PERSIB_DATA = {
         "title": "Skenario Lolos 16 Besar",
         "badge": "Pegang Kendali Penuh (Puncak Grup)",
         "summary": "Persib telah mengumpulkan 18 poin dan secara resmi <strong>mengunci tiket Babak 16 Besar</strong>!",
-        "next_action": "Laga Terdekat: Laga Mendatang",
+        "next_action": "Laga Terdekat: vs BG Pathum United (10–11 Feb)",
         "next_sub": "Menang vs Rival Terdekat ➔ Tiket 16 Besar di Depan Mata"
       },
       "shopee_cup": {
