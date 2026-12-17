@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>JadwalPersib - Kalender & Info Esensial Bobotoh</title>
   <meta name="description" content="Jadwal pertandingan Persib Bandung, klasemen Super League, ACL 2 & Shopee Cup, serta info skuad terkini. Dari Bobotoh, untuk Bobotoh.">
   <meta name="theme-color" content="#070D1E">
@@ -37,6 +37,11 @@
   <link rel="icon" type="image/png" href="assets/logos/logo.png">
   <link rel="apple-touch-icon" href="assets/logos/logo_192.png">
   
+  <!-- Google Fonts: Plus Jakarta Sans (UI Utama) + Barlow Condensed (Papan Skor & Angka Stadion) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -48,13 +53,21 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            display: ['"Barlow Condensed"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
           colors: {
+            neon: {
+              cyan: '#22D3EE',
+            },
             persib: {
               dark: '#070D1E',
               navy: '#0C1B3A',
               card: '#12254E',
               blue: '#0047AB',
               light: '#2563EB',
+              cyan: '#22D3EE',
               gold: '#FFFFFF',
               goldLight: '#F8FAFC',
             }
@@ -65,11 +78,37 @@
   </script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: #070D1E;
       color: #F8FAFC;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-score {
+      font-family: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .modal-pb-safe {
+      padding-bottom: max(1.25rem, calc(1rem + env(safe-area-inset-bottom)));
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid rgba(34, 211, 238, 0.85);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
     .hide-scrollbar::-webkit-scrollbar {
       display: none;
@@ -94,11 +133,11 @@
 <body class="min-h-screen flex justify-center bg-persib-dark selection:bg-persib-gold selection:text-black">
 
   <!-- Mobile Container (Max 480px di desktop, 100% di ponsel) -->
-  <div class="w-full max-w-[480px] min-h-screen flex flex-col bg-persib-dark border-x border-slate-800/60 shadow-2xl pb-24">
+  <div class="w-full max-w-[480px] min-h-screen flex flex-col bg-persib-dark border-x border-slate-800/60 shadow-2xl pb-28">
     
-    <!-- Top App Bar (Branding JadwalPersib, Tombol Info, & Musim/Update Kanan) -->
+    <!-- Top App Bar (Branding JadwalPersib, Tombol Info, Badge Admin, & Musim/Update Kanan) -->
     <header class="sticky top-0 z-50 bg-persib-dark/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- Sisi Kiri: Logo + JadwalPersib + Tombol Info -->
+      <!-- Sisi Kiri: Logo + JadwalPersib + Tombol Info + Badge Admin -->
       <div class="flex items-center space-x-2.5 min-w-0">
         <!-- Logo JadwalPersib (JDWL Logo Murni Tanpa Background) -->
         <picture class="w-9 h-9 flex items-center justify-center shrink-0">
@@ -107,19 +146,19 @@
         </picture>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="font-bold text-sm tracking-wide text-white leading-none">JadwalPersib</h1>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" title="Live Data Sync"></span>
-            <!-- Tombol Teks "Info" (About Us & Traktir) -->
-            <button onclick="openAboutModal()" aria-label="Info & Tentang JadwalPersib" class="ml-0.5 px-2 py-0.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-95 border border-cyan-400/40 text-cyan-300 font-bold text-[10px] leading-tight transition-all shadow-sm shrink-0">
+            <h1 class="font-extrabold text-[15px] tracking-tight text-white leading-none">JadwalPersib</h1>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" title="Live Data Sync"></span>
+            <!-- Tombol Teks "Info" (Touch Target Lebih Nyaman) -->
+            <button onclick="openAboutModal()" aria-label="Info & Tentang JadwalPersib" class="ml-0.5 px-2.5 py-1 min-h-[26px] rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-95 border border-cyan-400/40 text-cyan-300 font-bold text-[11px] leading-none transition-all shadow-sm shrink-0">
               Info
             </button>
             <!-- Badge Kecil "Admin" (Hanya tampil khusus device admin via ?admin=bobotoh) -->
-            <button id="btn-header-admin" onclick="openAdminModal()" aria-label="Panel Admin JadwalPersib" class="hidden px-2 py-0.5 rounded-full bg-persib-blue/40 hover:bg-persib-blue/60 active:scale-95 border border-blue-400/55 text-blue-200 font-bold text-[10px] leading-tight transition-all shadow-sm shrink-0">
+            <button id="btn-header-admin" onclick="openAdminModal()" aria-label="Panel Admin JadwalPersib" class="hidden px-2.5 py-1 min-h-[26px] rounded-full bg-persib-blue/45 hover:bg-persib-blue/65 active:scale-95 border border-blue-400/55 text-blue-100 font-bold text-[11px] leading-none transition-all shadow-sm shrink-0">
               Admin
             </button>
           </div>
           <!-- Sub Headline Komunitas -->
-          <p class="text-[10px] text-slate-400 font-medium leading-none mt-1 truncate">
+          <p class="text-[11px] text-slate-400 font-medium leading-none mt-1 truncate">
             Dari Bobotoh, untuk Bobotoh
           </p>
         </div>
@@ -127,120 +166,122 @@
 
       <!-- Sisi Paling Kanan: Musim & Terakhir Update -->
       <div class="flex flex-col items-end text-right shrink-0">
-        <span class="text-[9px] font-bold text-slate-200 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700/80 leading-tight">
+        <span class="font-score text-xs font-bold tracking-wider text-slate-100 px-2 py-0.5 rounded-full bg-slate-900/95 border border-slate-700/80 leading-none">
           2026/27
         </span>
-        <span class="text-[9px] text-slate-400 mt-1 font-medium leading-none whitespace-nowrap">
+        <span class="text-[10px] text-slate-400 mt-1 font-medium leading-none whitespace-nowrap">
           update <span class="text-slate-200 font-semibold tabular-nums" id="last-update-time">--:--:--</span>
         </span>
       </div>
     </header>
 
     <!-- Recent Form Guide (5 Laga Terakhir ala FotMob) -->
-    <section class="px-4 pt-3 pb-2 flex items-center justify-between text-xs border-b border-slate-800/50 bg-persib-navy/30">
-      <span class="text-slate-400 font-medium text-[11px] flex items-center gap-1">
-        <i data-lucide="trending-up" class="w-3.5 h-3.5 text-persib-gold"></i>
-        Tren Terakhir
+    <section class="px-4 py-2.5 flex items-center justify-between text-xs border-b border-slate-800/60 bg-persib-navy/40">
+      <span class="text-slate-300 font-semibold text-[11px] flex items-center gap-1.5">
+        <i data-lucide="trending-up" class="w-3.5 h-3.5 text-cyan-400"></i>
+        <span>Tren 5 Laga</span>
       </span>
-      <div class="flex items-center space-x-1.5" id="form-container">
-        <!-- Bulatan tren diisi otomatis via JS -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5" id="form-container">
+          <!-- Bulatan tren diisi otomatis via JS -->
+        </div>
+        <span class="text-[10px] text-slate-500 font-medium hidden sm:inline">Terbaru</span>
       </div>
     </section>
 
-    <!-- HERO CARD: LAGA TERDEKAT (HIGHLIGHT UTAMA DI HALAMAN DEPAN) -->
-    <!-- HERO CARD: LAGA TERDEKAT (HIGHLIGHT UTAMA STANDOUT DENGAN NEON BORDER & GRADIENT) -->
-    <section class="p-4" id="next-match-section">
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#040915] p-5 border-2 border-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.35),inset_0_0_20px_rgba(30,58,138,0.3)]">
+    <!-- HERO CARD: LAGA TERDEKAT (STADIUM NIGHT EDITORIAL SPOTLIGHT) -->
+    <section class="px-4 pt-3.5 pb-2" id="next-match-section">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0E2454] via-[#091736] to-[#050C1D] p-4 sm:p-5 border border-cyan-400/45 shadow-[0_16px_38px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]">
         
-        <!-- Ambient Neon Glow accents -->
-        <div class="absolute -top-16 -right-16 w-44 h-44 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-blue-600/25 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- Subtle Stadium Spotlight Accents -->
+        <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-36 bg-cyan-400/12 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-16 w-44 h-44 bg-persib-blue/20 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Header Hero: Kompetisi (Tanpa "Lanjutan Liga") & Jam Kick-off -->
-        <div class="flex items-center justify-between text-xs mb-3 relative z-10">
-          <span id="hero-comp-badge" class="px-3 py-1 rounded-full bg-white/10 text-white font-black tracking-widest text-[10px] uppercase border border-white/20 backdrop-blur-sm shadow-sm">
+        <!-- Header Hero: Kompetisi & Jam Kick-off -->
+        <div class="flex items-center justify-between gap-2 text-xs mb-3.5 relative z-10">
+          <span id="hero-comp-badge" class="px-2.5 py-1 rounded-full bg-white/10 text-white font-bold tracking-wider text-[10px] uppercase border border-white/15 backdrop-blur-sm">
             SUPER LEAGUE
           </span>
-          <span id="hero-kickoff-time" class="text-white font-black text-[11px] tracking-wide flex items-center gap-1.5 drop-shadow">
+          <span id="hero-kickoff-time" class="text-slate-100 font-bold text-[11px] tracking-wide flex items-center gap-1.5 tabular-nums">
             <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i>
             KICK-OFF 19:00 WIB
           </span>
         </div>
 
         <!-- Matchup Display (Home vs Away) -->
-        <div class="flex items-center justify-between my-3 relative z-10 px-1">
+        <div class="flex items-center justify-between my-2.5 relative z-10 gap-2">
           <!-- Tim Home (Kiri) -->
           <div class="flex-1 flex flex-col items-center text-center min-w-0">
-            <div id="hero-home-badge" class="w-14 h-14 p-2 rounded-2xl bg-gradient-to-b from-blue-900/60 to-slate-900/80 border border-cyan-400/50 flex items-center justify-center shadow-xl shadow-cyan-950/50 mb-1.5">
+            <div id="hero-home-badge" class="w-14 h-14 p-2 rounded-2xl bg-gradient-to-b from-blue-900/55 to-slate-950/90 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-black/40 mb-2">
               PERSIB
             </div>
-            <span id="hero-home-name" class="font-black text-xs text-white leading-tight drop-shadow truncate max-w-[110px]">Persib Bandung</span>
-            <span class="text-[9px] text-slate-400 font-medium mt-0.5 uppercase tracking-wider">HOME</span>
+            <span id="hero-home-name" class="font-extrabold text-[13px] text-white leading-snug line-clamp-2 max-w-[130px]">Persib Bandung</span>
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-slate-300 font-bold tracking-wider uppercase">HOME</span>
           </div>
 
           <!-- VS / Skor Live & Tanggal Tengah -->
-          <div class="flex flex-col items-center justify-center px-2 shrink-0">
-            <div id="hero-vs-badge" class="w-7 h-7 rounded-full bg-blue-950/90 border border-cyan-400/60 flex items-center justify-center font-black text-[10px] text-cyan-300 shadow-md shadow-cyan-900/40">
+          <div class="flex flex-col items-center justify-center px-1 shrink-0">
+            <div id="hero-vs-badge" class="w-9 h-9 rounded-full bg-slate-950/90 border border-cyan-400/50 flex items-center justify-center font-score font-extrabold text-sm tracking-wider text-cyan-300 shadow-md shadow-black/40">
               VS
             </div>
-            <span id="hero-match-date" class="text-[10px] text-slate-300 mt-1 font-semibold text-center whitespace-nowrap">Minggu, 18 Okt</span>
+            <span id="hero-match-date" class="text-[11px] text-slate-300 mt-1.5 font-semibold text-center whitespace-nowrap">Minggu, 18 Okt</span>
           </div>
 
           <!-- Tim Away (Kanan) -->
           <div class="flex-1 flex flex-col items-center text-center min-w-0">
-            <div id="hero-away-badge" class="w-14 h-14 p-2 rounded-2xl bg-gradient-to-b from-slate-800/70 to-slate-900/80 border border-slate-700/60 flex items-center justify-center shadow-xl mb-1.5">
+            <div id="hero-away-badge" class="w-14 h-14 p-2 rounded-2xl bg-gradient-to-b from-slate-800/65 to-slate-950/90 border border-slate-700/70 flex items-center justify-center shadow-lg shadow-black/40 mb-2">
               PERSIK
             </div>
-            <span id="hero-away-name" class="font-black text-xs text-slate-200 leading-tight truncate max-w-[110px]">Persik</span>
-            <span class="text-[9px] text-slate-400 font-medium mt-0.5 uppercase tracking-wider">AWAY</span>
+            <span id="hero-away-name" class="font-extrabold text-[13px] text-slate-100 leading-snug line-clamp-2 max-w-[130px]">Persik</span>
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-slate-400 font-bold tracking-wider uppercase">AWAY</span>
           </div>
         </div>
 
-        <!-- COUNTDOWN TIMER REALTIME / STATUS LIVE: SLEEK SCOREBOARD STRIP -->
-        <div id="hero-countdown-strip" class="my-3 py-2 px-3.5 rounded-xl bg-black/45 border border-white/10 backdrop-blur-md flex items-center justify-between relative z-10 shadow-inner">
-          <div class="flex items-center gap-1.5 text-slate-400 text-[11px] font-medium">
+        <!-- COUNTDOWN TIMER REALTIME / STATUS LIVE: STADIUM SCOREBOARD STRIP -->
+        <div id="hero-countdown-strip" class="my-3.5 py-2.5 px-3.5 rounded-xl bg-slate-950/75 border border-white/10 backdrop-blur-md flex items-center justify-between relative z-10 shadow-inner">
+          <div class="flex items-center gap-1.5 text-slate-300 text-[11px] font-semibold">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-400"></i>
             <span>Kickoff Dalam</span>
           </div>
-          <div class="flex items-center gap-1.5 text-xs font-black text-white">
-            <span class="bg-white/10 px-2 py-0.5 rounded text-white font-mono tracking-tight"><span id="cd-days">00</span><span class="text-[9px] text-slate-400 font-sans ml-0.5 font-normal">h</span></span>
-            <span class="text-cyan-400/70 font-bold">:</span>
-            <span class="bg-white/10 px-2 py-0.5 rounded text-white font-mono tracking-tight"><span id="cd-hours">00</span><span class="text-[9px] text-slate-400 font-sans ml-0.5 font-normal">j</span></span>
-            <span class="text-cyan-400/70 font-bold">:</span>
-            <span class="bg-white/10 px-2 py-0.5 rounded text-white font-mono tracking-tight"><span id="cd-minutes">00</span><span class="text-[9px] text-slate-400 font-sans ml-0.5 font-normal">m</span></span>
-            <span class="text-cyan-400/70 font-bold">:</span>
-            <span class="bg-white/10 px-2 py-0.5 rounded text-white font-mono tracking-tight"><span id="cd-seconds">00</span><span class="text-[9px] text-slate-400 font-sans ml-0.5 font-normal">d</span></span>
+          <div class="flex items-center gap-1.5 font-score text-lg font-extrabold text-white leading-none">
+            <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-days">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">h</span></span>
+            <span class="text-cyan-400/70">:</span>
+            <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-hours">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">j</span></span>
+            <span class="text-cyan-400/70">:</span>
+            <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-minutes">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">m</span></span>
+            <span class="text-cyan-400/70">:</span>
+            <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-seconds">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">d</span></span>
           </div>
         </div>
 
-        <!-- Tombol Pengingat 1 Jam Sebelum Kick-off (Web Push + Kalender HP) -->
-        <button onclick="openReminderModal()" id="hero-reminder-btn" class="w-full mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-98 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm">
-          <span class="flex items-center gap-1.5">
-            <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-300 shrink-0" id="hero-reminder-icon"></i>
+        <!-- Primary Action: Tombol Pengingat 1 Jam Sebelum Kick-off (Touch-Friendly 42px) -->
+        <button onclick="openReminderModal()" id="hero-reminder-btn" class="w-full min-h-[42px] mb-3 py-2.5 px-3.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/22 active:scale-[0.98] border border-cyan-400/45 text-cyan-100 font-bold text-xs flex items-center justify-between transition-all relative z-10 shadow-sm">
+          <span class="flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-cyan-300 shrink-0" id="hero-reminder-icon"></i>
             <span id="hero-reminder-label">Ingatkan 1 Jam Sebelum Kick-off</span>
           </span>
-          <span id="hero-reminder-badge" class="px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 text-[9px] font-black uppercase tracking-wider shrink-0">
+          <span id="hero-reminder-badge" class="px-2 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
             Atur
           </span>
         </button>
 
         <!-- Venue & Broadcast Info -->
-        <div class="pt-3 border-t border-white/10 flex flex-col gap-2 relative z-10">
+        <div class="pt-3 border-t border-white/10 flex flex-col gap-2.5 relative z-10">
           <div class="flex items-center text-[11px] text-slate-300 gap-1.5">
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
             <span id="hero-venue" class="truncate font-medium">Stadion Gelora Bandung Lautan Api (GBLA), Bandung</span>
           </div>
 
-          <!-- Badge Saluran TV (MERAH) & Streaming (BIRU + KLIK LINK) & Tombol Tiket (PUTIH) -->
-          <div class="flex items-center justify-between gap-2 pt-0.5">
+          <!-- Badge Saluran TV / YouTube / Streaming & Tombol Tiket Resmi -->
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap" id="hero-broadcast-container">
               <!-- Diisi otomatis via renderHeroBroadcast() -->
             </div>
             
-            <!-- Tombol Beli Tiket Resmi (Putih Bersih Kontras) -->
-            <a href="https://persib.co.id/tickets" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white text-blue-950 font-black text-[10px] flex items-center gap-1 hover:bg-slate-100 active:scale-95 transition-all shadow-md shadow-white/20 shrink-0">
+            <!-- Secondary Action: Tombol Beli Tiket Resmi -->
+            <a href="https://persib.co.id/tickets" target="_blank" rel="noopener noreferrer" class="min-h-[34px] px-3 py-1.5 rounded-lg bg-white text-blue-950 font-extrabold text-[11px] inline-flex items-center gap-1 hover:bg-slate-100 active:scale-95 transition-all shadow-sm shrink-0">
               <span>Beli Tiket</span>
-              <i data-lucide="arrow-up-right" class="w-3 h-3 text-blue-950"></i>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-blue-950"></i>
             </a>
           </div>
         </div>
@@ -280,15 +321,15 @@
       <div class="grid grid-cols-3 gap-1 p-1 bg-persib-navy/70 rounded-xl border border-slate-800/80 text-[11px]">
         <button onclick="setMatchStatusFilter('UPCOMING')" id="status-btn-upcoming" class="py-1.5 px-2 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1.5 shadow-sm">
           <span>Akan Datang</span>
-          <span id="count-upcoming" class="px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black">0</span>
+          <span id="count-upcoming" class="px-1.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black">0</span>
         </button>
         <button onclick="setMatchStatusFilter('FINISHED')" id="status-btn-finished" class="py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
           <span>Selesai</span>
-          <span id="count-finished" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
+          <span id="count-finished" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
         </button>
         <button onclick="setMatchStatusFilter('ALL')" id="status-btn-all" class="py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
           <span>Semua</span>
-          <span id="count-all" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
+          <span id="count-all" class="px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold">0</span>
         </button>
       </div>
 
@@ -302,7 +343,7 @@
     <main id="tab-content-klasemen" class="px-4 pt-3 space-y-3 hidden">
       <!-- Navigasi Grid 2x2 Kompetisi (Opsi 2) -->
       <div class="grid grid-cols-2 gap-2" id="klasemen-grid-tabs">
-        <button onclick="setKlasemenTab('superleague')" id="ktab-superleague" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50">
+        <button onclick="setKlasemenTab('superleague')" id="ktab-superleague" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50">
           <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-cyan-400/35 flex items-center justify-center shrink-0">
             <img src="assets/logos/leagues/super_league.png" alt="Super League" class="w-5 h-5 object-contain">
           </div>
@@ -312,7 +353,7 @@
           </div>
         </button>
 
-        <button onclick="setKlasemenTab('acl')" id="ktab-acl" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+        <button onclick="setKlasemenTab('acl')" id="ktab-acl" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-slate-900/75 border border-slate-800 hover:border-slate-600">
           <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
             <img src="assets/logos/leagues/acl2.png" alt="ACL 2" class="w-5 h-5 object-contain">
           </div>
@@ -322,7 +363,7 @@
           </div>
         </button>
 
-        <button onclick="setKlasemenTab('shopee')" id="ktab-shopee" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+        <button onclick="setKlasemenTab('shopee')" id="ktab-shopee" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-slate-900/75 border border-slate-800 hover:border-slate-600">
           <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
             <img src="assets/logos/leagues/shopee_cup.png" alt="Shopee Cup" class="w-5 h-5 object-contain">
           </div>
@@ -332,7 +373,7 @@
           </div>
         </button>
 
-        <button onclick="setKlasemenTab('leaguecup')" id="ktab-leaguecup" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600">
+        <button onclick="setKlasemenTab('leaguecup')" id="ktab-leaguecup" class="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-slate-900/75 border border-slate-800 hover:border-slate-600">
           <div class="w-8 h-8 rounded-lg bg-slate-950/75 border border-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           </div>
@@ -437,7 +478,7 @@
 
         <!-- Toggle Klasemen Akhir Grup E (Bisa dilipat / dibuka) -->
         <div class="pt-2 border-t border-slate-800/80">
-          <button onclick="toggleAclGroupTable()" id="btn-toggle-acl-group" class="w-full py-2 px-3 rounded-xl bg-slate-900/75 hover:bg-slate-900 border border-blue-900/50 text-[11px] text-slate-200 font-bold flex items-center justify-between gap-2 transition-all active:scale-98">
+          <button onclick="toggleAclGroupTable()" id="btn-toggle-acl-group" class="w-full py-2 px-3 rounded-xl bg-slate-900/75 hover:bg-slate-900 border border-blue-900/50 text-[11px] text-slate-200 font-bold flex items-center justify-between gap-2 transition-all active:scale-[0.98]">
             <span class="flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span>Klasemen Akhir Grup E</span>
@@ -509,7 +550,7 @@
 
           <!-- Toggle Daftar Lengkap Rating Pemain -->
           <div class="pt-1">
-            <button onclick="toggleAclAllPlayers()" id="btn-toggle-acl-players" class="w-full py-1.5 px-3 rounded-lg bg-persib-navy/80 hover:bg-persib-navy border border-blue-500/30 text-[10px] text-slate-200 font-bold flex items-center justify-center gap-1.5 transition-all active:scale-98">
+            <button onclick="toggleAclAllPlayers()" id="btn-toggle-acl-players" class="w-full py-1.5 px-3 rounded-lg bg-persib-navy/80 hover:bg-persib-navy border border-blue-500/30 text-[10px] text-slate-200 font-bold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">
               <span id="label-toggle-acl">Lihat Rapor Lengkap 15 Pemain ACL 2</span>
               <svg id="icon-toggle-acl" class="w-3.5 h-3.5 text-neon-cyan transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -677,22 +718,22 @@
       </div>
     </main>
 
-    <!-- Bottom Mobile Nav Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-center bg-persib-dark/95 backdrop-blur-lg border-t border-slate-800/80">
-      <div class="w-full max-w-[480px] px-6 py-2 flex items-center justify-around text-slate-400">
+    <!-- Bottom Mobile Nav Bar (iPhone Safe-Area Ready + Indikator Cyan) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-center bg-[#060B19]/95 backdrop-blur-xl border-t border-slate-800/80 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.45)]" aria-label="Navigasi Utama">
+      <div class="w-full max-w-[480px] px-4 pt-2 pb-1 grid grid-cols-3 gap-2 text-slate-400">
         <!-- Tab 1: Jadwal (Icon Kalender) -->
-        <button onclick="switchTab('jadwal')" class="flex flex-col items-center gap-1 active:scale-95 transition-all text-white font-bold px-4 py-1.5 rounded-xl bg-white/10" id="nav-btn-jadwal">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button onclick="switchTab('jadwal')" class="min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all text-cyan-300 font-bold px-3 py-1.5 rounded-xl bg-cyan-400/12 border border-cyan-400/35 shadow-sm" id="nav-btn-jadwal">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
             <line x1="16" x2="16" y1="2" y2="6"/>
             <line x1="8" x2="8" y1="2" y2="6"/>
             <line x1="3" x2="21" y1="10" y2="10"/>
           </svg>
-          <span class="text-[10px] tracking-wide">Jadwal</span>
+          <span class="text-[11px] leading-none tracking-wide">Jadwal</span>
         </button>
 
         <!-- Tab 2: Klasemen (Icon Trofi) -->
-        <button onclick="switchTab('klasemen')" class="flex flex-col items-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 px-4 py-1.5" id="nav-btn-klasemen">
+        <button onclick="switchTab('klasemen')" class="min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 font-semibold px-3 py-1.5 rounded-xl border border-transparent" id="nav-btn-klasemen">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
             <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
@@ -701,18 +742,18 @@
             <path d="M14 14.66V17c0 .55.45.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
             <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
           </svg>
-          <span class="text-[10px] tracking-wide">Klasemen</span>
+          <span class="text-[11px] leading-none tracking-wide">Klasemen</span>
         </button>
 
         <!-- Tab 3: Skuad (Icon Anggota Tim) -->
-        <button onclick="switchTab('skuad')" class="flex flex-col items-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 px-4 py-1.5" id="nav-btn-skuad">
+        <button onclick="switchTab('skuad')" class="min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 font-semibold px-3 py-1.5 rounded-xl border border-transparent" id="nav-btn-skuad">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          <span class="text-[10px] tracking-wide">Skuad</span>
+          <span class="text-[11px] leading-none tracking-wide">Skuad</span>
         </button>
       </div>
     </nav>
@@ -721,7 +762,7 @@
 
   <!-- Modal About Us / Info Portal Bobotoh -->
   <div id="about-modal-backdrop" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
-    <div id="about-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[85vh] overflow-y-auto">
+    <div id="about-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-2xl p-5 modal-pb-safe shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[85vh] overflow-y-auto">
       
       <!-- Drag handle for mobile sheet -->
       <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
@@ -814,7 +855,7 @@
           <p class="text-[11px] text-slate-400 font-medium">
             © 2026 JadwalPersib • Dibuat dengan bangga untuk Bobotoh 🔵⚪
           </p>
-          <button onclick="closeAboutModal()" class="mt-3.5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 text-white font-bold text-xs transition-all border border-slate-700">
+          <button onclick="closeAboutModal()" class="mt-3.5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-white font-bold text-xs transition-all border border-slate-700">
             Tutup
           </button>
         </div>
@@ -852,7 +893,7 @@
               <span class="font-black text-red-600 text-xs tracking-wider">QRIS</span>
               <span class="text-[9px] text-slate-600 font-bold uppercase tracking-tight">Pembayaran Nasional</span>
             </div>
-            <span class="text-[8px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-black border border-slate-300">GPN</span>
+            <span class="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-black border border-slate-300">GPN</span>
           </div>
 
           <!-- QR Code Image (Lossless PNG untuk ketajaman scan maksimal) -->
@@ -900,7 +941,7 @@
 
   <!-- Modal Pengingat 1 Jam Sebelum Kick-off (Cloudflare Web Push + Kalender HP) -->
   <div id="reminder-modal-backdrop" onclick="handleReminderBackdropClick(event)" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
-    <div id="reminder-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-cyan-400/35 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
+    <div id="reminder-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-cyan-400/35 rounded-t-3xl sm:rounded-2xl p-5 modal-pb-safe shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
       <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
 
       <!-- Header Modal -->
@@ -997,7 +1038,7 @@
 
   <!-- Modal Khusus Admin (Update Data On-Demand & Kontrol Device Admin) -->
   <div id="admin-modal-backdrop" onclick="handleAdminBackdropClick(event)" class="fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
-    <div id="admin-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-blue-400/40 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
+    <div id="admin-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-blue-400/40 rounded-t-3xl sm:rounded-2xl p-5 modal-pb-safe shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
       <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
 
       <!-- Header Modal Admin -->
@@ -1178,12 +1219,12 @@
         if (t === tabName) {
           if (content) content.classList.remove('hidden');
           if (navBtn) {
-            navBtn.className = "flex flex-col items-center gap-1 active:scale-95 transition-all text-white font-bold px-4 py-1.5 rounded-xl bg-white/10";
+            navBtn.className = "min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all text-cyan-300 font-bold px-3 py-1.5 rounded-xl bg-cyan-400/12 border border-cyan-400/35 shadow-sm";
           }
         } else {
           if (content) content.classList.add('hidden');
           if (navBtn) {
-            navBtn.className = "flex flex-col items-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 px-4 py-1.5";
+            navBtn.className = "min-h-[48px] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all text-slate-400 hover:text-slate-200 font-semibold px-3 py-1.5 rounded-xl border border-transparent";
           }
         }
       });
@@ -1194,10 +1235,12 @@
     function renderForm(formList) {
       const container = document.getElementById('form-container');
       if (!container || !formList) return;
-      container.innerHTML = formList.map(item => {
+      container.innerHTML = formList.map((item, idx) => {
+        const isLatest = idx === formList.length - 1;
         const bg = item.result === 'W' ? 'bg-emerald-500 text-slate-950' : 
-                   item.result === 'D' ? 'bg-slate-500 text-white' : 'bg-red-500 text-white';
-        return `<span class="w-5 h-5 rounded-full ${bg} font-black text-[10px] flex items-center justify-center shadow" title="${item.result}: vs ${item.opponent} (${item.score})">${item.result}</span>`;
+                   item.result === 'D' ? 'bg-slate-500 text-white' : 'bg-rose-500 text-white';
+        const ring = isLatest ? 'ring-2 ring-cyan-400/70 ring-offset-1 ring-offset-persib-dark' : '';
+        return `<span class="w-5 h-5 rounded-full ${bg} ${ring} font-score font-extrabold text-xs flex items-center justify-center shadow-sm" title="${item.result}: vs ${item.opponent} (${item.score})">${item.result}</span>`;
       }).join('');
     }
 
@@ -1304,10 +1347,10 @@
         if (!btn) return;
         if (currentMatchStatus === item.key) {
           btn.className = "py-1.5 px-2 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1.5 shadow-sm";
-          if (cnt) cnt.className = "px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black";
+          if (cnt) cnt.className = "px-1.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-[9px] font-black";
         } else {
           btn.className = "py-1.5 px-2 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1.5";
-          if (cnt) cnt.className = "px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold";
+          if (cnt) cnt.className = "px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[9px] font-bold";
         }
       });
     }
@@ -1416,8 +1459,8 @@
         if (sec) sec.classList.toggle('hidden', !isAct);
         if (btn) {
           btn.className = isAct
-            ? 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50'
-            : 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-98 bg-slate-900/75 border border-slate-800 hover:border-slate-600';
+            ? 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-gradient-to-br from-persib-blue/65 to-slate-950 border border-cyan-400/75 shadow-md shadow-cyan-950/50'
+            : 'flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all active:scale-[0.98] bg-slate-900/75 border border-slate-800 hover:border-slate-600';
           const iconBox = btn.querySelector('div:first-child');
           const titleEl = btn.querySelector('div:last-child > div:first-child');
           if (iconBox) {
@@ -1451,7 +1494,7 @@
       } else if (comp.includes('Piala Presiden')) {
         badgeBg = 'bg-slate-800/80 text-slate-300 border-slate-700/60';
       } else if (comp.includes('League Cup') || comp.includes('Piala Liga')) {
-        badgeBg = 'bg-purple-950/40 text-purple-300 border-purple-700/40';
+        badgeBg = 'bg-cyan-950/50 text-cyan-300 border-cyan-500/40';
       }
 
       const isHome = m.is_home;
@@ -1468,11 +1511,11 @@
           const persibGoals = isHome ? parts[0] : parts[1];
           const oppGoals = isHome ? parts[1] : parts[0];
           if (persibGoals > oppGoals) {
-            resultPill = '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-black ml-1">MENANG</span>';
+            resultPill = '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-black ml-1">MENANG</span>';
           } else if (persibGoals < oppGoals) {
-            resultPill = '<span class="px-1.5 py-0.2 rounded bg-red-500/20 text-red-300 border border-red-500/30 text-[9px] font-black ml-1">KALAH</span>';
+            resultPill = '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30 text-[9px] font-black ml-1">KALAH</span>';
           } else {
-            resultPill = '<span class="px-1.5 py-0.2 rounded bg-slate-700/70 text-slate-300 border border-slate-600/50 text-[9px] font-black ml-1">SERI</span>';
+            resultPill = '<span class="px-1.5 py-0.5 rounded bg-slate-700/70 text-slate-300 border border-slate-600/50 text-[9px] font-black ml-1">SERI</span>';
           }
         }
       }
@@ -1489,7 +1532,7 @@
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg} truncate">
                 ${m.competition}${stageStr}
               </span>
-              ${isFinished ? resultPill : '<span class="px-1.5 py-0.2 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 text-[9px] font-bold ml-1 shrink-0">JADWAL</span>'}
+              ${isFinished ? resultPill : '<span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 text-[9px] font-bold ml-1 shrink-0">JADWAL</span>'}
             </div>
             <span class="${isFinished ? 'text-slate-400' : 'text-white'} font-bold shrink-0">${m.date} • ${isFinished ? 'FT' : m.time_wib}</span>
           </div>
@@ -1546,7 +1589,7 @@
       let leagueCupBanner = '';
       if (currentFilter === 'League Cup' && currentData.standings && currentData.standings.league_cup) {
         leagueCupBanner = `
-          <div class="rounded-xl p-3 bg-gradient-to-br from-purple-950/60 via-persib-card/80 to-blue-950/60 border border-purple-500/40 flex flex-col gap-2 shadow-md">
+          <div class="rounded-xl p-3 bg-gradient-to-br from-persib-blue/45 via-persib-card/85 to-slate-950/90 border border-cyan-400/40 flex flex-col gap-2 shadow-md">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-black text-white flex items-center gap-1.5">
                 <i data-lucide="award" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
@@ -1559,7 +1602,7 @@
             <p class="text-[10px] text-slate-300 leading-relaxed">
               Persib langsung tampil di <strong class="text-white">Perempat Final (26–27 Jan 2027 • AWAY)</strong> menunggu pemenang babak 12 besar <strong class="text-white">Kendal Tornado FC vs Java United FC</strong> (12–13 Jan 2027).
             </p>
-            <button onclick="goToLeagueCupBracket()" class="w-full py-1.5 px-3 rounded-lg bg-white/10 hover:bg-white/15 active:scale-98 border border-white/15 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all">
+            <button onclick="goToLeagueCupBracket()" class="w-full py-1.5 px-3 rounded-lg bg-white/10 hover:bg-white/15 active:scale-[0.98] border border-white/15 text-cyan-200 font-bold text-[10px] flex items-center justify-center gap-1.5 transition-all">
               <span>Lihat Bagan Lengkap 8 Besar Piala Liga</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </button>
@@ -1770,7 +1813,7 @@
           if (p.acl_stats.assists > 0) parts.push(`👟 ${p.acl_stats.assists} Ast`);
           if (p.acl_stats.clean_sheets > 0) parts.push(`🛡️ ${p.acl_stats.clean_sheets} CS`);
           if (parts.length > 0) {
-            aclBadge = `<span class="px-1.5 py-0.2 rounded bg-cyan-950/80 text-neon-cyan border border-cyan-400/30 text-[9px] font-bold tracking-tight shrink-0" title="Statistik Resmi AFC Champions League Two">${parts.join(' ')} <span class="text-[8px] text-slate-400">ACL</span></span>`;
+            aclBadge = `<span class="px-1.5 py-0.5 rounded bg-cyan-950/80 text-neon-cyan border border-cyan-400/30 text-[9px] font-bold tracking-tight shrink-0" title="Statistik Resmi AFC Champions League Two">${parts.join(' ')} <span class="text-[10px] text-slate-400">ACL</span></span>`;
           }
         }
 
@@ -1782,7 +1825,7 @@
                 ${p.photo_url ? `
                   <div class="relative w-9 h-9 shrink-0">
                     <img src="${p.photo_url}" alt="${p.name}" referrerpolicy="no-referrer" class="w-9 h-9 rounded-xl object-cover border ${isInjured ? 'border-red-500/50' : 'border-blue-400/40'} shadow" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'w-9 h-9 rounded-xl ${isInjured ? 'bg-red-900/60 border-red-500/40 text-red-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-black text-xs flex items-center justify-center shadow\\'>${p.number}</span>';" />
-                    <span class="absolute -bottom-1 -right-1 px-1 py-0.2 rounded bg-slate-950/90 text-[8px] font-black ${isInjured ? 'text-red-300 border-red-500/40' : 'text-white border-blue-500/40'} border">#${p.number}</span>
+                    <span class="absolute -bottom-1 -right-1 px-1 py-0.5 rounded bg-slate-950/90 text-[10px] font-black ${isInjured ? 'text-red-300 border-red-500/40' : 'text-white border-blue-500/40'} border">#${p.number}</span>
                   </div>
                 ` : `
                   <span class="w-9 h-9 rounded-xl ${isInjured ? 'bg-red-900/60 border-red-500/40 text-red-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-black text-xs flex items-center justify-center shadow shrink-0">
@@ -1792,8 +1835,8 @@
                 <div>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <h3 class="font-bold text-xs text-white">${p.name}</h3>
-                    ${isInjured ? '<span class="px-1.5 py-0.2 rounded bg-red-600/40 text-red-300 border border-red-500/30 text-[9px] font-bold">Cedera</span>' : ''}
-                    ${isSuspended ? '<span class="px-1.5 py-0.2 rounded bg-slate-800 text-slate-200 border border-slate-600/50 text-[9px] font-bold">Sanksi</span>' : ''}
+                    ${isInjured ? '<span class="px-1.5 py-0.5 rounded bg-red-600/40 text-red-300 border border-red-500/30 text-[9px] font-bold">Cedera</span>' : ''}
+                    ${isSuspended ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600/50 text-[9px] font-bold">Sanksi</span>' : ''}
                     ${aclBadge}
                   </div>
                   <p class="text-[10px] text-slate-400">${p.position} • ${p.nation}</p>
@@ -1840,13 +1883,13 @@
         compBadge.innerText = `${comp.toUpperCase()}${stageStr}`;
 
         if (isSuperLeague) {
-          compBadge.className = "px-3 py-1 rounded-full bg-white/10 text-white font-black tracking-widest text-[10px] uppercase border border-white/20 backdrop-blur-sm shadow-sm";
+          compBadge.className = "px-2.5 py-1 rounded-full bg-white/10 text-white font-bold tracking-wider text-[10px] uppercase border border-white/15 backdrop-blur-sm";
         } else if (comp.includes('ACL')) {
-          compBadge.className = "px-3 py-1 rounded-full bg-blue-600/30 text-blue-200 font-black tracking-widest text-[10px] uppercase border border-blue-400/40 backdrop-blur-sm shadow-sm";
+          compBadge.className = "px-2.5 py-1 rounded-full bg-blue-600/30 text-blue-100 font-bold tracking-wider text-[10px] uppercase border border-blue-400/40 backdrop-blur-sm";
         } else if (comp.includes('Shopee') || comp.includes('ASEAN')) {
-          compBadge.className = "px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 font-black tracking-widest text-[10px] uppercase border border-emerald-400/30 backdrop-blur-sm shadow-sm";
+          compBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 font-bold tracking-wider text-[10px] uppercase border border-emerald-400/35 backdrop-blur-sm";
         } else {
-          compBadge.className = "px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 font-black tracking-widest text-[10px] uppercase border border-purple-400/30 backdrop-blur-sm shadow-sm";
+          compBadge.className = "px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-100 font-bold tracking-wider text-[10px] uppercase border border-cyan-400/35 backdrop-blur-sm";
         }
       }
 
@@ -1857,13 +1900,13 @@
       if (nextMatch.is_live) {
         if (kickoffTime) {
           if (nextMatch.is_halftime) {
-            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-black text-[10px]">⏸ HALFTIME (HT)</span>`;
+            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-extrabold text-[10px] tracking-wider">HALFTIME (HT)</span>`;
           } else {
-            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600/90 border border-red-400/60 text-white font-black text-[10px] animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE ${nextMatch.live_label && nextMatch.live_label !== 'LIVE' ? nextMatch.live_label : ''}</span>`;
+            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/90 border border-red-400/60 text-white font-extrabold text-[10px] tracking-wider animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE ${nextMatch.live_label && nextMatch.live_label !== 'LIVE' ? nextMatch.live_label : ''}</span>`;
           }
         }
         if (vsBadge) {
-          vsBadge.className = "px-3 py-1 rounded-xl bg-slate-950/95 border border-cyan-400/70 flex items-center justify-center font-black text-base text-white tracking-wider shadow-lg shadow-cyan-900/50";
+          vsBadge.className = "px-3.5 py-1 rounded-xl bg-slate-950/95 border border-cyan-400/65 flex items-center justify-center font-score font-extrabold text-2xl text-white tracking-wider shadow-lg shadow-black/50";
           vsBadge.innerText = nextMatch.score_str || '0 - 0';
         }
         if (cdStrip) {
@@ -1876,7 +1919,7 @@
           kickoffTime.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i> KICK-OFF ${nextMatch.kickoff_wib}`;
         }
         if (vsBadge) {
-          vsBadge.className = "w-7 h-7 rounded-full bg-blue-950/90 border border-cyan-400/60 flex items-center justify-center font-black text-[10px] text-cyan-300 shadow-md shadow-cyan-900/40";
+          vsBadge.className = "w-9 h-9 rounded-full bg-slate-950/90 border border-cyan-400/50 flex items-center justify-center font-score font-extrabold text-sm tracking-wider text-cyan-300 shadow-md shadow-black/40";
           vsBadge.innerText = 'VS';
         }
       }
@@ -2281,7 +2324,7 @@
             <div class="w-[178px] min-h-[78px] rounded-xl p-2.5 ${cardStyle} flex flex-col justify-center gap-1 shrink-0">
               <div class="flex items-center justify-between gap-1 text-[9px]">
                 <span class="font-black ${isP ? 'text-cyan-300' : 'text-slate-300'}">${m.code}</span>
-                <span class="px-1.5 py-0.5 rounded ${isP ? 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/35' : 'bg-slate-800 text-slate-300'} text-[8px] font-bold">BYE</span>
+                <span class="px-1.5 py-0.5 rounded ${isP ? 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/35' : 'bg-slate-800 text-slate-300'} text-[10px] font-bold">BYE</span>
               </div>
               <div class="flex items-center gap-1.5 text-[11px] leading-snug whitespace-normal break-words">
                 ${m.logo_a ? `<img src="${m.logo_a}" alt="" class="w-4 h-4 object-contain shrink-0">` : ''}
@@ -2585,7 +2628,7 @@
           <div class="truncate">
             <span class="text-[9px] text-slate-400 block leading-tight">Rating Tertinggi</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topRating ? topRating.name : '-'}</span>
-            <span class="text-[10px] text-amber-300 font-black leading-tight">★ ${topRating ? topRating.rating : '-'} <span class="text-[8px] text-slate-400 font-normal">(${topRating && topRating.rank ? '#' + topRating.rank + ' Asia' : ''})</span></span>
+            <span class="text-[10px] text-amber-300 font-black leading-tight">★ ${topRating ? topRating.rating : '-'} <span class="text-[10px] text-slate-400 font-normal">(${topRating && topRating.rank ? '#' + topRating.rank + ' Asia' : ''})</span></span>
           </div>
         </div>
 
@@ -2597,7 +2640,7 @@
           <div class="truncate">
             <span class="text-[9px] text-slate-400 block leading-tight">Top Scorer</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topScorer ? topScorer.name : '-'}</span>
-            <span class="text-[10px] text-persib-gold font-black leading-tight">⚽ ${topScorer ? topScorer.goals : 0} Gol <span class="text-[8px] text-slate-400 font-normal">(${topScorer ? topScorer.matches : 0} laga)</span></span>
+            <span class="text-[10px] text-persib-gold font-black leading-tight">⚽ ${topScorer ? topScorer.goals : 0} Gol <span class="text-[10px] text-slate-400 font-normal">(${topScorer ? topScorer.matches : 0} laga)</span></span>
           </div>
         </div>
 
@@ -2621,7 +2664,7 @@
           <div class="truncate">
             <span class="text-[9px] text-slate-400 block leading-tight">Tembok Kokoh</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topGk ? topGk.name : '-'}</span>
-            <span class="text-[10px] text-emerald-300 font-black leading-tight">🛡️ ${topGk ? topGk.clean_sheets : 0} Nirbobol <span class="text-[8px] text-slate-400 font-normal">(#1 Asia)</span></span>
+            <span class="text-[10px] text-emerald-300 font-black leading-tight">🛡️ ${topGk ? topGk.clean_sheets : 0} Nirbobol <span class="text-[10px] text-slate-400 font-normal">(#1 Asia)</span></span>
           </div>
         </div>
       `;
@@ -2644,7 +2687,7 @@
             </div>
             <div class="text-right shrink-0 pl-2">
               <span class="font-black text-amber-300 text-xs">★ ${p.rating}</span>
-              ${p.rank ? `<span class="text-[8px] text-slate-400 block">Rank #${p.rank}</span>` : ''}
+              ${p.rank ? `<span class="text-[10px] text-slate-400 block">Rank #${p.rank}</span>` : ''}
             </div>
           </div>
         `).join('');
@@ -2843,36 +2886,36 @@
 
       if (isActive) {
         if (heroBtn) {
-          heroBtn.className = 'w-full mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-98 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm';
+          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2.5 px-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/22 active:scale-[0.98] border border-emerald-400/45 text-emerald-100 font-bold text-xs flex items-center justify-between transition-all relative z-10 shadow-sm';
         }
         if (heroLabel) heroLabel.innerText = 'Pengingat 1 Jam Sebelum Kick-off Aktif';
         if (heroBadge) {
           heroBadge.innerText = 'Aktif ✓';
-          heroBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-black uppercase tracking-wider shrink-0';
+          heroBadge.className = 'px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider shrink-0';
         }
         if (statusPill) {
           statusPill.innerText = 'Aktif ✓';
-          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[9px] font-bold';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold';
         }
         if (toggleBtn) {
-          toggleBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-red-950/70 border border-slate-700 hover:border-red-500/40 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition-all';
+          toggleBtn.className = 'w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-red-950/70 border border-slate-700 hover:border-red-500/40 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition-all';
         }
         if (toggleText) toggleText.innerText = 'Matikan Notifikasi Otomatis';
       } else {
         if (heroBtn) {
-          heroBtn.className = 'w-full mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-98 border border-cyan-400/40 text-cyan-200 font-bold text-[11px] flex items-center justify-between transition-all relative z-10 shadow-sm';
+          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2.5 px-3.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/22 active:scale-[0.98] border border-cyan-400/45 text-cyan-100 font-bold text-xs flex items-center justify-between transition-all relative z-10 shadow-sm';
         }
         if (heroLabel) heroLabel.innerText = 'Ingatkan 1 Jam Sebelum Kick-off';
         if (heroBadge) {
           heroBadge.innerText = 'Atur';
-          heroBadge.className = 'px-1.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 text-[9px] font-black uppercase tracking-wider shrink-0';
+          heroBadge.className = 'px-2 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 text-[10px] font-extrabold uppercase tracking-wider shrink-0';
         }
         if (statusPill) {
           statusPill.innerText = 'Belum Aktif';
-          statusPill.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold';
         }
         if (toggleBtn) {
-          toggleBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all';
+          toggleBtn.className = 'w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all';
         }
         if (toggleText) toggleText.innerText = 'Aktifkan Notifikasi Otomatis';
       }
