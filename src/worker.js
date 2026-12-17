@@ -246,6 +246,24 @@ async function listSquadOverrides(db) {
   return results || [];
 }
 
+async function ensureLiveScoreCacheSchema(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS live_score_cache (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        payload_json TEXT NOT NULL,
+        fixture_id TEXT,
+        kickoff_utc TEXT,
+        is_live INTEGER NOT NULL DEFAULT 0,
+        is_finished INTEGER NOT NULL DEFAULT 0,
+        quota_remaining TEXT,
+        fetched_at TEXT NOT NULL,
+        lock_until INTEGER NOT NULL DEFAULT 0
+      )`
+    )
+    .run();
+}
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -256,137 +274,205 @@ function jsonResponse(data, status = 200) {
   });
 }
 
-// Ekstrak __NEXT_DATA__ JSON dari halaman FotMob
-function extractFotmobNextData(html) {
-  const match = String(html || '').match(/<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
-  if (!match || !match[1]) return null;
+// Baca jendela matchday Persib dari data/persib_data.json lokal di env.ASSETS (0 external request)
+async function getPersibMatchdayWindow(env) {
   try {
-    return JSON.parse(match[1]);
+    const dataRes = await env.ASSETS.fetch(new Request('https://assets.local/data/persib_data.json'));
+    if (!dataRes.ok) {
+      return { inWindow: false, kickoffUtc: null, nextMatch: null };
+    }
+    const data = await dataRes.json();
+    const nm = data && data.next_match;
+    if (!nm || !nm.kickoff_utc) {
+      return { inWindow: false, kickoffUtc: null, nextMatch: null };
+    }
+    const kickoffMs = Date.parse(nm.kickoff_utc);
+    if (Number.isNaN(kickoffMs)) {
+      return { inWindow: false, kickoffUtc: null, nextMatch: nm };
+    }
+    const diffMin = (Date.now() - kickoffMs) / 60000;
+    // Aktif hanya -10 menit sebelum kick-off s/d +165 menit sesudah kick-off (hemat kuota 100 req/hari)
+    const inWindow = Boolean(nm.is_live) || (diffMin >= -10 && diffMin <= 165);
+    return {
+      inWindow,
+      kickoffUtc: nm.kickoff_utc,
+      diffMin: Math.round(diffMin),
+      nextMatch: {
+        home: nm.home_team?.name || 'Home',
+        away: nm.away_team?.name || 'Away',
+        competition: nm.competition || '',
+        kickoffWib: nm.kickoff_wib || ''
+      }
+    };
   } catch (_) {
-    return null;
+    return { inWindow: false, kickoffUtc: null, nextMatch: null };
   }
 }
 
-// Ambil Live Score + Menit + Pencetak Gol Persib dari FotMob (di-cache 60 detik di Cloudflare Edge)
-async function fetchPersibLiveScore() {
-  const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-  const teamRes = await fetch('https://www.fotmob.com/teams/165196/overview/persib-bandung', {
-    headers: { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml' }
-  });
-  if (!teamRes.ok) {
-    throw new Error(`FotMob team page HTTP ${teamRes.status}`);
-  }
-  const teamHtml = await teamRes.text();
-  const parsed = extractFotmobNextData(teamHtml);
-  const team = parsed?.props?.pageProps?.fallback?.['team-165196'];
-  if (!team) {
-    throw new Error('Gagal membaca struktur data FotMob.');
+// Cek apakah nama tim adalah tim utama Persib Bandung (bukan tim junior/putri)
+function isPersibSeniorTeam(name) {
+  const n = String(name || '').trim();
+  if (!/persib/i.test(n)) return false;
+  if (/\b(u17|u18|u19|u20|u21|u23|youth|women|putri|akademi|academy)\b/i.test(n)) return false;
+  return true;
+}
+
+// Konversi objek fixture API-Football v3 ke format Live Score JadwalPersib
+function parseApiFootballFixture(item, quotaRemaining = null) {
+  const fixture = item.fixture || {};
+  const status = fixture.status || {};
+  const teams = item.teams || {};
+  const goalsObj = item.goals || {};
+  const events = Array.isArray(item.events) ? item.events : [];
+
+  const short = String(status.short || '').toUpperCase();
+  const elapsed = status.elapsed != null ? Number(status.elapsed) : null;
+  const extra = status.extra != null ? Number(status.extra) : null;
+
+  const LIVE_CODES = new Set(['1H', 'HT', '2H', 'ET', 'BT', 'P', 'SUSP', 'INT', 'LIVE']);
+  const FINISHED_CODES = new Set(['FT', 'AET', 'PEN']);
+
+  const isLive = LIVE_CODES.has(short);
+  const finished = FINISHED_CODES.has(short);
+  const started = isLive || finished;
+  const isHalftime = short === 'HT';
+
+  let liveLabel = '';
+  if (finished) {
+    liveLabel = short;
+  } else if (isHalftime) {
+    liveLabel = 'HT';
+  } else if (short === 'P') {
+    liveLabel = 'PEN';
+  } else if (elapsed != null && !Number.isNaN(elapsed)) {
+    liveLabel = extra && extra > 0 ? `${elapsed}+${extra}'` : `${elapsed}'`;
+  } else if (isLive) {
+    liveLabel = short || 'LIVE';
   }
 
-  const allFixtures = team?.fixtures?.allFixtures?.fixtures || [];
-  const nowMs = Date.now();
+  const homeTeam = teams.home || {};
+  const awayTeam = teams.away || {};
+  const homeScore = Number(goalsObj.home ?? 0);
+  const awayScore = Number(goalsObj.away ?? 0);
 
-  // Cari laga yang sedang LIVE atau paling dekat dalam jendela matchday (-30 menit s/d +3.5 jam dari kick-off)
-  let target =
-    allFixtures.find((f) => f?.status?.started && !f?.status?.finished && !f?.status?.cancelled) ||
-    team?.overview?.nextMatch ||
+  const goals = events
+    .filter((e) => {
+      if (!e || String(e.type || '').toLowerCase() !== 'goal') return false;
+      // API-Football menandai penalti gagal dengan type="Goal", detail="Missed Penalty" -> jangan ditampilkan sebagai gol
+      if (/missed\s*penalty/i.test(String(e.detail || ''))) return false;
+      return true;
+    })
+    .map((e) => {
+      const tElapsed = e.time?.elapsed != null ? Number(e.time.elapsed) : null;
+      const tExtra = e.time?.extra != null ? Number(e.time.extra) : null;
+      const timeStr =
+        tElapsed != null && !Number.isNaN(tElapsed)
+          ? tExtra && tExtra > 0
+            ? `${tElapsed}+${tExtra}`
+            : String(tElapsed)
+          : '';
+      const detail = String(e.detail || '');
+      const isHome =
+        e.team?.id != null && homeTeam.id != null
+          ? Number(e.team.id) === Number(homeTeam.id)
+          : String(e.team?.name || '').toLowerCase() === String(homeTeam.name || '').toLowerCase();
+
+      return {
+        time: timeStr,
+        player: e.player?.name || 'Gol',
+        isHome,
+        isOwnGoal: /own\s*goal/i.test(detail),
+        isPenalty: /penalty/i.test(detail)
+      };
+    });
+
+  return {
+    ok: true,
+    configured: true,
+    hasMatch: true,
+    source: 'api-football',
+    fixtureId: String(fixture.id || ''),
+    homeName: homeTeam.name || 'Home',
+    awayName: awayTeam.name || 'Away',
+    persibIsHome: isPersibSeniorTeam(homeTeam.name),
+    homeScore,
+    awayScore,
+    scoreStr: `${homeScore} - ${awayScore}`,
+    started,
+    finished,
+    isLive,
+    isHalftime,
+    liveLabel,
+    statusShort: short,
+    kickoffUtc: fixture.date || null,
+    goals,
+    quotaRemaining,
+    fetchedAt: new Date().toISOString()
+  };
+}
+
+// Tarik live score Persib resmi dari API-Football v3 (1 request untuk semua laga live dunia)
+async function fetchApiFootballPersibLive(apiKey, prevFixtureId = null) {
+  const headers = {
+    'x-apisports-key': apiKey,
+    Accept: 'application/json'
+  };
+
+  const liveRes = await fetch('https://v3.football.api-sports.io/fixtures?live=all', { headers });
+  const quotaRemaining =
+    liveRes.headers.get('x-ratelimit-requests-remaining') ||
+    liveRes.headers.get('X-RateLimit-Requests-Remaining') ||
     null;
 
-  // Jika tidak ada yang sedang started, cek laga dalam jendela hari ini (termasuk yang baru saja FT < 3 jam lalu)
-  if (!target || !target?.status?.started) {
-    const windowMatch = allFixtures.find((f) => {
-      const utc = f?.status?.utcTime;
-      if (!utc || f?.status?.cancelled) return false;
-      const diffMin = (nowMs - Date.parse(utc)) / 60000;
-      return diffMin >= -30 && diffMin <= 210;
-    });
-    if (windowMatch) target = windowMatch;
+  if (!liveRes.ok) {
+    throw new Error(`API-Football HTTP ${liveRes.status}`);
   }
 
-  if (!target) {
-    return {
-      ok: true,
-      hasMatch: false,
-      fetchedAt: new Date().toISOString()
-    };
+  const liveJson = await liveRes.json();
+  if (liveJson && liveJson.errors && Object.keys(liveJson.errors).length > 0) {
+    const errMsg = Object.values(liveJson.errors).join('; ');
+    throw new Error(`API-Football error: ${errMsg}`);
   }
 
-  const status = target.status || {};
-  let started = Boolean(status.started);
-  let finished = Boolean(status.finished);
-  let homeScore = target.home?.score ?? 0;
-  let awayScore = target.away?.score ?? 0;
-  let scoreStr = status.scoreStr || (started ? `${homeScore} - ${awayScore}` : null);
-  let liveShort = (status.liveTime?.short || status.reason?.short || '').replace(/[\u200E\u200F]/g, '').trim();
-  let isHalftime = /^HT$/i.test(liveShort) || /^half/i.test(status.reason?.long || '');
-  let goals = [];
-  let redCards = { home: 0, away: 0 };
+  const list = Array.isArray(liveJson?.response) ? liveJson.response : [];
+  const persibMatch = list.find(
+    (item) => isPersibSeniorTeam(item?.teams?.home?.name) || isPersibSeniorTeam(item?.teams?.away?.name)
+  );
 
-  // Jika punya pageUrl & masuk jendela matchday, tarik detail halaman laga untuk menit live + pencetak gol real-time!
-  const kickoffMs = status.utcTime ? Date.parse(status.utcTime) : 0;
-  const minsFromKickoff = kickoffMs ? (nowMs - kickoffMs) / 60000 : -999;
-  const pageUrl = target.pageUrl;
+  if (persibMatch) {
+    return parseApiFootballFixture(persibMatch, quotaRemaining);
+  }
 
-  if (pageUrl && (started || (minsFromKickoff >= -15 && minsFromKickoff <= 210))) {
+  // Jika sebelumnya Persib sedang LIVE (punya prevFixtureId) lalu hilang dari live=all -> cek 1x status FT-nya!
+  if (prevFixtureId) {
     try {
-      const cleanPath = String(pageUrl).split('#')[0];
-      const matchRes = await fetch(`https://www.fotmob.com${cleanPath}`, {
-        headers: { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml' }
-      });
-      if (matchRes.ok) {
-        const matchHtml = await matchRes.text();
-        const mp = extractFotmobNextData(matchHtml);
-        const hdr = mp?.props?.pageProps?.header;
-        if (hdr) {
-          const hs = hdr.status || {};
-          started = Boolean(hs.started);
-          finished = Boolean(hs.finished);
-          const teams = Array.isArray(hdr.teams) ? hdr.teams : [];
-          if (teams.length >= 2) {
-            homeScore = teams[0]?.score ?? homeScore;
-            awayScore = teams[1]?.score ?? awayScore;
-          }
-          scoreStr = hs.scoreStr || (started ? `${homeScore} - ${awayScore}` : scoreStr);
-          liveShort = (hs.liveTime?.short || hs.reason?.short || liveShort || '').replace(/[\u200E\u200F]/g, '').trim();
-          isHalftime = /^HT$/i.test(liveShort) || /^half/i.test(hs.reason?.long || '');
-          redCards = {
-            home: Number(hs.numberOfHomeRedCards || 0),
-            away: Number(hs.numberOfAwayRedCards || 0)
-          };
+      const ftRes = await fetch(
+        `https://v3.football.api-sports.io/fixtures?id=${encodeURIComponent(prevFixtureId)}`,
+        { headers }
+      );
+      const ftQuota =
+        ftRes.headers.get('x-ratelimit-requests-remaining') ||
+        ftRes.headers.get('X-RateLimit-Requests-Remaining') ||
+        quotaRemaining;
+      if (ftRes.ok) {
+        const ftJson = await ftRes.json();
+        const ftItem = Array.isArray(ftJson?.response) ? ftJson.response[0] : null;
+        if (ftItem) {
+          return parseApiFootballFixture(ftItem, ftQuota);
         }
-        const evList = mp?.props?.pageProps?.content?.matchFacts?.events?.events || [];
-        goals = evList
-          .filter((e) => e && (e.type === 'Goal' || e.type === 'OwnGoal'))
-          .map((e) => ({
-            time: String(e.timeStr || e.time || '').trim(),
-            player: e.player?.name || e.nameStr || 'Gol',
-            isHome: Boolean(e.isHome),
-            isOwnGoal: Boolean(e.ownGoal || e.type === 'OwnGoal'),
-            isPenalty: Boolean(e.isPenalty)
-          }));
       }
     } catch (_) {
-      // Fallback ke data team page jika detail match gagal sementara
+      // Abaikan jika gagal cek FT sementara
     }
   }
 
   return {
     ok: true,
-    hasMatch: true,
-    matchId: String(target.id || ''),
-    homeName: target.home?.name || 'Persib Bandung',
-    awayName: target.away?.name || target.opponent?.name || 'Lawan',
-    homeScore: Number(homeScore || 0),
-    awayScore: Number(awayScore || 0),
-    scoreStr: scoreStr || `${homeScore} - ${awayScore}`,
-    started,
-    finished,
-    isLive: started && !finished,
-    isHalftime: started && !finished && isHalftime,
-    liveLabel: finished ? 'FT' : (liveShort || (started ? 'LIVE' : '')),
-    kickoffUtc: status.utcTime || null,
-    goals,
-    redCards,
+    configured: true,
+    hasMatch: false,
+    inWindow: true,
+    source: 'api-football',
+    quotaRemaining,
     fetchedAt: new Date().toISOString()
   };
 }
@@ -853,15 +939,243 @@ export default {
       }
     }
 
-    // 3g. Publik API: Live Score (dinonaktifkan sementara dari scraping FotMob karena Turnstile anti-bot)
-    // Menunggu integrasi API resmi (API-Football) atau kontrol Live Score D1 dari Panel Admin
+    // 3g. Publik API: Live Score Real-Time via API-Football v3 + Global Cache Cloudflare D1 (90 detik)
+    // Aman untuk puluhan ribu Bobotoh sekaligus: maksimal 1 request API-Football tiap 90 detik, 0 req di luar hari laga!
     if (url.pathname === '/api/live-score' && request.method === 'GET') {
-      return jsonResponse({
-        ok: true,
-        hasMatch: false,
-        liveEnabled: false,
-        message: 'Live score real-time menunggu sumber API resmi / kontrol Admin.'
-      });
+      const apiKey = (env.APIFOOTBALL_KEY || '').trim();
+      if (!apiKey) {
+        return jsonResponse({
+          ok: true,
+          configured: false,
+          hasMatch: false,
+          message: 'API Live Score belum dikonfigurasi (APIFOOTBALL_KEY).'
+        });
+      }
+
+      const windowInfo = await getPersibMatchdayWindow(env);
+      if (!windowInfo.inWindow) {
+        return jsonResponse({
+          ok: true,
+          configured: true,
+          hasMatch: false,
+          inWindow: false,
+          kickoffUtc: windowInfo.kickoffUtc
+        });
+      }
+
+      const LIVE_TTL_MS = 90 * 1000;
+      const FINISHED_TTL_MS = 20 * 60 * 1000;
+      const LOCK_MS = 20 * 1000;
+      const nowMs = Date.now();
+      const currentKickoff = windowInfo.kickoffUtc || '';
+
+      let cachedRow = null;
+      let prevLiveFixtureId = null;
+
+      if (env.PUSH_DB) {
+        try {
+          await ensureLiveScoreCacheSchema(env.PUSH_DB);
+          cachedRow = await env.PUSH_DB.prepare(
+            `SELECT payload_json, fixture_id, kickoff_utc, is_live, is_finished, quota_remaining, fetched_at, lock_until
+             FROM live_score_cache
+             WHERE id = 1`
+          ).first();
+
+          if (cachedRow && cachedRow.kickoff_utc === currentKickoff) {
+            const fetchedMs = Date.parse(cachedRow.fetched_at || '');
+            const ageMs = Number.isNaN(fetchedMs) ? Infinity : nowMs - fetchedMs;
+            const ttl = cachedRow.is_finished ? FINISHED_TTL_MS : LIVE_TTL_MS;
+
+            // Kembalikan cache global D1 jika masih segar (< 90 detik, atau < 20 menit saat FT)
+            if (ageMs < ttl) {
+              return new Response(cachedRow.payload_json, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json; charset=utf-8',
+                  'Cache-Control': 'no-store',
+                  'X-Live-Cache': 'HIT'
+                }
+              });
+            }
+
+            // Anti thundering-herd: jika Worker lain sedang fetch saat ini, kembalikan cache terakhir
+            if (Number(cachedRow.lock_until || 0) > nowMs) {
+              return new Response(cachedRow.payload_json, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json; charset=utf-8',
+                  'Cache-Control': 'no-store',
+                  'X-Live-Cache': 'STALE-LOCKED'
+                }
+              });
+            }
+
+            if (cachedRow.is_live && cachedRow.fixture_id) {
+              prevLiveFixtureId = cachedRow.fixture_id;
+            }
+          }
+
+          // Klaim distributed lock singkat di D1 agar hanya 1 Worker yang menembak API-Football
+          if (!cachedRow) {
+            await env.PUSH_DB.prepare(
+              `INSERT OR IGNORE INTO live_score_cache
+               (id, payload_json, kickoff_utc, is_live, is_finished, fetched_at, lock_until)
+               VALUES (1, ?, ?, 0, 0, '1970-01-01T00:00:00.000Z', 0)`
+            )
+              .bind(JSON.stringify({ ok: true, configured: true, hasMatch: false, inWindow: true }), currentKickoff)
+              .run();
+          }
+
+          const lockRes = await env.PUSH_DB.prepare(
+            `UPDATE live_score_cache
+             SET lock_until = ?
+             WHERE id = 1 AND lock_until <= ?`
+          )
+            .bind(nowMs + LOCK_MS, nowMs)
+            .run();
+
+          if (lockRes?.meta?.changes === 0 && cachedRow && cachedRow.kickoff_utc === currentKickoff) {
+            return new Response(cachedRow.payload_json, {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'no-store',
+                'X-Live-Cache': 'STALE-RACE'
+              }
+            });
+          }
+        } catch (dbErr) {
+          console.error('D1 live_score_cache read/lock error:', dbErr);
+        }
+      }
+
+      try {
+        const freshData = await fetchApiFootballPersibLive(apiKey, prevLiveFixtureId);
+        const freshJson = JSON.stringify(freshData);
+
+        if (env.PUSH_DB) {
+          try {
+            await env.PUSH_DB.prepare(
+              `INSERT INTO live_score_cache
+               (id, payload_json, fixture_id, kickoff_utc, is_live, is_finished, quota_remaining, fetched_at, lock_until)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0)
+               ON CONFLICT(id) DO UPDATE SET
+                 payload_json = excluded.payload_json,
+                 fixture_id = excluded.fixture_id,
+                 kickoff_utc = excluded.kickoff_utc,
+                 is_live = excluded.is_live,
+                 is_finished = excluded.is_finished,
+                 quota_remaining = excluded.quota_remaining,
+                 fetched_at = excluded.fetched_at,
+                 lock_until = 0`
+            )
+              .bind(
+                freshJson,
+                freshData.fixtureId || null,
+                currentKickoff,
+                freshData.isLive ? 1 : 0,
+                freshData.finished ? 1 : 0,
+                freshData.quotaRemaining != null ? String(freshData.quotaRemaining) : null,
+                freshData.fetchedAt
+              )
+              .run();
+          } catch (saveErr) {
+            console.error('D1 live_score_cache save error:', saveErr);
+          }
+        }
+
+        return new Response(freshJson, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Live-Cache': 'MISS'
+          }
+        });
+      } catch (err) {
+        // Lepas lock agar request berikutnya bisa mencoba lagi
+        if (env.PUSH_DB) {
+          try {
+            await env.PUSH_DB.prepare('UPDATE live_score_cache SET lock_until = 0 WHERE id = 1').run();
+          } catch (_) {}
+        }
+        // Jika ada cache valid untuk laga yang sama, kembalikan saja daripada error
+        if (cachedRow && cachedRow.kickoff_utc === currentKickoff && cachedRow.payload_json) {
+          return new Response(cachedRow.payload_json, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store',
+              'X-Live-Cache': 'STALE-FALLBACK'
+            }
+          });
+        }
+        return jsonResponse({ ok: false, configured: true, hasMatch: false, error: err.message || 'Gagal mengambil live score.' }, 502);
+      }
+    }
+
+    // 3h. Admin API: Cek Koneksi & Sisa Kuota API-Football v3 (endpoint /status gratis, 0 kuota!)
+    if (url.pathname === '/api/admin/live-score-test' && request.method === 'GET') {
+      const hasPin = Boolean(env.ADMIN_PIN && env.ADMIN_PIN.trim());
+      if (!hasPin) {
+        return jsonResponse({ ok: false, error: 'Secret ADMIN_PIN belum dipasang di Cloudflare Workers.' }, 503);
+      }
+      const providedPin = (request.headers.get('X-Admin-Pin') || '').trim();
+      if (!providedPin || providedPin !== env.ADMIN_PIN.trim()) {
+        return jsonResponse({ ok: false, unauthorized: true, error: 'PIN Admin tidak valid.' }, 401);
+      }
+
+      const apiKey = (env.APIFOOTBALL_KEY || '').trim();
+      const windowInfo = await getPersibMatchdayWindow(env);
+
+      if (!apiKey) {
+        return jsonResponse({
+          ok: true,
+          configured: false,
+          window: windowInfo,
+          message: 'Secret APIFOOTBALL_KEY belum dipasang di Cloudflare Workers → Settings → Variables and Secrets.'
+        });
+      }
+
+      try {
+        const statusRes = await fetch('https://v3.football.api-sports.io/status', {
+          headers: {
+            'x-apisports-key': apiKey,
+            Accept: 'application/json'
+          }
+        });
+        const statusData = await statusRes.json().catch(() => ({}));
+        if (!statusRes.ok || (statusData.errors && Object.keys(statusData.errors).length > 0)) {
+          const errDetail = statusData.errors ? Object.values(statusData.errors).join('; ') : `HTTP ${statusRes.status}`;
+          return jsonResponse({
+            ok: false,
+            configured: true,
+            window: windowInfo,
+            error: `API-Football menolak key: ${errDetail}`
+          }, 502);
+        }
+
+        const resp = statusData.response || {};
+        const sub = resp.subscription || {};
+        const req = resp.requests || {};
+
+        return jsonResponse({
+          ok: true,
+          configured: true,
+          active: Boolean(sub.active),
+          plan: sub.plan || 'Free',
+          requestsCurrent: Number(req.current ?? 0),
+          requestsLimit: Number(req.limit_day ?? 100),
+          window: windowInfo
+        });
+      } catch (err) {
+        return jsonResponse({
+          ok: false,
+          configured: true,
+          window: windowInfo,
+          error: err.message || 'Gagal menghubungi API-Football.'
+        }, 502);
+      }
     }
 
     // 4. Fallback: layani semua file statis (index.html, sw.js, manifest.json, assets/, data/)
