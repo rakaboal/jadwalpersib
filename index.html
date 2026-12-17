@@ -78,6 +78,17 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .acl-tree-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .acl-tree-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 999px;
+    }
+    .acl-tree-scroll::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.45);
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center bg-persib-dark selection:bg-persib-gold selection:text-black">
@@ -101,6 +112,10 @@
             <!-- Tombol Teks "Info" (About Us & Traktir) -->
             <button onclick="openAboutModal()" aria-label="Info & Tentang JadwalPersib" class="ml-0.5 px-2 py-0.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-95 border border-cyan-400/40 text-cyan-300 font-bold text-[10px] leading-tight transition-all shadow-sm shrink-0">
               Info
+            </button>
+            <!-- Badge Kecil "Admin" (Hanya tampil khusus device admin via ?admin=bobotoh) -->
+            <button id="btn-header-admin" onclick="openAdminModal()" aria-label="Panel Admin JadwalPersib" class="hidden px-2 py-0.5 rounded-full bg-persib-blue/40 hover:bg-persib-blue/60 active:scale-95 border border-blue-400/55 text-blue-200 font-bold text-[10px] leading-tight transition-all shadow-sm shrink-0">
+              Admin
             </button>
           </div>
           <!-- Sub Headline Komunitas -->
@@ -332,53 +347,99 @@
         </div>
       </div>
 
-      <!-- 2. Klasemen ACL 2 (Grup E) -->
-      <div class="bg-persib-card/60 rounded-2xl p-3.5 border border-blue-900/40">
-        <div class="flex items-center justify-between mb-2.5">
+      <!-- 2. ACL 2 (Bagan 16 Besar Fase Gugur + Klasemen Akhir Grup E + Statistik Pemain) -->
+      <div id="section-klasemen-acl" class="bg-persib-card/60 rounded-2xl p-3.5 border border-cyan-500/35 space-y-3">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-            ACL 2 - Grup E
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            ACL 2 • Babak 16 Besar
           </h2>
-          <span class="text-[10px] text-emerald-400 font-semibold" id="sub-acl">Fase Grup</span>
-        </div>
-        <div class="overflow-x-auto hide-scrollbar">
-          <table class="w-full text-left" id="table-acl">
-            <thead>
-              <tr class="text-[9px] text-slate-400 border-b border-slate-800 pb-1.5 font-bold uppercase tracking-wider">
-                <th class="py-1 text-left"># Klub</th>
-                <th class="py-1 text-center w-6">M</th>
-                <th class="py-1 text-center w-6">W</th>
-                <th class="py-1 text-center w-6">D</th>
-                <th class="py-1 text-center w-6">L</th>
-                <th class="py-1 text-center w-6">GF</th>
-                <th class="py-1 text-center w-6">GA</th>
-                <th class="py-1 text-center w-7">GD</th>
-                <th class="py-1 text-right w-8 font-black text-slate-200">Pts</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-acl" class="divide-y divide-slate-800/40">
-              <!-- Diisi otomatis via JS -->
-            </tbody>
-          </table>
+          <span class="px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[10px] font-bold shrink-0" id="sub-acl-bracket">
+            Drawing 16 Besar
+          </span>
         </div>
 
-        <!-- Keterangan Skenario Lolos 16 Besar ACL 2 -->
-        <div class="mt-3 p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-blue-300 flex items-center gap-1.5">
-              <i data-lucide="trophy" class="w-3.5 h-3.5 text-persib-gold"></i>
-              Skenario Lolos 16 Besar
-            </span>
-            <span id="sc-acl-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
-              Peluang 85% (Pemuncak Grup)
-            </span>
+        <!-- Bagan Pohon Horizontal (Opsi B) -->
+        <div id="acl-bracket-section" class="space-y-2.5">
+          <!-- Sub-tab Wilayah Timur / Barat -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/75 border border-slate-800/90">
+            <button onclick="setAclBracketRegion('east')" id="acl-tab-east" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow">
+              Zona Timur ★ (Persib)
+            </button>
+            <button onclick="setAclBracketRegion('west')" id="acl-tab-west" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white">
+              Zona Barat
+            </button>
           </div>
-          <p id="sc-acl-summary" class="text-[11px] text-slate-300 leading-relaxed">
-            Hanya 2 tim teratas yang lolos ke Babak 16 Besar (total 6 pertandingan). Persib saat ini memuncaki grup dengan <strong class="text-white">6 poin (2 laga, 2 menang)</strong>. Persib hanya butuh <strong class="text-persib-gold">2 kemenangan lagi</strong> (target 12 poin) dari 4 laga tersisa untuk mengunci tiket 16 Besar tanpa perlu bergantung hasil klub lain!
-          </p>
-          <div class="mt-0.5 pt-2 border-t border-blue-900/50 text-[10px] text-slate-400 flex items-center justify-between">
-            <span id="sc-acl-action">Laga Terdekat: vs Melbourne Victory (28 Okt)</span>
-            <span id="sc-acl-sub" class="text-persib-gold font-semibold">Menang ➔ 9 Poin (Tiket 16 Besar di Depan Mata)</span>
+
+          <!-- Petunjuk Geser Kanan-Kiri -->
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[10px] text-cyan-300">
+            <span>👆 Geser kanan-kiri untuk lihat jalur ke Final</span>
+            <span id="acl-bracket-source" class="text-[9px] text-slate-400 shrink-0 ml-2">16B → Final</span>
+          </div>
+
+          <!-- Kontainer Pohon Bagan (Scrollable Horizontal) -->
+          <div id="acl-bracket-tree" class="acl-tree-scroll overflow-x-auto pb-2 -mx-0.5 px-0.5">
+            <!-- Diisi otomatis via JS -->
+          </div>
+
+          <!-- Info Calon Lawan Persib / Status Drawing -->
+          <div id="acl-bracket-note" class="p-2.5 rounded-xl bg-blue-950/45 border border-cyan-400/30 text-[10px] text-slate-300 leading-relaxed">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Toggle Klasemen Akhir Grup E (Bisa dilipat / dibuka) -->
+        <div class="pt-2 border-t border-slate-800/80">
+          <button onclick="toggleAclGroupTable()" id="btn-toggle-acl-group" class="w-full py-2 px-3 rounded-xl bg-slate-900/75 hover:bg-slate-900 border border-blue-900/50 text-[11px] text-slate-200 font-bold flex items-center justify-between gap-2 transition-all active:scale-98">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Klasemen Akhir Grup E</span>
+              <span class="text-[10px] text-emerald-400 font-semibold" id="sub-acl">Persib #1 (18 Poin)</span>
+            </span>
+            <svg id="icon-toggle-acl-group" class="w-3.5 h-3.5 text-cyan-300 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="acl-group-table-wrapper" class="hidden mt-2.5 space-y-2.5">
+            <div class="overflow-x-auto hide-scrollbar">
+              <table class="w-full text-left" id="table-acl">
+                <thead>
+                  <tr class="text-[9px] text-slate-400 border-b border-slate-800 pb-1.5 font-bold uppercase tracking-wider">
+                    <th class="py-1 text-left"># Klub</th>
+                    <th class="py-1 text-center w-6">M</th>
+                    <th class="py-1 text-center w-6">W</th>
+                    <th class="py-1 text-center w-6">D</th>
+                    <th class="py-1 text-center w-6">L</th>
+                    <th class="py-1 text-center w-6">GF</th>
+                    <th class="py-1 text-center w-6">GA</th>
+                    <th class="py-1 text-center w-7">GD</th>
+                    <th class="py-1 text-right w-8 font-black text-slate-200">Pts</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-acl" class="divide-y divide-slate-800/40">
+                  <!-- Diisi otomatis via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Keterangan Skenario / Ringkasan Fase Grup ACL 2 -->
+            <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-blue-300 flex items-center gap-1.5">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5 text-persib-gold"></i>
+                  Status Fase Grup
+                </span>
+                <span id="sc-acl-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
+                  Lolos 16 Besar
+                </span>
+              </div>
+              <p id="sc-acl-summary" class="text-[11px] text-slate-300 leading-relaxed"></p>
+              <div class="mt-0.5 pt-2 border-t border-blue-900/50 text-[10px] text-slate-400 flex items-center justify-between">
+                <span id="sc-acl-action"></span>
+                <span id="sc-acl-sub" class="text-persib-gold font-semibold"></span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -887,6 +948,104 @@
         <button onclick="closeReminderModal()" class="w-full py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-bold text-xs transition-all border border-slate-700">
           Tutup
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Khusus Admin (Update Data On-Demand & Kontrol Device Admin) -->
+  <div id="admin-modal-backdrop" onclick="handleAdminBackdropClick(event)" class="fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm transition-opacity duration-300 flex items-end sm:items-center justify-center opacity-0 pointer-events-none p-0 sm:p-4">
+    <div id="admin-modal-card" class="w-full max-w-[480px] bg-[#0A1329] border-t sm:border border-blue-400/40 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl transition-all duration-300 transform translate-y-full sm:translate-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-700/70 rounded-full mx-auto mb-4 sm:hidden"></div>
+
+      <!-- Header Modal Admin -->
+      <div class="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-persib-blue/35 border border-blue-400/50 flex items-center justify-center text-cyan-300 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-bold text-sm text-white tracking-wide">Panel Admin JadwalPersib</h3>
+              <span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/40 text-[9px] font-bold">Privat</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Update data instan kapan saja dari HP</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" aria-label="Tutup Panel Admin" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all active:scale-90">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs">
+        <!-- 1. Kunci PIN Admin -->
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Keamanan PIN Admin</span>
+            <span id="admin-pin-status" class="text-[10px] text-slate-400 font-semibold">Belum diisi</span>
+          </div>
+          <div id="admin-pin-input-row" class="flex items-center gap-2">
+            <input id="admin-pin-input" type="password" placeholder="Masukkan PIN Admin..." autocomplete="off" class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white placeholder-slate-500" />
+            <button onclick="saveAdminPin()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-[11px] active:scale-95 transition-all shrink-0">
+              Simpan
+            </button>
+          </div>
+          <div id="admin-pin-saved-row" class="hidden flex items-center justify-between text-[11px] text-emerald-300">
+            <span>🔒 PIN tersimpan di perangkat ini</span>
+            <button onclick="editAdminPin()" class="text-cyan-300 hover:underline font-semibold text-[10px]">Ganti PIN</button>
+          </div>
+        </div>
+
+        <!-- 2. Tombol Utama: Update Data Sekarang -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/45 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-black text-white uppercase tracking-wide">⚡ Update Data Live</span>
+            <span id="admin-bot-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold">
+              Siap
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Memicu bot GitHub Actions untuk langsung menarik skor, klasemen tim lain, jadwal, & skuad terbaru dari FotMob + Transfermarkt. Live di <strong class="text-white">jadwalpersib.fans</strong> dalam <strong class="text-cyan-300">±60–90 detik</strong>.
+          </p>
+
+          <button onclick="triggerAdminDataUpdate()" id="btn-admin-trigger-update" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
+            <span>⚡ Update Data Sekarang</span>
+          </button>
+
+          <!-- Feedback & Progress Polling -->
+          <div id="admin-update-feedback" class="hidden p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 text-[11px] leading-relaxed space-y-2">
+            <p id="admin-update-feedback-text" class="text-slate-200"></p>
+            <div class="flex items-center justify-between gap-2">
+              <a id="admin-run-link" href="https://github.com/rakaboal/jadwalpersib/actions" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 hover:underline font-semibold">
+                Lihat Log GitHub ↗
+              </a>
+              <button id="btn-admin-reload" onclick="window.location.reload()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[10px] active:scale-95 transition-all">
+                🔄 Refresh Web
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Aksi Tambahan Admin -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="closeAdminModal(); openReminderModal();" class="py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-[11px] active:scale-95 transition-all text-center">
+            🧪 Tes Notif HP
+          </button>
+          <button onclick="checkAdminBotStatus(true)" class="py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-200 font-bold text-[11px] active:scale-95 transition-all text-center">
+            🔍 Cek Status Bot
+          </button>
+        </div>
+
+        <!-- Footer Modal Admin -->
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
+          <button onclick="disableAdminMode()" class="text-red-400 hover:text-red-300 font-semibold underline">
+            Keluar Mode Admin
+          </button>
+          <button onclick="closeAdminModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">
+            Tutup
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1767,11 +1926,205 @@
       // 4. Update Keterangan Skenario Lolos/Juara Secara Dinamis
       renderScenarios();
 
-      // 5. Render Statistik Pemain di ACL 2
+      // 5. Render Bagan 16 Besar ACL 2 (Opsi B: Pohon Horizontal)
+      renderAclBracket();
+
+      // 6. Render Statistik Pemain di ACL 2
       renderAclPlayerStats();
 
-      // 6. Render Bagan Perempat Final Piala Liga (I.League Cup)
+      // 7. Render Bagan Perempat Final Piala Liga (I.League Cup)
       renderLeagueCupBracket();
+    }
+
+    let currentAclBracketRegion = 'east';
+
+    function setAclBracketRegion(region) {
+      currentAclBracketRegion = region === 'west' ? 'west' : 'east';
+      const tabEast = document.getElementById('acl-tab-east');
+      const tabWest = document.getElementById('acl-tab-west');
+      if (tabEast) {
+        tabEast.className = currentAclBracketRegion === 'east'
+          ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow'
+          : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white';
+      }
+      if (tabWest) {
+        tabWest.className = currentAclBracketRegion === 'west'
+          ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-persib-blue text-white shadow'
+          : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-slate-400 hover:text-white';
+      }
+      renderAclBracket();
+    }
+
+    function toggleAclGroupTable() {
+      const wrap = document.getElementById('acl-group-table-wrapper');
+      const icon = document.getElementById('icon-toggle-acl-group');
+      if (!wrap) return;
+      const isHidden = wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !isHidden);
+      if (icon) icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Render Bagan Pohon Horizontal ACL 2 (16 Besar -> 8 Besar -> Semifinal -> Final)
+    function renderAclBracket() {
+      const treeEl = document.getElementById('acl-bracket-tree');
+      const noteEl = document.getElementById('acl-bracket-note');
+      const badgeEl = document.getElementById('sub-acl-bracket');
+      const br = currentData && currentData.standings && currentData.standings.acl_two_bracket;
+      if (!treeEl || !br) return;
+
+      if (badgeEl && br.status_label) {
+        badgeEl.innerText = br.status_label;
+      }
+
+      const regKey = currentAclBracketRegion === 'west' ? 'west' : 'east';
+      const reg = br[regKey];
+      if (!reg || !reg.r16 || reg.r16.length < 4) return;
+
+      const r16 = reg.r16;
+      const qf = reg.qf || [];
+      const sf = reg.sf || {};
+      const fin = br.final || { team_a: 'Juara Zona Timur', team_b: 'Juara Zona Barat', date: 'Mei 2027' };
+      const qf0Persib = Boolean(qf[0] && qf[0].is_persib_path);
+      const qf1Persib = Boolean(qf[1] && qf[1].is_persib_path);
+      const sfPersib = Boolean(sf && sf.is_persib_path);
+
+      const renderTeamRow = (name, logo, score, isPersibName, isMuted) => `
+        <div class="flex items-center justify-between gap-1.5 text-[11px] leading-tight">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${logo ? `<img src="${logo}" alt="" class="w-3.5 h-3.5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
+            <span class="truncate ${isPersibName ? 'text-white font-black' : isMuted ? 'text-slate-400 italic font-medium' : 'text-slate-100 font-semibold'}">${name}</span>
+          </div>
+          <span class="text-[10px] font-mono ${isPersibName ? 'text-cyan-300 font-bold' : 'text-slate-400'} shrink-0">${score != null ? score : '-'}</span>
+        </div>
+      `;
+
+      const nodeCard = (m, isHighlight) => {
+        const aIsP = (m.team_a || '').toLowerCase().includes('persib');
+        const bIsP = (m.team_b || '').toLowerCase().includes('persib');
+        const aMuted = (m.team_a || '').includes('Menunggu') || (m.team_a || '').includes('Pemenang');
+        const bMuted = (m.team_b || '').includes('Menunggu') || (m.team_b || '').includes('Pemenang');
+        const cardStyle = isHighlight
+          ? 'bg-gradient-to-br from-persib-blue/45 to-[#0B1936] border border-cyan-400/65 shadow-md shadow-cyan-950/50'
+          : 'bg-slate-950/80 border border-slate-800/90';
+
+        return `
+          <div class="w-[158px] rounded-xl p-2 ${cardStyle} space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between gap-1 text-[9px]">
+              <span class="font-bold ${isHighlight ? 'text-cyan-300' : 'text-slate-400'}">${m.code || ''}${m.date ? ' • ' + m.date : ''}</span>
+              <span class="text-slate-500">Agg</span>
+            </div>
+            ${renderTeamRow(m.team_a || 'TBD', m.logo_a, m.score_a, aIsP, aMuted)}
+            <div class="border-t border-white/10 pt-1.5">
+              ${renderTeamRow(m.team_b || 'TBD', m.logo_b, m.score_b, bIsP, bMuted)}
+            </div>
+          </div>
+        `;
+      };
+
+      const cTop = qf0Persib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cTopLine = qf0Persib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+      const cBot = qf1Persib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cBotLine = qf1Persib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+      const cSf = sfPersib ? 'border-cyan-400/75' : 'border-slate-700/80';
+      const cSfLine = sfPersib ? 'bg-cyan-400/75' : 'bg-slate-700/80';
+
+      treeEl.innerHTML = `
+        <div class="min-w-[708px] py-1.5">
+          <!-- Header Kolom Babak -->
+          <div class="grid grid-cols-[158px_26px_158px_26px_158px_26px_142px] items-center mb-2.5 text-center">
+            <div class="text-[10px] font-black uppercase tracking-wider text-cyan-300">16 Besar</div>
+            <div></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">8 Besar</div>
+            <div></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Semifinal</div>
+            <div></div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Final</div>
+          </div>
+
+          <!-- Pohon Bagan -->
+          <div class="grid grid-cols-[158px_26px_158px_26px_158px_26px_142px] items-center">
+            <!-- Kolom 1: 16 Besar (4 Partai) -->
+            <div class="space-y-3">
+              ${nodeCard(r16[0], Boolean(r16[0].is_persib))}
+              ${nodeCard(r16[1], Boolean(r16[1].is_persib))}
+              ${nodeCard(r16[2], Boolean(r16[2].is_persib))}
+              ${nodeCard(r16[3], Boolean(r16[3].is_persib))}
+            </div>
+
+            <!-- Konektor 16B -> 8B -->
+            <div class="flex flex-col justify-around h-full py-9">
+              <div class="h-[92px] border-r-2 border-t-2 border-b-2 ${cTop} rounded-r-lg relative">
+                <div class="w-3 h-0.5 ${cTopLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+              <div class="h-[92px] border-r-2 border-t-2 border-b-2 ${cBot} rounded-r-lg relative mt-7">
+                <div class="w-3 h-0.5 ${cBotLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+            </div>
+
+            <!-- Kolom 2: 8 Besar (2 Partai) -->
+            <div class="flex flex-col justify-around h-full py-8 gap-20">
+              ${nodeCard(qf[0] || { code: 'QF 1', team_a: 'TBD', team_b: 'TBD', date: 'Mar 2027' }, qf0Persib)}
+              ${nodeCard(qf[1] || { code: 'QF 2', team_a: 'TBD', team_b: 'TBD', date: 'Mar 2027' }, qf1Persib)}
+            </div>
+
+            <!-- Konektor 8B -> Semifinal -->
+            <div class="flex items-center h-full">
+              <div class="w-full h-[186px] border-r-2 border-t-2 border-b-2 ${cSf} rounded-r-lg relative">
+                <div class="w-3 h-0.5 ${cSfLine} absolute -right-3 top-1/2 -translate-y-1/2"></div>
+              </div>
+            </div>
+
+            <!-- Kolom 3: Semifinal Wilayah (1 Partai) -->
+            <div class="flex items-center h-full">
+              ${nodeCard(sf, sfPersib)}
+            </div>
+
+            <!-- Konektor Semifinal -> Final -->
+            <div class="flex items-center h-full">
+              <div class="w-full h-0.5 ${cSfLine}"></div>
+            </div>
+
+            <!-- Kolom 4: Final ACL 2 -->
+            <div class="flex items-center h-full">
+              <div class="w-[142px] rounded-xl p-2.5 bg-gradient-to-b from-persib-blue/50 to-slate-950 border border-cyan-400/50 text-center space-y-1.5 shadow-lg shadow-cyan-950/40">
+                <div class="text-[10px] font-black text-cyan-300 tracking-wide">🏆 FINAL ACL 2</div>
+                <div class="text-[11px] font-bold text-white leading-tight">${fin.team_a || 'Juara Timur'}</div>
+                <div class="text-[9px] text-slate-400">vs</div>
+                <div class="text-[11px] font-bold text-slate-200 leading-tight">${fin.team_b || 'Juara Barat'}</div>
+                <div class="text-[9px] text-slate-400 pt-1 border-t border-white/10">${fin.date || 'Mei 2027'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Update catatan di bawah bagan
+      if (noteEl) {
+        if (br.status === 'drawn') {
+          noteEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-cyan-300">✅ Hasil Drawing 16 Besar Resmi</span>
+              <span class="text-[9px] text-slate-400">${br.source || 'FotMob'}</span>
+            </div>
+            <p class="text-slate-300">Babak 16 Besar hingga Semifinal dimainkan format <strong class="text-white">2 Leg (HOME & AWAY)</strong>. Jalur Persib disorot warna biru & cyan.</p>
+          `;
+        } else if (regKey === 'east') {
+          const opps = (br.persib_possible_opponents || []).join(' • ') || 'Runner-up Grup F / G / H';
+          noteEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-cyan-300">⏳ Menunggu Hasil Drawing 16 Besar</span>
+              <span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-200 border border-cyan-400/30 text-[9px] font-bold">Pot 1</span>
+            </div>
+            <p class="text-slate-300">Sebagai <strong class="text-white">Juara Grup E (18 Poin)</strong>, Persib masuk Pot 1 (tuan rumah Leg 2). Calon lawan resmi Persib di 16 Besar: <strong class="text-cyan-200">${opps}</strong> <span class="text-slate-400">(FC Seoul satu grup, tidak bisa bertemu di 16B)</span>.</p>
+          `;
+        } else {
+          const wPot2 = ((br.west && br.west.pot2) || []).map(t => t.name).join(' • ');
+          noteEl.innerHTML = `
+            <div class="font-bold text-slate-200 mb-1">🌐 Zona Barat • Jalur Menuju Final</div>
+            <p class="text-slate-300">4 juara grup Zona Barat (Pot 1) menunggu hasil undian melawan tim Pot 2: <strong class="text-white">${wPot2 || 'Runner-up Grup A–D'}</strong>. Pemenang Zona Barat akan bertemu Juara Zona Timur di Final.</p>
+          `;
+        }
+      }
     }
 
     // Render Bagan Fase Gugur Piala Liga (I.League Cup 2026/27)
@@ -2254,6 +2607,7 @@
       if (adminBox) {
         adminBox.classList.toggle('hidden', !isAdminDevice());
       }
+      updateAdminHeaderBadge();
 
       const isActive = Boolean(pushState.subscription);
 
@@ -2302,29 +2656,298 @@
       }
     }
 
+    function updateAdminHeaderBadge() {
+      const btn = document.getElementById('btn-header-admin');
+      if (btn) {
+        btn.classList.toggle('hidden', !isAdminDevice());
+      }
+    }
+
+    let openedViaAdminLink = false;
     function checkAdminQueryParam() {
       try {
         const params = new URLSearchParams(window.location.search);
         const val = params.get('admin');
         if (val === 'bobotoh') {
           localStorage.setItem('jp_admin_mode', '1');
+          openedViaAdminLink = true;
           params.delete('admin');
           const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
           window.history.replaceState({}, '', cleanUrl);
         } else if (val === '0') {
           localStorage.removeItem('jp_admin_mode');
+          localStorage.removeItem('jp_admin_pin');
           params.delete('admin');
           const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
           window.history.replaceState({}, '', cleanUrl);
         }
       } catch (_) {}
+      updateAdminHeaderBadge();
     }
 
     function disableAdminMode() {
       try {
         localStorage.removeItem('jp_admin_mode');
+        localStorage.removeItem('jp_admin_pin');
       } catch (_) {}
+      closeAdminModal();
       updatePushUI();
+      updateAdminHeaderBadge();
+    }
+
+    // === PANEL ADMIN: UPDATE DATA ON-DEMAND ===
+    let adminPollTimer = null;
+
+    function getSavedAdminPin() {
+      try {
+        return (localStorage.getItem('jp_admin_pin') || '').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function syncAdminPinUI() {
+      const saved = getSavedAdminPin();
+      const inputRow = document.getElementById('admin-pin-input-row');
+      const savedRow = document.getElementById('admin-pin-saved-row');
+      const statusEl = document.getElementById('admin-pin-status');
+      if (saved) {
+        if (inputRow) inputRow.classList.add('hidden');
+        if (savedRow) savedRow.classList.remove('hidden');
+        if (statusEl) {
+          statusEl.innerText = 'Tersimpan ✓';
+          statusEl.className = 'text-[10px] text-emerald-400 font-bold';
+        }
+      } else {
+        if (inputRow) inputRow.classList.remove('hidden');
+        if (savedRow) savedRow.classList.add('hidden');
+        if (statusEl) {
+          statusEl.innerText = 'Belum diisi';
+          statusEl.className = 'text-[10px] text-slate-400 font-semibold';
+        }
+      }
+    }
+
+    function saveAdminPin() {
+      const inp = document.getElementById('admin-pin-input');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) {
+        showAdminFeedback('Masukkan PIN Admin terlebih dahulu.', true);
+        return;
+      }
+      try {
+        localStorage.setItem('jp_admin_pin', val);
+      } catch (_) {}
+      if (inp) inp.value = '';
+      syncAdminPinUI();
+      showAdminFeedback('🔒 PIN disimpan di device ini. Mengecek status bot...');
+      checkAdminBotStatus(true);
+    }
+
+    function editAdminPin() {
+      try {
+        localStorage.removeItem('jp_admin_pin');
+      } catch (_) {}
+      syncAdminPinUI();
+      const inp = document.getElementById('admin-pin-input');
+      if (inp) inp.focus();
+    }
+
+    function showAdminFeedback(msg, isError = false, showReload = false, runUrl = null) {
+      const box = document.getElementById('admin-update-feedback');
+      const txt = document.getElementById('admin-update-feedback-text');
+      const reloadBtn = document.getElementById('btn-admin-reload');
+      const linkEl = document.getElementById('admin-run-link');
+      if (!box || !txt) return;
+      box.classList.remove('hidden');
+      txt.innerText = msg;
+      txt.className = isError ? 'text-red-300 font-medium' : 'text-slate-200';
+      if (reloadBtn) reloadBtn.classList.toggle('hidden', !showReload);
+      if (linkEl && runUrl) linkEl.href = runUrl;
+    }
+
+    function setAdminBotPill(label, variant = 'idle') {
+      const pill = document.getElementById('admin-bot-pill');
+      if (!pill) return;
+      pill.innerText = label;
+      if (variant === 'running') {
+        pill.className = 'px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 text-[9px] font-bold animate-pulse';
+      } else if (variant === 'success') {
+        pill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[9px] font-bold';
+      } else if (variant === 'error') {
+        pill.className = 'px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 text-[9px] font-bold';
+      } else {
+        pill.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold';
+      }
+    }
+
+    function openAdminModal() {
+      const backdrop = document.getElementById('admin-modal-backdrop');
+      const card = document.getElementById('admin-modal-card');
+      if (!backdrop || !card) return;
+      syncAdminPinUI();
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      card.classList.remove('translate-y-full', 'sm:translate-y-4');
+      card.classList.add('translate-y-0');
+      document.body.classList.add('overflow-hidden');
+      refreshIcons();
+      if (getSavedAdminPin()) {
+        checkAdminBotStatus(false);
+      }
+    }
+
+    function closeAdminModal() {
+      const backdrop = document.getElementById('admin-modal-backdrop');
+      const card = document.getElementById('admin-modal-card');
+      if (!backdrop || !card) return;
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      card.classList.remove('translate-y-0');
+      card.classList.add('translate-y-full', 'sm:translate-y-4');
+      document.body.classList.remove('overflow-hidden');
+      if (adminPollTimer) {
+        clearInterval(adminPollTimer);
+        adminPollTimer = null;
+      }
+    }
+
+    function handleAdminBackdropClick(event) {
+      if (event.target.id === 'admin-modal-backdrop') {
+        closeAdminModal();
+      }
+    }
+
+    function formatWibShort(isoStr) {
+      if (!isoStr) return '-';
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleTimeString('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }) + ' WIB';
+      } catch (_) {
+        return isoStr;
+      }
+    }
+
+    async function checkAdminBotStatus(verbose = false) {
+      const pin = getSavedAdminPin();
+      if (!pin) {
+        if (verbose) showAdminFeedback('Masukkan dan simpan PIN Admin dulu di atas.', true);
+        return null;
+      }
+      try {
+        const res = await fetch('/api/admin/update-status', {
+          headers: { 'X-Admin-Pin': pin }
+        });
+        const data = await res.json();
+        if (data && data.configured === false) {
+          setAdminBotPill('Perlu Setup', 'error');
+          showAdminFeedback('⚙️ Secret ADMIN_PIN / GITHUB_DISPATCH_TOKEN belum diisi di Cloudflare Workers.', true);
+          return null;
+        }
+        if (res.status === 401) {
+          setAdminBotPill('PIN Salah', 'error');
+          showAdminFeedback('❌ PIN Admin salah. Klik "Ganti PIN" lalu masukkan PIN yang sesuai di Cloudflare.', true);
+          return null;
+        }
+        if (!res.ok || !data.ok) {
+          setAdminBotPill('Error', 'error');
+          if (verbose) showAdminFeedback('❌ ' + (data.error || 'Gagal cek status bot.'), true);
+          return null;
+        }
+
+        const run = data.latestRun;
+        if (!run) {
+          setAdminBotPill('Siap', 'idle');
+          if (verbose) showAdminFeedback('Bot siap digunakan. Belum ada riwayat run terbaru.');
+          return null;
+        }
+
+        if (run.status === 'queued' || run.status === 'in_progress') {
+          setAdminBotPill('Sedang Jalan...', 'running');
+          showAdminFeedback(`🔄 Bot sedang berjalan (${run.status === 'queued' ? 'dalam antrean' : 'menarik data FotMob & Transfermarkt'})...`, false, false, run.htmlUrl);
+        } else if (run.conclusion === 'success') {
+          setAdminBotPill('Sukses ✓', 'success');
+          showAdminFeedback(`✅ Update terakhir sukses pukul ${formatWibShort(run.updatedAt)}. Tunggu ±30 detik untuk deploy Cloudflare lalu klik Refresh.`, false, true, run.htmlUrl);
+        } else {
+          setAdminBotPill(run.conclusion || 'Selesai', 'error');
+          showAdminFeedback(`⚠️ Run terakhir selesai dengan status "${run.conclusion}" (${formatWibShort(run.updatedAt)}).`, true, false, run.htmlUrl);
+        }
+        return run;
+      } catch (err) {
+        if (verbose) showAdminFeedback('❌ Tidak bisa menghubungi server (pastikan dibuka di jadwalpersib.fans, bukan file lokal).', true);
+        return null;
+      }
+    }
+
+    async function triggerAdminDataUpdate() {
+      const pin = getSavedAdminPin();
+      if (!pin) {
+        showAdminFeedback('Masukkan dan klik "Simpan" PIN Admin dulu di atas.', true);
+        const inp = document.getElementById('admin-pin-input');
+        if (inp) inp.focus();
+        return;
+      }
+
+      const btn = document.getElementById('btn-admin-trigger-update');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ Mengirim perintah ke bot...</span>';
+      }
+      setAdminBotPill('Memicu...', 'running');
+
+      try {
+        const res = await fetch('/api/admin/trigger-update', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': pin
+          },
+          body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          setAdminBotPill(res.status === 401 ? 'PIN Salah' : 'Gagal', 'error');
+          showAdminFeedback('❌ ' + (data.error || `Gagal (HTTP ${res.status})`), true);
+          return;
+        }
+
+        const triggeredMs = Date.now();
+        setAdminBotPill('Berjalan...', 'running');
+        showAdminFeedback('🚀 Perintah terkirim! GitHub Actions mulai menarik data FotMob & Transfermarkt...');
+
+        // Poll status otomatis tiap 5 detik (maks ~2 menit)
+        if (adminPollTimer) clearInterval(adminPollTimer);
+        let attempts = 0;
+        adminPollTimer = setInterval(async () => {
+          attempts += 1;
+          const run = await checkAdminBotStatus(false);
+          if (run && run.status === 'completed') {
+            const runCreatedMs = new Date(run.createdAt).getTime();
+            if (runCreatedMs >= triggeredMs - 15000) {
+              clearInterval(adminPollTimer);
+              adminPollTimer = null;
+            }
+          }
+          if (attempts >= 24) {
+            clearInterval(adminPollTimer);
+            adminPollTimer = null;
+          }
+        }, 5000);
+      } catch (err) {
+        setAdminBotPill('Error', 'error');
+        showAdminFeedback('❌ Error jaringan: ' + (err.message || err), true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>⚡ Update Data Sekarang</span>';
+        }
+      }
     }
 
     async function sendTestPushToSelf() {
@@ -2391,6 +3014,10 @@
       }
 
       updatePushUI();
+      if (openedViaAdminLink) {
+        openedViaAdminLink = false;
+        openAdminModal();
+      }
     }
 
     async function toggleWebPush() {

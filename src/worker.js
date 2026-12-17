@@ -459,6 +459,128 @@ export default {
       }
     }
 
+    // 3c. Admin API: Status konfigurasi & run terakhir GitHub Actions (Dilindungi ADMIN_PIN)
+    if (url.pathname === '/api/admin/update-status' && request.method === 'GET') {
+      const hasPin = Boolean(env.ADMIN_PIN && env.ADMIN_PIN.trim());
+      const hasGhToken = Boolean(env.GITHUB_DISPATCH_TOKEN && env.GITHUB_DISPATCH_TOKEN.trim());
+      if (!hasPin || !hasGhToken) {
+        return jsonResponse({
+          ok: false,
+          configured: false,
+          hasPin,
+          hasGhToken,
+          error: 'Secret ADMIN_PIN atau GITHUB_DISPATCH_TOKEN belum dipasang di Cloudflare Workers.'
+        }, 200);
+      }
+
+      const providedPin = (request.headers.get('X-Admin-Pin') || '').trim();
+      if (!providedPin || providedPin !== env.ADMIN_PIN.trim()) {
+        return jsonResponse({ ok: false, configured: true, unauthorized: true, error: 'PIN Admin tidak valid.' }, 401);
+      }
+
+      try {
+        const repo = (env.GITHUB_REPO || 'rakaboal/jadwalpersib').trim();
+        const wf = (env.GITHUB_WORKFLOW_FILE || 'auto-update.yml').trim();
+        const ghRes = await fetch(
+          `https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?per_page=1`,
+          {
+            headers: {
+              Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN.trim()}`,
+              Accept: 'application/vnd.github+json',
+              'User-Agent': 'JadwalPersib-Cloudflare-Worker',
+              'X-GitHub-Api-Version': '2022-11-28'
+            }
+          }
+        );
+
+        if (!ghRes.ok) {
+          const errText = await ghRes.text().catch(() => '');
+          return jsonResponse({
+            ok: false,
+            configured: true,
+            error: `GitHub API (${ghRes.status}): ${errText.slice(0, 140)}`
+          }, 502);
+        }
+
+        const ghData = await ghRes.json();
+        const latest = ghData && ghData.workflow_runs && ghData.workflow_runs[0];
+        return jsonResponse({
+          ok: true,
+          configured: true,
+          latestRun: latest
+            ? {
+                id: latest.id,
+                status: latest.status,
+                conclusion: latest.conclusion,
+                event: latest.event,
+                createdAt: latest.created_at,
+                updatedAt: latest.updated_at,
+                htmlUrl: latest.html_url
+              }
+            : null
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, configured: true, error: err.message || 'Gagal mengecek status bot.' }, 500);
+      }
+    }
+
+    // 3d. Admin API: Picu GitHub Actions auto-update.yml secara langsung (On-Demand Update)
+    if (url.pathname === '/api/admin/trigger-update' && request.method === 'POST') {
+      const hasPin = Boolean(env.ADMIN_PIN && env.ADMIN_PIN.trim());
+      const hasGhToken = Boolean(env.GITHUB_DISPATCH_TOKEN && env.GITHUB_DISPATCH_TOKEN.trim());
+      if (!hasPin || !hasGhToken) {
+        return jsonResponse({
+          ok: false,
+          configured: false,
+          error: 'Secret ADMIN_PIN atau GITHUB_DISPATCH_TOKEN belum dipasang di Cloudflare Workers.'
+        }, 503);
+      }
+
+      try {
+        let body = {};
+        try {
+          body = await request.json();
+        } catch (_) {}
+        const providedPin = ((request.headers.get('X-Admin-Pin') || (body && body.pin) || '') + '').trim();
+        if (!providedPin || providedPin !== env.ADMIN_PIN.trim()) {
+          return jsonResponse({ ok: false, unauthorized: true, error: 'PIN Admin salah. Periksa kembali PIN kamu.' }, 401);
+        }
+
+        const repo = (env.GITHUB_REPO || 'rakaboal/jadwalpersib').trim();
+        const wf = (env.GITHUB_WORKFLOW_FILE || 'auto-update.yml').trim();
+        const ghRes = await fetch(
+          `https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN.trim()}`,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'User-Agent': 'JadwalPersib-Cloudflare-Worker',
+              'X-GitHub-Api-Version': '2022-11-28'
+            },
+            body: JSON.stringify({ ref: 'main' })
+          }
+        );
+
+        if (ghRes.status === 204 || ghRes.ok) {
+          return jsonResponse({
+            ok: true,
+            triggeredAt: new Date().toISOString(),
+            message: 'Perintah update dikirim ke GitHub Actions! Data akan live dalam ±60–90 detik.'
+          });
+        }
+
+        const errText = await ghRes.text().catch(() => '');
+        return jsonResponse({
+          ok: false,
+          error: `Gagal memicu GitHub Actions (HTTP ${ghRes.status}): ${errText.slice(0, 160)}`
+        }, 502);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || 'Gagal menghubungi GitHub API.' }, 500);
+      }
+    }
+
     // 4. Fallback: layani semua file statis (index.html, sw.js, manifest.json, assets/, data/)
     return env.ASSETS.fetch(request);
   },

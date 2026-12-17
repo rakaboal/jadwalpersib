@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-17T14:07:17+07:00",
-    "last_updated_formatted": "14:07:17 WIB",
+    "last_updated": "2026-12-17T14:24:18+07:00",
+    "last_updated_formatted": "14:24:18 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -2495,6 +2495,342 @@ window.PERSIB_DATA = {
         "is_persib": false
       }
     ],
+    "acl_two_bracket": {
+      "status": "awaiting_draw",
+      "status_label": "Drawing 16 Besar",
+      "source": "FotMob (Fase Grup Selesai • Menunggu Hasil Drawing Resmi)",
+      "persib_possible_opponents": [
+        "BG Pathum United",
+        "Shanghai Shenhua",
+        "Phnom Penh"
+      ],
+      "final": {
+        "code": "FINAL",
+        "team_a": "Juara Zona Timur",
+        "team_b": "Juara Zona Barat",
+        "score_a": "-",
+        "score_b": "-",
+        "date": "Mei 2027"
+      },
+      "east": {
+        "pot1": [
+          {
+            "name": "Persib Bandung",
+            "id": 165196,
+            "logo": "assets/logos/persib.png",
+            "group": "Grup E",
+            "pts": 18,
+            "is_persib": true
+          },
+          {
+            "name": "Lion City Sailors FC",
+            "id": 67366,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+            "group": "Grup F",
+            "pts": 16,
+            "is_persib": false
+          },
+          {
+            "name": "Machida Zelvia",
+            "id": 194011,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/194011.png",
+            "group": "Grup G",
+            "pts": 15,
+            "is_persib": false
+          },
+          {
+            "name": "Gangwon FC",
+            "id": 164734,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/164734.png",
+            "group": "Grup H",
+            "pts": 10,
+            "is_persib": false
+          }
+        ],
+        "pot2": [
+          {
+            "name": "FC Seoul",
+            "id": 92630,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+            "group": "Grup E",
+            "pts": 7,
+            "is_persib": false
+          },
+          {
+            "name": "BG Pathum United",
+            "id": 165250,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+            "group": "Grup F",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Shanghai Shenhua",
+            "id": 6628,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6628.png",
+            "group": "Grup G",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Phnom Penh",
+            "id": 202520,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/202520.png",
+            "group": "Grup H",
+            "pts": 9,
+            "is_persib": false
+          }
+        ],
+        "r16": [
+          {
+            "code": "R16-E1",
+            "is_persib": true,
+            "team_a": "Persib Bandung",
+            "logo_a": "assets/logos/persib.png",
+            "seed_a": "Juara Grup E",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-E2",
+            "is_persib": false,
+            "team_a": "Lion City Sailors FC",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+            "seed_a": "Juara Grup F",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-E3",
+            "is_persib": false,
+            "team_a": "Machida Zelvia",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/194011.png",
+            "seed_a": "Juara Grup G",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-E4",
+            "is_persib": false,
+            "team_a": "Gangwon FC",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/164734.png",
+            "seed_a": "Juara Grup H",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          }
+        ],
+        "qf": [
+          {
+            "code": "QF-E1",
+            "is_persib_path": true,
+            "team_a": "Pemenang R16-E1",
+            "logo_a": "",
+            "team_b": "Pemenang R16-E2",
+            "logo_b": "",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Mar 2027"
+          },
+          {
+            "code": "QF-E2",
+            "is_persib_path": false,
+            "team_a": "Pemenang R16-E3",
+            "logo_a": "",
+            "team_b": "Pemenang R16-E4",
+            "logo_b": "",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Mar 2027"
+          }
+        ],
+        "sf": {
+          "code": "SF-E",
+          "is_persib_path": true,
+          "team_a": "Pemenang QF-E1",
+          "logo_a": "",
+          "team_b": "Pemenang QF-E2",
+          "logo_b": "",
+          "score_a": "-",
+          "score_b": "-",
+          "date": "Apr 2027"
+        }
+      },
+      "west": {
+        "pot1": [
+          {
+            "name": "Al-Wahda",
+            "id": 102122,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/102122.png",
+            "group": "Grup A",
+            "pts": 15,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Jazira",
+            "id": 102101,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/102101.png",
+            "group": "Grup B",
+            "pts": 16,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Taawoun",
+            "id": 205686,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/205686.png",
+            "group": "Grup C",
+            "pts": 14,
+            "is_persib": false
+          },
+          {
+            "name": "Al Shorta",
+            "id": 101655,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101655.png",
+            "group": "Grup D",
+            "pts": 13,
+            "is_persib": false
+          }
+        ],
+        "pot2": [
+          {
+            "name": "Kuwait SC",
+            "id": 101713,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101713.png",
+            "group": "Grup A",
+            "pts": 7,
+            "is_persib": false
+          },
+          {
+            "name": "Arkadag",
+            "id": 1689659,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1689659.png",
+            "group": "Grup B",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Rayyan",
+            "id": 101898,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101898.png",
+            "group": "Grup C",
+            "pts": 12,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Hussein SC",
+            "id": 101688,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101688.png",
+            "group": "Grup D",
+            "pts": 8,
+            "is_persib": false
+          }
+        ],
+        "r16": [
+          {
+            "code": "R16-W1",
+            "is_persib": false,
+            "team_a": "Al-Wahda",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/102122.png",
+            "seed_a": "Juara Grup A",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-W2",
+            "is_persib": false,
+            "team_a": "Al-Jazira",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/102101.png",
+            "seed_a": "Juara Grup B",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-W3",
+            "is_persib": false,
+            "team_a": "Al-Taawoun",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/205686.png",
+            "seed_a": "Juara Grup C",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          },
+          {
+            "code": "R16-W4",
+            "is_persib": false,
+            "team_a": "Al Shorta",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101655.png",
+            "seed_a": "Juara Grup D",
+            "team_b": "Menunggu Drawing",
+            "logo_b": "",
+            "seed_b": "Runner-up Pot 2",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027"
+          }
+        ],
+        "qf": [
+          {
+            "code": "QF-W1",
+            "is_persib_path": false,
+            "team_a": "Pemenang R16-W1",
+            "logo_a": "",
+            "team_b": "Pemenang R16-W2",
+            "logo_b": "",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Mar 2027"
+          },
+          {
+            "code": "QF-W2",
+            "is_persib_path": false,
+            "team_a": "Pemenang R16-W3",
+            "logo_a": "",
+            "team_b": "Pemenang R16-W4",
+            "logo_b": "",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Mar 2027"
+          }
+        ],
+        "sf": {
+          "code": "SF-W",
+          "is_persib_path": false,
+          "team_a": "Pemenang QF-W1",
+          "logo_a": "",
+          "team_b": "Pemenang QF-W2",
+          "logo_b": "",
+          "score_a": "-",
+          "score_b": "-",
+          "date": "Apr 2027"
+        }
+      }
+    },
     "shopee_cup": [
       {
         "rank": 1,

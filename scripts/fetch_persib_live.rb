@@ -470,33 +470,33 @@ standings_super_league = liga1_rows.map do |row|
   }
 end
 
-# B. ACL 2 (AFC Champions League Two - Grup E)
+# B. ACL 2 (AFC Champions League Two - Grup E & Bagan 16 Besar)
 acl_table = tables.find { |t| t.dig("data", "leagueName") =~ /champions league/i }
 acl_groups = acl_table ? (acl_table.dig("data", "tables") || []) : []
 persib_acl_grp = acl_groups.find do |grp|
   grp.dig("table", "all")&.any? { |r| r["name"] =~ /persib/i }
 end
 
-# Fallback: jika fase grup sudah selesai dan tidak muncul di halaman tim, tarik langsung dari halaman liga ACL 2
-if persib_acl_grp.nil?
-  begin
-    acl_html = `curl -s -L -A "#{user_agent}" "https://www.fotmob.com/leagues/9469/table/afc-champions-league-two"`
-    if acl_html =~ /<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)<\/script>/m
-      acl_parsed = JSON.parse($1)
-      acl_league_tables = acl_parsed.dig("props", "pageProps", "table") || []
-      acl_league_tables.each do |item|
-        found_grp = (item.dig("data", "tables") || []).find do |grp|
-          grp.dig("table", "all")&.any? { |r| r["name"] =~ /persib/i }
-        end
-        if found_grp
-          persib_acl_grp = found_grp
-          break
-        end
+# Tarik halaman resmi liga ACL 2 (overview) untuk klasemen seluruh grup + data playoff/16 Besar otomatis
+acl_overview_props = nil
+acl_all_groups = []
+begin
+  acl_html = `curl -s -L -A "#{user_agent}" "https://www.fotmob.com/leagues/9469/overview/afc-champions-league-two"`
+  if acl_html =~ /<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)<\/script>/m
+    acl_parsed = JSON.parse($1)
+    acl_overview_props = acl_parsed.dig("props", "pageProps") || {}
+    acl_league_tables = acl_overview_props["table"] || []
+    acl_league_tables.each do |item|
+      grp_list = item.dig("data", "tables") || []
+      acl_all_groups.concat(grp_list) unless grp_list.empty?
+      if persib_acl_grp.nil?
+        found_grp = grp_list.find { |grp| grp.dig("table", "all")&.any? { |r| r["name"] =~ /persib/i } }
+        persib_acl_grp = found_grp if found_grp
       end
     end
-  rescue => e
-    warn "  ⚠️ Fallback klasemen ACL 2 gagal: #{e.message}"
   end
+rescue => e
+  warn "  ⚠️ Gagal memuat overview ACL 2: #{e.message}"
 end
 
 standings_acl_2 = []
@@ -526,6 +526,206 @@ if persib_acl_grp && persib_acl_grp.dig("table", "all")
       "pts" => row["pts"].to_i,
       "is_persib" => is_p
     }
+  end
+end
+
+# B2. Bagan Fase Gugur ACL 2 (16 Besar -> 8 Besar -> Semifinal -> Final)
+# Prioritas: 1) Live FotMob playoff/knockout, 2) data/acl2_bracket_override.json, 3) 16 tim lolos resmi (menunggu drawing)
+acl_logo_for = lambda do |team_id, team_name|
+  if team_name.to_s =~ /persib/i
+    "assets/logos/persib.png"
+  elsif team_id && team_id.to_i > 0
+    "https://images.fotmob.com/image_resources/logo/teamlogo/#{team_id}.png"
+  else
+    ""
+  end
+end
+
+east_pot1 = []
+east_pot2 = []
+west_pot1 = []
+west_pot2 = []
+east_team_names = []
+
+acl_all_groups.each do |grp|
+  g_name = grp["leagueName"].to_s
+  rows = grp.dig("table", "all") || []
+  next if rows.size < 2
+
+  is_east_grp = !(g_name =~ /Group\s+[E-H]\b/i).nil?
+  is_west_grp = !(g_name =~ /Group\s+[A-D]\b/i).nil?
+  next unless is_east_grp || is_west_grp
+
+  rows.first(2).each_with_index do |r, idx|
+    entry = {
+      "name" => r["name"].to_s,
+      "id" => r["id"],
+      "logo" => acl_logo_for.call(r["id"], r["name"]),
+      "group" => g_name.sub(/Group\s+/i, "Grup "),
+      "pts" => r["pts"].to_i,
+      "is_persib" => !(r["name"].to_s =~ /persib/i).nil?
+    }
+    if is_east_grp
+      east_team_names << r["name"].to_s.downcase
+      idx == 0 ? east_pot1 << entry : east_pot2 << entry
+    else
+      idx == 0 ? west_pot1 << entry : west_pot2 << entry
+    end
+  end
+end
+
+# Urutkan Pot 1 Timur agar Persib di urutan teratas (Jalur R16-E1)
+east_pot1.sort_by! { |t| t["is_persib"] ? 0 : 1 }
+
+build_default_region_bracket = lambda do |region_key, pot1, pot2|
+  prefix = region_key == "east" ? "E" : "W"
+  r16 = (0..3).map do |i|
+    t1 = pot1[i] || { "name" => "Juara Grup", "logo" => "", "group" => "Pot 1", "pts" => 0, "is_persib" => false }
+    {
+      "code" => "R16-#{prefix}#{i + 1}",
+      "is_persib" => t1["is_persib"] == true,
+      "team_a" => t1["name"],
+      "logo_a" => t1["logo"],
+      "seed_a" => "Juara #{t1['group']}",
+      "team_b" => "Menunggu Drawing",
+      "logo_b" => "",
+      "seed_b" => "Runner-up Pot 2",
+      "score_a" => "-",
+      "score_b" => "-",
+      "date" => "Feb 2027"
+    }
+  end
+
+  persib_in_qf1 = r16[0]["is_persib"] || r16[1]["is_persib"]
+  persib_in_qf2 = r16[2]["is_persib"] || r16[3]["is_persib"]
+
+  {
+    "pot1" => pot1,
+    "pot2" => pot2,
+    "r16" => r16,
+    "qf" => [
+      {
+        "code" => "QF-#{prefix}1",
+        "is_persib_path" => persib_in_qf1,
+        "team_a" => "Pemenang R16-#{prefix}1",
+        "logo_a" => "",
+        "team_b" => "Pemenang R16-#{prefix}2",
+        "logo_b" => "",
+        "score_a" => "-",
+        "score_b" => "-",
+        "date" => "Mar 2027"
+      },
+      {
+        "code" => "QF-#{prefix}2",
+        "is_persib_path" => persib_in_qf2,
+        "team_a" => "Pemenang R16-#{prefix}3",
+        "logo_a" => "",
+        "team_b" => "Pemenang R16-#{prefix}4",
+        "logo_b" => "",
+        "score_a" => "-",
+        "score_b" => "-",
+        "date" => "Mar 2027"
+      }
+    ],
+    "sf" => {
+      "code" => "SF-#{prefix}",
+      "is_persib_path" => (persib_in_qf1 || persib_in_qf2),
+      "team_a" => "Pemenang QF-#{prefix}1",
+      "logo_a" => "",
+      "team_b" => "Pemenang QF-#{prefix}2",
+      "logo_b" => "",
+      "score_a" => "-",
+      "score_b" => "-",
+      "date" => "Apr 2027"
+    }
+  }
+end
+
+standings_acl_two_bracket = {
+  "status" => "awaiting_draw",
+  "status_label" => "Drawing 16 Besar",
+  "source" => "FotMob (Fase Grup Selesai • Menunggu Hasil Drawing Resmi)",
+  "persib_possible_opponents" => east_pot2.reject { |t| t["group"] =~ /Grup E/i }.map { |t| t["name"] },
+  "final" => {
+    "code" => "FINAL",
+    "team_a" => "Juara Zona Timur",
+    "team_b" => "Juara Zona Barat",
+    "score_a" => "-",
+    "score_b" => "-",
+    "date" => "Mei 2027"
+  },
+  "east" => build_default_region_bracket.call("east", east_pot1, east_pot2),
+  "west" => build_default_region_bracket.call("west", west_pot1, west_pot2)
+}
+
+# Cek otomatis 1: jika FotMob sudah merilis blok `playoff` untuk 16 Besar ACL 2
+po_data = acl_overview_props ? acl_overview_props["playoff"] : nil
+if po_data.is_a?(Hash) && po_data["rounds"].is_a?(Array) && !po_data["rounds"].empty?
+  begin
+    rounds = po_data["rounds"]
+    r16_round = rounds.find { |r| r["stage"].to_s =~ /1\/8|round_of_16|16/i }
+    if r16_round && r16_round["matchups"].is_a?(Array) && !r16_round["matchups"].empty?
+      east_r16 = []
+      west_r16 = []
+
+      r16_round["matchups"].each do |mu|
+        ta_name = mu["homeTeam"].to_s.empty? ? "TBD" : mu["homeTeam"].to_s
+        tb_name = mu["awayTeam"].to_s.empty? ? "TBD" : mu["awayTeam"].to_s
+        ta_id = mu["homeTeamId"]
+        tb_id = mu["awayTeamId"]
+        is_p = !(ta_name =~ /persib/i).nil? || !(tb_name =~ /persib/i).nil?
+        is_east = is_p || east_team_names.include?(ta_name.downcase) || east_team_names.include?(tb_name.downcase)
+
+        item = {
+          "is_persib" => is_p,
+          "team_a" => ta_name,
+          "logo_a" => acl_logo_for.call(ta_id, ta_name),
+          "seed_a" => "",
+          "team_b" => tb_name,
+          "logo_b" => acl_logo_for.call(tb_id, tb_name),
+          "seed_b" => "",
+          "score_a" => mu["homeScore"].nil? ? "-" : mu["homeScore"].to_s,
+          "score_b" => mu["awayScore"].nil? ? "-" : mu["awayScore"].to_s,
+          "date" => "Feb 2027"
+        }
+        is_east ? east_r16 << item : west_r16 << item
+      end
+
+      if !east_r16.empty?
+        east_r16.each_with_index { |m, idx| m["code"] = "R16-E#{idx + 1}" }
+        west_r16.each_with_index { |m, idx| m["code"] = "R16-W#{idx + 1}" }
+
+        standings_acl_two_bracket["status"] = "drawn"
+        standings_acl_two_bracket["status_label"] = "16 Besar Resmi"
+        standings_acl_two_bracket["source"] = "FotMob Live Playoff"
+        standings_acl_two_bracket["east"]["r16"] = east_r16
+        standings_acl_two_bracket["west"]["r16"] = west_r16 unless west_r16.empty?
+
+        # Tandai jalur QF & SF Persib otomatis
+        p_idx = east_r16.index { |m| m["is_persib"] }
+        if p_idx
+          standings_acl_two_bracket["east"]["qf"][0]["is_persib_path"] = p_idx < 2
+          standings_acl_two_bracket["east"]["qf"][1]["is_persib_path"] = p_idx >= 2
+          standings_acl_two_bracket["east"]["sf"]["is_persib_path"] = true
+        end
+      end
+    end
+  rescue => e
+    warn "  ⚠️ Gagal parse playoff ACL 2 FotMob: #{e.message}"
+  end
+end
+
+# Cek otomatis 2: jika ada override hasil drawing lokal (data/acl2_bracket_override.json) & FotMob belum merilis
+acl_override_path = File.expand_path('../data/acl2_bracket_override.json', __dir__)
+if standings_acl_two_bracket["status"] != "drawn" && File.exist?(acl_override_path)
+  begin
+    ov = JSON.parse(File.read(acl_override_path))
+    if ov.is_a?(Hash) && ov["enabled"] == true
+      standings_acl_two_bracket.merge!(ov.reject { |k, _| k == "enabled" })
+      puts "  ✅ Menggunakan override bagan 16 Besar ACL 2 dari data/acl2_bracket_override.json"
+    end
+  rescue => e
+    warn "  ⚠️ Gagal membaca data/acl2_bracket_override.json: #{e.message}"
   end
 end
 
@@ -1069,6 +1269,7 @@ final_data = {
     "super_league" => standings_super_league,
     "liga1" => standings_super_league, # alias untuk backwards-compatibility
     "acl_two" => standings_acl_2,
+    "acl_two_bracket" => standings_acl_two_bracket,
     "shopee_cup" => standings_shopee_cup,
     "league_cup" => standings_league_cup,
     "scenarios" => scenarios
