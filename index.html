@@ -298,28 +298,28 @@
 
     <!-- TAB 1: JADWAL & LINIMASA LAGA LINTAS 5 KOMPETISI -->
     <main id="tab-content-jadwal" class="px-4 pt-3 space-y-3">
-      <!-- Filter 5 Kompetisi (dengan Icon Logo Resmi Liga) -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
-        <button onclick="filterMatches('ALL')" id="filter-all" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0">
+      <!-- Filter 5 Kompetisi (dengan Icon Logo Resmi Liga & Touch Target Lega) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+        <button onclick="filterMatches('ALL')" id="filter-all" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-persib-blue/45 border border-cyan-400/70 text-white shadow-sm shrink-0 transition-all active:scale-95">
           <span>Semua</span>
         </button>
-        <button onclick="filterMatches('Super League')" id="filter-superleague" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          <img src="assets/logos/leagues/super_league.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+        <button onclick="filterMatches('Super League')" id="filter-superleague" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95">
+          <img src="assets/logos/leagues/super_league.png" alt="" class="w-4 h-4 object-contain shrink-0">
           <span>Super League</span>
         </button>
-        <button onclick="filterMatches('ACL 2')" id="filter-acl" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          <img src="assets/logos/leagues/acl2.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+        <button onclick="filterMatches('ACL 2')" id="filter-acl" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95">
+          <img src="assets/logos/leagues/acl2.png" alt="" class="w-4 h-4 object-contain shrink-0">
           <span>ACL 2</span>
         </button>
-        <button onclick="filterMatches('Shopee Cup')" id="filter-shopee" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
-          <img src="assets/logos/leagues/shopee_cup.png" alt="" class="w-3.5 h-3.5 object-contain shrink-0">
+        <button onclick="filterMatches('Shopee Cup')" id="filter-shopee" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95">
+          <img src="assets/logos/leagues/shopee_cup.png" alt="" class="w-4 h-4 object-contain shrink-0">
           <span>Shopee Cup</span>
         </button>
-        <button onclick="filterMatches('League Cup')" id="filter-leaguecup" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+        <button onclick="filterMatches('League Cup')" id="filter-leaguecup" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95">
           <svg class="w-3.5 h-3.5 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           <span>Piala Liga</span>
         </button>
-        <button onclick="filterMatches('Piala Presiden')" id="filter-pialapresiden" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0">
+        <button onclick="filterMatches('Piala Presiden')" id="filter-pialapresiden" class="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95">
           <span>Piala Presiden</span>
         </button>
       </div>
@@ -420,6 +420,12 @@
             </tbody>
           </table>
         </div>
+        <!-- Legenda Zona Klasemen Super League -->
+        <div class="mt-2 pt-2 border-t border-slate-800/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-cyan-400"></span>Juara &amp; ACL Two</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-blue-500"></span>Play-off Asia</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-rose-500"></span>Zona Degradasi</span>
+        </div>
 
         <!-- Keterangan Skenario & Syarat Juara Super League -->
         <div class="mt-3 p-3 rounded-xl bg-slate-900/90 border border-white/10 flex flex-col gap-1.5 shadow-lg shadow-black/40">
@@ -468,13 +474,19 @@
 
           <!-- Petunjuk Geser Kanan-Kiri -->
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[10px] text-cyan-300">
-            <span>👆 Geser kanan-kiri untuk lihat jalur ke Final</span>
-            <span id="acl-bracket-source" class="text-[9px] text-slate-400 shrink-0 ml-2">16B → Final</span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+              <span>Geser kanan-kiri untuk lihat jalur ke Final</span>
+            </span>
+            <span id="acl-bracket-source" class="text-[10px] text-slate-400 shrink-0 ml-2">16B → Final</span>
           </div>
 
-          <!-- Kontainer Pohon Bagan (Scrollable Horizontal) -->
-          <div id="acl-bracket-tree" class="acl-tree-scroll overflow-x-auto pb-2 -mx-0.5 px-0.5">
-            <!-- Diisi otomatis via JS -->
+          <!-- Kontainer Pohon Bagan (Scrollable Horizontal + Fade Cue Tepi Kanan) -->
+          <div class="relative">
+            <div id="acl-bracket-tree" class="acl-tree-scroll overflow-x-auto pb-2 pr-6 -mx-0.5 px-0.5">
+              <!-- Diisi otomatis via JS -->
+            </div>
+            <div class="pointer-events-none absolute top-0 right-0 bottom-2 w-7 bg-gradient-to-l from-[#0C1938] to-transparent rounded-r-xl"></div>
           </div>
 
           <!-- Info Calon Lawan Persib / Status Drawing -->
@@ -517,6 +529,9 @@
                 </tbody>
               </table>
             </div>
+            <div class="flex items-center gap-3 text-[10px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-cyan-400"></span>Top 2 Lolos 16 Besar</span>
+            </div>
 
             <!-- Keterangan Skenario / Ringkasan Fase Grup ACL 2 -->
             <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
@@ -540,13 +555,13 @@
 
         <!-- Rapor & Statistik Resmi Pemain Persib di ACL 2 -->
         <div id="acl-player-stats-section" class="mt-3 p-3 rounded-xl bg-slate-900/60 border border-blue-400/25 flex flex-col gap-2.5 shadow-lg shadow-black/30">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-xs">⭐</span>
+              <i data-lucide="award" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
               <span class="text-[11px] font-bold text-white uppercase tracking-wider">Performa Pemain di ACL 2</span>
             </div>
-            <span class="text-[9px] px-2 py-0.5 rounded-full bg-cyan-950/80 text-neon-cyan font-bold border border-cyan-400/30">
-              FotMob Official AFC
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 font-bold border border-cyan-400/30 shrink-0">
+              FotMob Official
             </span>
           </div>
 
@@ -599,6 +614,10 @@
             </tbody>
           </table>
         </div>
+        <!-- Legenda Zona Shopee Cup -->
+        <div class="mt-2 pt-2 border-t border-slate-800/70 flex items-center gap-3 text-[10px] text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-emerald-400"></span>Top 2 Lolos Semifinal ASEAN</span>
+        </div>
 
         <!-- Keterangan Skenario Lolos Semifinal Shopee Cup -->
         <div class="mt-3 p-3 rounded-xl bg-emerald-950/30 border border-emerald-600/30 flex flex-col gap-1.5 shadow-lg shadow-black/40">
@@ -643,13 +662,19 @@
 
         <!-- Petunjuk Geser Kanan-Kiri -->
         <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80 text-[10px] text-cyan-300">
-          <span>👆 Geser kanan-kiri untuk lihat jalur ke Final</span>
-          <span class="text-[9px] text-slate-400 shrink-0 ml-2">12B → Final</span>
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+            <span>Geser kanan-kiri untuk lihat jalur ke Final</span>
+          </span>
+          <span class="text-[10px] text-slate-400 shrink-0 ml-2">12B → Final</span>
         </div>
 
-        <!-- Kontainer Bagan Pohon Horizontal Piala Liga (Anti Teks Terpotong) -->
-        <div id="leaguecup-bracket-container" class="acl-tree-scroll overflow-x-auto pb-2 -mx-0.5 px-0.5">
-          <!-- Diisi otomatis via renderLeagueCupBracket() -->
+        <!-- Kontainer Bagan Pohon Horizontal Piala Liga (Anti Teks Terpotong + Fade Cue Tepi Kanan) -->
+        <div class="relative">
+          <div id="leaguecup-bracket-container" class="acl-tree-scroll overflow-x-auto pb-2 pr-6 -mx-0.5 px-0.5">
+            <!-- Diisi otomatis via renderLeagueCupBracket() -->
+          </div>
+          <div class="pointer-events-none absolute top-0 right-0 bottom-2 w-7 bg-gradient-to-l from-[#0C1938] to-transparent rounded-r-xl"></div>
         </div>
 
         <!-- Keterangan Status Bye & Jalur Juara Piala Liga -->
@@ -689,32 +714,51 @@
         </span>
       </div>
 
-      <!-- Bilah Pengurutan Skuad (Compact 4-Segment Grid - Anti-Terpotong) -->
-      <div class="pt-0.5 pb-1">
-        <div class="grid grid-cols-4 gap-1 p-1 bg-persib-navy/70 rounded-xl border border-slate-800/80 text-[10px]">
+      <!-- Filter Cepat Posisi Skuad (1-Tap Filter) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 hide-scrollbar" id="squad-pos-filter">
+        <button onclick="setSquadPosFilter('ALL')" id="pos-filter-all" class="min-h-[32px] px-3 py-1 rounded-full text-[11px] font-bold bg-persib-blue/45 border border-cyan-400/70 text-white shrink-0 transition-all active:scale-95">
+          Semua <span id="pos-cnt-all" class="text-cyan-200 ml-0.5">0</span>
+        </button>
+        <button onclick="setSquadPosFilter(1)" id="pos-filter-1" class="min-h-[32px] px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white shrink-0 transition-all active:scale-95">
+          Kiper <span id="pos-cnt-1" class="text-slate-400 ml-0.5">0</span>
+        </button>
+        <button onclick="setSquadPosFilter(2)" id="pos-filter-2" class="min-h-[32px] px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white shrink-0 transition-all active:scale-95">
+          Bek <span id="pos-cnt-2" class="text-slate-400 ml-0.5">0</span>
+        </button>
+        <button onclick="setSquadPosFilter(3)" id="pos-filter-3" class="min-h-[32px] px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white shrink-0 transition-all active:scale-95">
+          Gelandang <span id="pos-cnt-3" class="text-slate-400 ml-0.5">0</span>
+        </button>
+        <button onclick="setSquadPosFilter(4)" id="pos-filter-4" class="min-h-[32px] px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white shrink-0 transition-all active:scale-95">
+          Penyerang <span id="pos-cnt-4" class="text-slate-400 ml-0.5">0</span>
+        </button>
+      </div>
+
+      <!-- Bilah Pengurutan Skuad (Compact 4-Segment Grid dengan Icon Lucide) -->
+      <div class="pb-1">
+        <div class="grid grid-cols-4 gap-1 p-1 bg-persib-navy/70 rounded-xl border border-slate-800/80 text-[11px]">
           <!-- 1. Posisi -->
-          <button onclick="handleSort('position')" id="btn-sort-position" class="py-1.5 rounded-lg font-bold transition-all bg-persib-card border border-persib-gold text-persib-gold flex items-center justify-center gap-1 shadow-sm">
-            <span>🧤</span>
+          <button onclick="handleSort('position')" id="btn-sort-position" class="min-h-[34px] py-1.5 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1 shadow-sm">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
             <span>Posisi</span>
-            <span id="icon-sort-position" class="text-[9px]">↓</span>
+            <span id="icon-sort-position" class="text-[10px] text-cyan-300">↓</span>
           </button>
           <!-- 2. No Punggung -->
-          <button onclick="handleSort('number')" id="btn-sort-number" class="py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
-            <span>🔢</span>
+          <button onclick="handleSort('number')" id="btn-sort-number" class="min-h-[34px] py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
+            <i data-lucide="hash" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Nomor</span>
-            <span id="icon-sort-number" class="text-[9px] hidden"></span>
+            <span id="icon-sort-number" class="text-[10px] hidden"></span>
           </button>
           <!-- 3. Nilai Pasar -->
-          <button onclick="handleSort('market_value')" id="btn-sort-market" class="py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
-            <span>💰</span>
+          <button onclick="handleSort('market_value')" id="btn-sort-market" class="min-h-[34px] py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
+            <i data-lucide="banknote" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Nilai</span>
-            <span id="icon-sort-market" class="text-[9px] hidden"></span>
+            <span id="icon-sort-market" class="text-[10px] hidden"></span>
           </button>
           <!-- 4. Nama Pemain -->
-          <button onclick="handleSort('name')" id="btn-sort-name" class="py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
-            <span>🔤</span>
+          <button onclick="handleSort('name')" id="btn-sort-name" class="min-h-[34px] py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1">
+            <i data-lucide="arrow-down-a-z" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Nama</span>
-            <span id="icon-sort-name" class="text-[9px] hidden"></span>
+            <span id="icon-sort-name" class="text-[10px] hidden"></span>
           </button>
         </div>
       </div>
@@ -987,13 +1031,16 @@
 
           <!-- Panduan Khusus iPhone Safari (tampil otomatis hanya di iOS non-PWA) -->
           <div id="ios-pwa-guide" class="hidden p-2.5 rounded-xl bg-blue-950/70 border border-blue-400/30 text-[10px] text-slate-200 leading-relaxed space-y-1">
-            <p class="font-bold text-cyan-300">📱 Khusus Pengguna iPhone (Safari):</p>
-            <p>1. Tekan ikon <strong>Share (⬆️)</strong> di bagian bawah Safari.</p>
+            <p class="font-bold text-cyan-300 flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+              <span>Khusus Pengguna iPhone (Safari):</span>
+            </p>
+            <p>1. Tekan ikon <strong>Share</strong> di bagian bawah Safari.</p>
             <p>2. Pilih <strong>"Add to Home Screen"</strong> (Tambah ke Layar Utama).</p>
             <p>3. Buka JadwalPersib dari ikon di Home Screen, lalu aktifkan notifikasi di sini!</p>
           </div>
 
-          <button onclick="toggleWebPush()" id="btn-toggle-push" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all">
+          <button onclick="toggleWebPush()" id="btn-toggle-push" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/20 active:scale-95 transition-all">
             <i data-lucide="bell" class="w-4 h-4"></i>
             <span id="btn-toggle-push-text">Aktifkan Notifikasi Otomatis</span>
           </button>
@@ -1002,12 +1049,13 @@
 
           <!-- Tombol Tes Khusus Device Admin (Hanya tampil jika aktifkan ?admin=bobotoh di device ini) -->
           <div id="admin-push-test-box" class="hidden pt-2 border-t border-cyan-400/20 space-y-1.5">
-            <div class="flex items-center justify-between text-[9px] text-slate-400">
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span class="font-bold text-cyan-300 uppercase tracking-wider">Mode Admin (Khusus Device Ini)</span>
               <button onclick="disableAdminMode()" class="text-slate-400 hover:text-white underline">Sembunyikan</button>
             </div>
-            <button onclick="sendTestPushToSelf()" id="btn-test-push" class="w-full py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-cyan-400/35 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
-              <span>🧪 Tes Kirim Notif Laga ke Device Ini</span>
+            <button onclick="sendTestPushToSelf()" id="btn-test-push" class="w-full min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 border border-cyan-400/35 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="send" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+              <span>Tes Kirim Notif Laga ke Device Ini</span>
             </button>
           </div>
         </div>
@@ -1083,7 +1131,10 @@
             </button>
           </div>
           <div id="admin-pin-saved-row" class="hidden flex items-center justify-between text-[11px] text-emerald-300">
-            <span>🔒 PIN tersimpan di perangkat ini</span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span>PIN tersimpan di perangkat ini</span>
+            </span>
             <button onclick="editAdminPin()" class="text-cyan-300 hover:underline font-semibold text-[10px]">Ganti PIN</button>
           </div>
         </div>
@@ -1091,28 +1142,34 @@
         <!-- 2. Tombol Utama: Update Data Sekarang -->
         <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0c2354] via-[#081533] to-[#050b18] border border-cyan-400/45 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-black text-white uppercase tracking-wide">⚡ Update Data Live</span>
-            <span id="admin-bot-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[9px] font-bold">
+            <span class="text-[11px] font-black text-white uppercase tracking-wide inline-flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+              <span>Update Data Live</span>
+            </span>
+            <span id="admin-bot-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">
               Siap
             </span>
           </div>
           <p class="text-[11px] text-slate-300 leading-relaxed">
-            Memicu bot GitHub Actions untuk langsung menarik skor, klasemen tim lain, jadwal, & skuad terbaru dari FotMob + Transfermarkt. Live di <strong class="text-white">jadwalpersib.fans</strong> dalam <strong class="text-cyan-300">±60–90 detik</strong>.
+            Memicu bot GitHub Actions untuk langsung menarik skor, klasemen tim lain, jadwal, &amp; skuad terbaru dari FotMob + Transfermarkt. Live di <strong class="text-white">jadwalpersib.fans</strong> dalam <strong class="text-cyan-300">±60–90 detik</strong>.
           </p>
 
-          <button onclick="triggerAdminDataUpdate()" id="btn-admin-trigger-update" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
-            <span>⚡ Update Data Sekarang</span>
+          <button onclick="triggerAdminDataUpdate()" id="btn-admin-trigger-update" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:to-blue-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-400/25 active:scale-95 transition-all">
+            <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
+            <span>Update Data Sekarang</span>
           </button>
 
           <!-- Feedback & Progress Polling -->
           <div id="admin-update-feedback" class="hidden p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 text-[11px] leading-relaxed space-y-2">
             <p id="admin-update-feedback-text" class="text-slate-200"></p>
             <div class="flex items-center justify-between gap-2">
-              <a id="admin-run-link" href="https://github.com/rakaboal/jadwalpersib/actions" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 hover:underline font-semibold">
-                Lihat Log GitHub ↗
+              <a id="admin-run-link" href="https://github.com/rakaboal/jadwalpersib/actions" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-300 hover:underline font-semibold inline-flex items-center gap-1">
+                <span>Lihat Log GitHub</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
-              <button id="btn-admin-reload" onclick="window.location.reload()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[10px] active:scale-95 transition-all">
-                🔄 Refresh Web
+              <button id="btn-admin-reload" onclick="window.location.reload()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-[10px] active:scale-95 transition-all inline-flex items-center gap-1">
+                <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                <span>Refresh Web</span>
               </button>
             </div>
           </div>
@@ -1120,11 +1177,13 @@
 
         <!-- 3. Aksi Tambahan Admin -->
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="closeAdminModal(); openReminderModal();" class="py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-[11px] active:scale-95 transition-all text-center">
-            🧪 Tes Notif HP
+          <button onclick="closeAdminModal(); openReminderModal();" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+            <span>Tes Notif HP</span>
           </button>
-          <button onclick="checkAdminBotStatus(true)" class="py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-200 font-bold text-[11px] active:scale-95 transition-all text-center">
-            🔍 Cek Status Bot
+          <button onclick="checkAdminBotStatus(true)" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-200 font-bold text-[11px] active:scale-95 transition-all inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+            <span>Cek Status Bot</span>
           </button>
         </div>
 
@@ -1371,7 +1430,7 @@
       ['all', 'superleague', 'acl', 'shopee', 'leaguecup', 'pialapresiden'].forEach(f => {
         const el = document.getElementById(`filter-${f}`);
         if (!el) return;
-        el.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white shrink-0";
+        el.className = "min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 shrink-0 transition-all active:scale-95";
       });
 
       const activeMap = {
@@ -1385,7 +1444,7 @@
       const activeId = activeMap[comp] || 'filter-all';
       const activeEl = document.getElementById(activeId);
       if (activeEl) {
-        activeEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-persib-card border border-persib-gold text-persib-gold shrink-0";
+        activeEl.className = "min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-persib-blue/45 border border-cyan-400/70 text-white shadow-sm shrink-0 transition-all active:scale-95";
       }
 
       // Smart UX: jika kompetisi yang dipilih semua laganya sudah selesai (misal Piala Presiden / ACL 2 fase grup),
@@ -1532,46 +1591,52 @@
       }
 
       const cardClasses = isFinished
-        ? 'bg-slate-900/60 hover:bg-slate-900/80 border-slate-800/70'
-        : 'bg-persib-card/70 hover:bg-persib-card/90 border-blue-800/50 shadow-sm shadow-black/20';
+        ? 'bg-slate-900/65 hover:bg-slate-900/85 border-slate-800/80'
+        : isHome
+          ? 'bg-persib-card/70 hover:bg-persib-card/90 border-blue-800/55 border-l-[3px] border-l-cyan-400 shadow-sm shadow-black/25'
+          : 'bg-persib-card/55 hover:bg-persib-card/80 border-slate-700/70 border-l-[3px] border-l-slate-500 shadow-sm shadow-black/20';
+
+      const homeAwayTag = isHome
+        ? '<span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 text-[10px] font-bold ml-1 shrink-0">HOME</span>'
+        : '<span class="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700 text-[10px] font-bold ml-1 shrink-0">AWAY</span>';
 
       return `
-        <div class="${cardClasses} transition-all rounded-xl p-3 border flex flex-col gap-2">
+        <div class="${cardClasses} transition-all rounded-xl p-3.5 border flex flex-col gap-2.5">
           <!-- Header baris -->
           <div class="flex items-center justify-between text-[11px] gap-2">
             <div class="flex items-center min-w-0">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeBg} truncate">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeBg} truncate">
                 ${m.competition}${stageStr}
               </span>
-              ${isFinished ? resultPill : '<span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 text-[9px] font-bold ml-1 shrink-0">JADWAL</span>'}
+              ${isFinished ? resultPill : homeAwayTag}
             </div>
-            <span class="${isFinished ? 'text-slate-400' : 'text-white'} font-bold shrink-0">${m.date} • ${isFinished ? 'FT' : m.time_wib}</span>
+            <span class="${isFinished ? 'text-slate-400' : 'text-slate-100'} font-bold text-[11px] tabular-nums shrink-0">${m.date} • ${isFinished ? 'FT' : m.time_wib}</span>
           </div>
 
           <!-- Lawan & Tim dengan Logo Resmi -->
-          <div class="flex items-center justify-between py-1 gap-2">
-            <div class="flex-1 min-w-0 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 leading-tight">
+          <div class="flex items-center justify-between py-0.5 gap-2">
+            <div class="flex-1 min-w-0 font-bold text-xs ${isHome ? 'text-white' : 'text-slate-300'} flex items-center gap-2 leading-snug">
               ${m.home_logo ? `<img src="${m.home_logo}" alt="${m.home}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
               <span>${m.home}</span>
             </div>
             ${isFinished && m.score 
-              ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-800/90 text-white font-black text-xs border border-white/20 shadow-sm shrink-0">${m.score}</span>`
-              : `<span class="text-cyan-300/80 font-black text-xs px-2 shrink-0">VS</span>`
+              ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-white font-score font-extrabold text-base tracking-wider border border-white/15 shadow-sm shrink-0">${m.score}</span>`
+              : `<span class="font-score text-cyan-300/90 font-extrabold text-sm tracking-wider px-2 shrink-0">VS</span>`
             }
-            <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-tight">
+            <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-snug">
               <span>${m.away}</span>
               ${m.away_logo ? `<img src="${m.away_logo}" alt="${m.away}" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
             </div>
           </div>
 
           <!-- Footer: Venue & Badge Siaran TV / Streaming / YouTube -->
-          <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-[10px] text-slate-400 gap-2">
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/70 text-[10px] text-slate-400 gap-2">
             <span class="truncate min-w-0 flex items-center gap-1">
               <i data-lucide="map-pin" class="w-3 h-3 text-slate-500 shrink-0"></i>
               <span class="truncate">${m.venue}</span>
             </span>
             <div class="flex items-center justify-end gap-1 flex-wrap shrink-0">
-              ${isFinished ? '<span class="text-[9px] text-slate-500 font-semibold">Selesai</span>' : renderBroadcastBadges(m.broadcasts)}
+              ${isFinished ? '<span class="text-[10px] text-slate-500 font-semibold">Selesai</span>' : renderBroadcastBadges(m.broadcasts)}
             </div>
           </div>
         </div>
@@ -1722,6 +1787,24 @@
       renderPlayers();
     }
 
+    let currentSquadPosFilter = 'ALL';
+
+    function setSquadPosFilter(pos) {
+      currentSquadPosFilter = pos;
+      ['ALL', 1, 2, 3, 4].forEach(key => {
+        const id = key === 'ALL' ? 'pos-filter-all' : `pos-filter-${key}`;
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const isAct = currentSquadPosFilter === key;
+        btn.className = isAct
+          ? 'min-h-[32px] px-3 py-1 rounded-full text-[11px] font-bold bg-persib-blue/45 border border-cyan-400/70 text-white shrink-0 transition-all active:scale-95'
+          : 'min-h-[32px] px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white shrink-0 transition-all active:scale-95';
+        const cnt = btn.querySelector('span');
+        if (cnt) cnt.className = isAct ? 'text-cyan-200 ml-0.5' : 'text-slate-400 ml-0.5';
+      });
+      renderPlayers();
+    }
+
     function updateSortUI() {
       const configs = [
         { key: 'position', btnId: 'btn-sort-position', iconId: 'icon-sort-position', ascLabel: '↓', descLabel: '↑' },
@@ -1736,11 +1819,12 @@
         if (!btn || !icon) return;
 
         if (currentSortField === c.key) {
-          btn.className = "py-1.5 rounded-lg font-bold transition-all bg-persib-card border border-persib-gold text-persib-gold flex items-center justify-center gap-1 shadow-sm";
+          btn.className = "min-h-[34px] py-1.5 rounded-lg font-bold transition-all bg-persib-card border border-cyan-400/50 text-white flex items-center justify-center gap-1 shadow-sm";
           icon.classList.remove('hidden');
+          icon.className = "text-[10px] text-cyan-300";
           icon.innerText = currentSortOrder === 'asc' ? c.ascLabel : c.descLabel;
         } else {
-          btn.className = "py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1";
+          btn.className = "min-h-[34px] py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white flex items-center justify-center gap-1";
           icon.classList.add('hidden');
         }
       });
@@ -1773,45 +1857,58 @@
       return list;
     }
 
-    // Render Skuad Pemain
+    // Render Skuad Pemain (dengan Filter Posisi & Kartu Lebih Tajam)
     function renderPlayers() {
       const container = document.getElementById('players-container');
       if (!container || !currentData) return;
 
+      const allPlayers = currentData.players || [];
       const countEl = document.getElementById('squad-count');
-      if (countEl && currentData.players) {
-        countEl.innerText = `${currentData.players.length} Pemain`;
+      if (countEl) {
+        countEl.innerText = `${allPlayers.length} Pemain`;
       }
 
-      const sorted = getSortedPlayers(currentData.players);
+      // Update counter pada pil filter posisi
+      const cntAll = document.getElementById('pos-cnt-all');
+      if (cntAll) cntAll.innerText = allPlayers.length;
+      [1, 2, 3, 4].forEach(rank => {
+        const el = document.getElementById(`pos-cnt-${rank}`);
+        if (el) el.innerText = allPlayers.filter(p => getPositionRank(p.position) === rank).length;
+      });
+
+      const filtered = currentSquadPosFilter === 'ALL'
+        ? allPlayers
+        : allPlayers.filter(p => getPositionRank(p.position) === currentSquadPosFilter);
+
+      const sorted = getSortedPlayers(filtered);
 
       container.innerHTML = sorted.map(p => {
         const isInjured = p.status === 'INJURED';
         const isSuspended = p.status === 'SUSPENDED';
 
-        const borderCard = isInjured ? 'border-red-800/60 bg-red-950/20' : 
-                           isSuspended ? 'border-slate-700/60 bg-slate-800/40' : 
-                           'border-slate-800/80 bg-persib-card/50';
+        const borderCard = isInjured ? 'border-rose-800/60 bg-rose-950/20' : 
+                           isSuspended ? 'border-slate-700/70 bg-slate-800/45' : 
+                           'border-slate-800/80 bg-persib-card/55 hover:border-blue-700/60';
 
         let statusBadge = '';
         if (isInjured && p.note) {
           statusBadge = `
-            <div class="mt-2 pt-2 border-t border-red-900/40 flex flex-col gap-0.5 text-left">
-              <div class="flex items-center gap-1.5 text-red-300 font-bold text-[11px]">
-                <i data-lucide="alert-circle" class="w-3 h-3 text-red-400 shrink-0"></i>
+            <div class="mt-2.5 pt-2 border-t border-rose-900/40 flex flex-col gap-0.5 text-left">
+              <div class="flex items-center gap-1.5 text-rose-300 font-bold text-[11px]">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
                 <span>${p.note.label}</span>
               </div>
-              <p class="text-[10px] text-slate-400 pl-4.5">${p.note.detail}</p>
+              <p class="text-[10px] text-slate-400 pl-5">${p.note.detail}</p>
             </div>
           `;
         } else if (isSuspended && p.note) {
           statusBadge = `
-            <div class="mt-2 pt-2 border-t border-slate-700/50 flex flex-col gap-0.5 text-left">
+            <div class="mt-2.5 pt-2 border-t border-slate-700/50 flex flex-col gap-0.5 text-left">
               <div class="flex items-center gap-1.5 text-slate-200 font-bold text-[11px]">
                 <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
                 <span>${p.note.label}</span>
               </div>
-              <p class="text-[10px] text-slate-400 pl-4.5">${p.note.detail}</p>
+              <p class="text-[10px] text-slate-400 pl-5">${p.note.detail}</p>
             </div>
           `;
         }
@@ -1819,54 +1916,54 @@
         let aclBadge = '';
         if (p.acl_stats) {
           const parts = [];
-          if (p.acl_stats.rating) parts.push(`★ ${p.acl_stats.rating}`);
-          if (p.acl_stats.goals > 0) parts.push(`⚽ ${p.acl_stats.goals} Gol`);
-          if (p.acl_stats.assists > 0) parts.push(`👟 ${p.acl_stats.assists} Ast`);
-          if (p.acl_stats.clean_sheets > 0) parts.push(`🛡️ ${p.acl_stats.clean_sheets} CS`);
+          if (p.acl_stats.rating) parts.push(`${p.acl_stats.rating}`);
+          if (p.acl_stats.goals > 0) parts.push(`${p.acl_stats.goals}G`);
+          if (p.acl_stats.assists > 0) parts.push(`${p.acl_stats.assists}A`);
+          if (p.acl_stats.clean_sheets > 0) parts.push(`${p.acl_stats.clean_sheets}CS`);
           if (parts.length > 0) {
-            aclBadge = `<span class="px-1.5 py-0.5 rounded bg-cyan-950/80 text-neon-cyan border border-cyan-400/30 text-[9px] font-bold tracking-tight shrink-0" title="Statistik Resmi AFC Champions League Two">${parts.join(' ')} <span class="text-[10px] text-slate-400">ACL</span></span>`;
+            aclBadge = `<span class="px-1.5 py-0.5 rounded bg-cyan-950/90 text-cyan-300 border border-cyan-400/35 text-[10px] font-bold tracking-tight tabular-nums shrink-0" title="Statistik Resmi AFC Champions League Two">ACL ${parts.join(' • ')}</span>`;
           }
         }
 
         return `
           <div class="rounded-xl p-3 border ${borderCard} transition-all">
-            <div class="flex items-center justify-between">
-              <!-- Info Dasar Pemain (Foto jika ada, atau Kit Nomor Punggung jika kosong) -->
-              <div class="flex items-center gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <!-- Info Dasar Pemain (Foto 44px + Nomor Punggung Gaya Stadion) -->
+              <div class="flex items-center gap-3 min-w-0">
                 ${p.photo_url ? `
-                  <div class="relative w-9 h-9 shrink-0">
-                    <img src="${p.photo_url}" alt="${p.name}" referrerpolicy="no-referrer" class="w-9 h-9 rounded-xl object-cover border ${isInjured ? 'border-red-500/50' : 'border-blue-400/40'} shadow" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'w-9 h-9 rounded-xl ${isInjured ? 'bg-red-900/60 border-red-500/40 text-red-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-black text-xs flex items-center justify-center shadow\\'>${p.number}</span>';" />
-                    <span class="absolute -bottom-1 -right-1 px-1 py-0.5 rounded bg-slate-950/90 text-[10px] font-black ${isInjured ? 'text-red-300 border-red-500/40' : 'text-white border-blue-500/40'} border">#${p.number}</span>
+                  <div class="relative w-11 h-11 shrink-0">
+                    <img src="${p.photo_url}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" class="w-11 h-11 rounded-xl object-cover border ${isInjured ? 'border-rose-500/55' : 'border-blue-400/40'} shadow" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'w-11 h-11 rounded-xl ${isInjured ? 'bg-rose-900/60 border-rose-500/40 text-rose-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-score font-extrabold text-base flex items-center justify-center shadow\\'>${p.number}</span>';" />
+                    <span class="absolute -bottom-1 -right-1 px-1.5 py-0 rounded-md bg-slate-950/95 font-score text-xs font-extrabold leading-tight ${isInjured ? 'text-rose-300 border-rose-500/50' : 'text-cyan-200 border-cyan-400/40'} border">#${p.number}</span>
                   </div>
                 ` : `
-                  <span class="w-9 h-9 rounded-xl ${isInjured ? 'bg-red-900/60 border-red-500/40 text-red-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-black text-xs flex items-center justify-center shadow shrink-0">
+                  <span class="w-11 h-11 rounded-xl ${isInjured ? 'bg-rose-900/60 border-rose-500/40 text-rose-200' : 'bg-persib-blue/60 border-blue-400/40 text-white'} border font-score font-extrabold text-base flex items-center justify-center shadow shrink-0">
                     ${p.number}
                   </span>
                 `}
-                <div>
+                <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <h3 class="font-bold text-xs text-white">${p.name}</h3>
-                    ${isInjured ? '<span class="px-1.5 py-0.5 rounded bg-red-600/40 text-red-300 border border-red-500/30 text-[9px] font-bold">Cedera</span>' : ''}
-                    ${isSuspended ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600/50 text-[9px] font-bold">Sanksi</span>' : ''}
+                    <h3 class="font-bold text-xs text-white leading-snug">${p.name}</h3>
+                    ${isInjured ? '<span class="px-1.5 py-0.5 rounded bg-rose-600/35 text-rose-200 border border-rose-500/35 text-[10px] font-bold">Cedera</span>' : ''}
+                    ${isSuspended ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600/60 text-[10px] font-bold">Sanksi</span>' : ''}
                     ${aclBadge}
                   </div>
-                  <p class="text-[10px] text-slate-400">${p.position} • ${p.nation}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5 truncate">${p.position} • ${p.nation}</p>
                 </div>
               </div>
 
               <!-- Nilai Pasar & Masa Akhir Kontrak (Transfermarkt) -->
-              <div class="text-right shrink-0 pl-2">
-                <span class="text-xs font-bold text-persib-gold block">${p.market_value}</span>
+              <div class="text-right shrink-0 pl-1">
+                <span class="text-xs font-extrabold text-white tabular-nums block">${p.market_value}</span>
                 ${(() => {
                   if (!p.contract_formatted) {
-                    return '<p class="text-[9px] text-slate-500 mt-0.5">Kontrak: -</p>';
+                    return '<p class="text-[10px] text-slate-500 mt-0.5">Kontrak: -</p>';
                   }
                   let expiringSoon = false;
                   if (p.contract_until) {
                     const diffDays = (new Date(p.contract_until).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
-                    expiringSoon = diffDays <= 210; // ≤ ~7 bulan (akhir musim berjalan)
+                    expiringSoon = diffDays <= 210;
                   }
-                  return `<p class="text-[9px] ${expiringSoon ? 'text-cyan-300 font-semibold' : 'text-slate-400'} mt-0.5" title="Masa Akhir Kontrak (Transfermarkt)">Kontrak s/d ${p.contract_formatted}</p>`;
+                  return `<p class="text-[10px] ${expiringSoon ? 'text-cyan-300 font-semibold' : 'text-slate-400'} mt-0.5" title="Masa Akhir Kontrak (Transfermarkt)">s/d ${p.contract_formatted}</p>`;
                 })()}
               </div>
             </div>
@@ -2003,29 +2100,42 @@
     function renderStandings() {
       if (!currentData || !currentData.standings) return;
 
-      const formatRow = (row) => `
-        <tr class="${row.is_persib ? 'bg-blue-900/30 font-bold text-white' : 'text-slate-300'} text-[11px]">
-          <td class="py-1.5 flex items-center gap-1.5 truncate">
-            <span class="text-[9px] w-3 text-slate-500 shrink-0">${row.rank}</span>
-            ${row.logo ? `<img src="${row.logo}" alt="${row.team}" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
-            <span class="truncate ${row.is_persib ? 'text-persib-gold font-bold' : ''}">${row.team}</span>
-          </td>
-          <td class="text-center py-1.5 text-slate-400">${row.m}</td>
-          <td class="text-center py-1.5 text-emerald-400 font-semibold">${row.w}</td>
-          <td class="text-center py-1.5 text-slate-400">${row.d}</td>
-          <td class="text-center py-1.5 text-red-400 font-semibold">${row.l}</td>
-          <td class="text-center py-1.5 text-slate-400">${row.gf}</td>
-          <td class="text-center py-1.5 text-slate-400">${row.ga}</td>
-          <td class="text-center py-1.5 font-medium ${row.gd.startsWith('+') ? 'text-emerald-400' : row.gd.startsWith('-') ? 'text-red-400' : 'text-slate-400'}">${row.gd}</td>
-          <td class="text-right py-1.5 font-black ${row.is_persib ? 'text-persib-gold' : 'text-white'}">${row.pts}</td>
-        </tr>
-      `;
+      const formatRow = (row, zoneType = 'none') => {
+        let zoneBar = 'bg-transparent';
+        if (zoneType === 'superleague') {
+          if (row.rank === 1) zoneBar = 'bg-cyan-400';
+          else if (row.rank === 2) zoneBar = 'bg-blue-500';
+          else if (row.rank >= 16) zoneBar = 'bg-rose-500';
+        } else if (zoneType === 'acl') {
+          if (row.rank <= 2) zoneBar = 'bg-cyan-400';
+        } else if (zoneType === 'shopee') {
+          if (row.rank <= 2) zoneBar = 'bg-emerald-400';
+        }
+        return `
+          <tr class="${row.is_persib ? 'bg-persib-blue/30 font-bold text-white' : 'text-slate-300'} text-[11px]">
+            <td class="py-1.5 flex items-center gap-1.5 truncate">
+              <span class="w-1 h-4 rounded-full ${zoneBar} shrink-0"></span>
+              <span class="text-[10px] w-4 text-center tabular-nums ${row.is_persib ? 'text-cyan-300 font-bold' : 'text-slate-400'} shrink-0">${row.rank}</span>
+              ${row.logo ? `<img src="${row.logo}" alt="${row.team}" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">` : ''}
+              <span class="truncate ${row.is_persib ? 'text-white font-extrabold' : ''}">${row.team}</span>
+            </td>
+            <td class="text-center py-1.5 tabular-nums text-slate-400">${row.m}</td>
+            <td class="text-center py-1.5 tabular-nums text-emerald-400 font-semibold">${row.w}</td>
+            <td class="text-center py-1.5 tabular-nums text-slate-400">${row.d}</td>
+            <td class="text-center py-1.5 tabular-nums text-rose-400 font-semibold">${row.l}</td>
+            <td class="text-center py-1.5 tabular-nums text-slate-400">${row.gf}</td>
+            <td class="text-center py-1.5 tabular-nums text-slate-400">${row.ga}</td>
+            <td class="text-center py-1.5 tabular-nums font-medium ${row.gd.startsWith('+') ? 'text-emerald-400' : row.gd.startsWith('-') ? 'text-rose-400' : 'text-slate-400'}">${row.gd}</td>
+            <td class="text-right py-1.5 tabular-nums font-extrabold ${row.is_persib ? 'text-cyan-300' : 'text-white'}">${row.pts}</td>
+          </tr>
+        `;
+      };
 
       // 1. Super League
       const tbodySuperLeague = document.getElementById('tbody-superleague');
       const superLeagueData = currentData.standings.super_league || currentData.standings.liga1;
       if (tbodySuperLeague && superLeagueData) {
-        tbodySuperLeague.innerHTML = superLeagueData.map(formatRow).join('');
+        tbodySuperLeague.innerHTML = superLeagueData.map(r => formatRow(r, 'superleague')).join('');
         const persibRow = superLeagueData.find(r => r.is_persib);
         const sub = document.getElementById('sub-superleague');
         const ksub = document.getElementById('ktab-sub-superleague');
@@ -2041,7 +2151,7 @@
       const tbodyAcl = document.getElementById('tbody-acl');
       const aclData = currentData.standings.acl_two;
       if (tbodyAcl && aclData) {
-        tbodyAcl.innerHTML = aclData.map(formatRow).join('');
+        tbodyAcl.innerHTML = aclData.map(r => formatRow(r, 'acl')).join('');
         const persibRow = aclData.find(r => r.is_persib);
         const sub = document.getElementById('sub-acl');
         const ksub = document.getElementById('ktab-sub-acl');
@@ -2058,7 +2168,7 @@
       const tbodyShopee = document.getElementById('tbody-shopee');
       const shopeeData = currentData.standings.shopee_cup;
       if (tbodyShopee && shopeeData) {
-        tbodyShopee.innerHTML = shopeeData.map(formatRow).join('');
+        tbodyShopee.innerHTML = shopeeData.map(r => formatRow(r, 'shopee')).join('');
         const persibRow = shopeeData.find(r => r.is_persib);
         const sub = document.getElementById('sub-shopee');
         const ksub = document.getElementById('ktab-sub-shopee');
@@ -2632,50 +2742,50 @@
 
       container.innerHTML = `
         <!-- 1. Top Rating -->
-        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+        <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center gap-2">
           ${topRating && topRating.photo_url ? `
-            <img src="${topRating.photo_url}" referrerpolicy="no-referrer" alt="${topRating.name}" class="w-9 h-9 rounded-lg object-cover border border-cyan-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>★</span>'" />
-          ` : '<span class="w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0">★</span>'}
-          <div class="truncate">
-            <span class="text-[9px] text-slate-400 block leading-tight">Rating Tertinggi</span>
+            <img src="${topRating.photo_url}" referrerpolicy="no-referrer" alt="${topRating.name}" class="w-9 h-9 rounded-lg object-cover border border-cyan-400/40 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-persib-blue font-bold text-xs flex items-center justify-center text-cyan-200 shrink-0\\'>RT</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-persib-blue font-bold text-xs flex items-center justify-center text-cyan-200 shrink-0">RT</span>'}
+          <div class="min-w-0">
+            <span class="text-[10px] text-slate-400 block leading-tight">Rating Tertinggi</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topRating ? topRating.name : '-'}</span>
-            <span class="text-[10px] text-amber-300 font-black leading-tight">★ ${topRating ? topRating.rating : '-'} <span class="text-[10px] text-slate-400 font-normal">(${topRating && topRating.rank ? '#' + topRating.rank + ' Asia' : ''})</span></span>
+            <span class="text-[10px] text-cyan-300 font-extrabold leading-tight tabular-nums">${topRating ? topRating.rating : '-'} <span class="text-[10px] text-slate-400 font-normal">${topRating && topRating.rank ? '(#' + topRating.rank + ' Asia)' : ''}</span></span>
           </div>
         </div>
 
         <!-- 2. Top Scorer -->
-        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+        <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center gap-2">
           ${topScorer && topScorer.photo_url ? `
-            <img src="${topScorer.photo_url}" referrerpolicy="no-referrer" alt="${topScorer.name}" class="w-9 h-9 rounded-lg object-cover border border-amber-500/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-amber-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>⚽</span>'" />
-          ` : '<span class="w-9 h-9 rounded-lg bg-amber-900 font-bold text-xs flex items-center justify-center text-white shrink-0">⚽</span>'}
-          <div class="truncate">
-            <span class="text-[9px] text-slate-400 block leading-tight">Top Scorer</span>
+            <img src="${topScorer.photo_url}" referrerpolicy="no-referrer" alt="${topScorer.name}" class="w-9 h-9 rounded-lg object-cover border border-blue-400/40 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-persib-blue font-bold text-xs flex items-center justify-center text-white shrink-0\\'>GL</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-persib-blue font-bold text-xs flex items-center justify-center text-white shrink-0">GL</span>'}
+          <div class="min-w-0">
+            <span class="text-[10px] text-slate-400 block leading-tight">Top Scorer</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topScorer ? topScorer.name : '-'}</span>
-            <span class="text-[10px] text-persib-gold font-black leading-tight">⚽ ${topScorer ? topScorer.goals : 0} Gol <span class="text-[10px] text-slate-400 font-normal">(${topScorer ? topScorer.matches : 0} laga)</span></span>
+            <span class="text-[10px] text-white font-extrabold leading-tight tabular-nums">${topScorer ? topScorer.goals : 0} Gol <span class="text-[10px] text-slate-400 font-normal">(${topScorer ? topScorer.matches : 0} laga)</span></span>
           </div>
         </div>
 
         <!-- 3. Top Assist -->
-        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+        <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center gap-2">
           ${topAssist && topAssist.photo_url ? `
-            <img src="${topAssist.photo_url}" referrerpolicy="no-referrer" alt="${topAssist.name}" class="w-9 h-9 rounded-lg object-cover border border-blue-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>👟</span>'" />
-          ` : '<span class="w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-white shrink-0">👟</span>'}
-          <div class="truncate">
-            <span class="text-[9px] text-slate-400 block leading-tight">Raja Assist</span>
+            <img src="${topAssist.photo_url}" referrerpolicy="no-referrer" alt="${topAssist.name}" class="w-9 h-9 rounded-lg object-cover border border-cyan-400/35 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-cyan-200 shrink-0\\'>AS</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-blue-900 font-bold text-xs flex items-center justify-center text-cyan-200 shrink-0">AS</span>'}
+          <div class="min-w-0">
+            <span class="text-[10px] text-slate-400 block leading-tight">Raja Assist</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topAssist ? topAssist.name : '-'}</span>
-            <span class="text-[10px] text-cyan-300 font-black leading-tight">👟 ${topAssist ? topAssist.assists : 0} Assist</span>
+            <span class="text-[10px] text-cyan-300 font-extrabold leading-tight tabular-nums">${topAssist ? topAssist.assists : 0} Assist</span>
           </div>
         </div>
 
-        <!-- 4. Kiper Nirbobol -->
-        <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-2">
+        <!-- 4. Kiper Nirbobol & Penyelamatan -->
+        <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/80 flex items-center gap-2">
           ${topGk && topGk.photo_url ? `
-            <img src="${topGk.photo_url}" referrerpolicy="no-referrer" alt="${topGk.name}" class="w-9 h-9 rounded-lg object-cover border border-emerald-400/30 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>🛡️</span>'" />
-          ` : '<span class="w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0">🛡️</span>'}
-          <div class="truncate">
-            <span class="text-[9px] text-slate-400 block leading-tight">Tembok Kokoh</span>
+            <img src="${topGk.photo_url}" referrerpolicy="no-referrer" alt="${topGk.name}" class="w-9 h-9 rounded-lg object-cover border border-emerald-400/40 shrink-0" onerror="this.outerHTML='<span class=\\'w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0\\'>GK</span>'" />
+          ` : '<span class="w-9 h-9 rounded-lg bg-emerald-900 font-bold text-xs flex items-center justify-center text-white shrink-0">GK</span>'}
+          <div class="min-w-0">
+            <span class="text-[10px] text-slate-400 block leading-tight">Tembok Kokoh</span>
             <span class="font-bold text-[11px] text-white truncate block leading-tight">${topGk ? topGk.name : '-'}</span>
-            <span class="text-[10px] text-emerald-300 font-black leading-tight">🛡️ ${topGk ? topGk.clean_sheets : 0} Nirbobol <span class="text-[10px] text-slate-400 font-normal">(#1 Asia)</span></span>
+            <span class="text-[10px] text-emerald-300 font-extrabold leading-tight tabular-nums">${topGk ? topGk.clean_sheets : 0} CS${topGk && topGk.saves ? ` • ${topGk.saves} Saves` : ''}</span>
           </div>
         </div>
       `;
@@ -2687,18 +2797,18 @@
         allList.innerHTML = stats.top_ratings.map((p, idx) => `
           <div class="py-1.5 flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 truncate">
-              <span class="text-[10px] w-4 text-slate-500 font-bold text-center shrink-0">${idx + 1}</span>
+              <span class="text-[10px] w-4 text-slate-500 font-bold text-center tabular-nums shrink-0">${idx + 1}</span>
               ${p.photo_url ? `
                 <img src="${p.photo_url}" referrerpolicy="no-referrer" alt="${p.name}" class="w-6 h-6 rounded-md object-cover border border-slate-700 shrink-0" onerror="this.style.display='none'" />
               ` : ''}
               <div class="truncate">
                 <span class="font-bold text-white text-[11px] truncate block leading-tight">${p.name}</span>
-                <span class="text-[9px] text-slate-400 block leading-tight">${p.position} • ${p.matches} Laga (${p.minutes}')</span>
+                <span class="text-[10px] text-slate-400 block leading-tight">${p.position} • ${p.matches} Laga (${p.minutes}')</span>
               </div>
             </div>
             <div class="text-right shrink-0 pl-2">
-              <span class="font-black text-amber-300 text-xs">★ ${p.rating}</span>
-              ${p.rank ? `<span class="text-[10px] text-slate-400 block">Rank #${p.rank}</span>` : ''}
+              <span class="font-score font-extrabold text-cyan-300 text-sm tracking-wide">${p.rating}</span>
+              ${p.rank ? `<span class="text-[10px] text-slate-400 block leading-none">Rank #${p.rank}</span>` : ''}
             </div>
           </div>
         `).join('');
@@ -3229,7 +3339,8 @@
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<span>⚡ Update Data Sekarang</span>';
+          btn.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i><span>Update Data Sekarang</span>';
+          refreshIcons();
         }
       }
     }
@@ -3261,7 +3372,8 @@
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<span>🧪 Tes Kirim Notif Laga ke Device Ini</span>';
+          btn.innerHTML = '<i data-lucide="send" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i><span>Tes Kirim Notif Laga ke Device Ini</span>';
+          refreshIcons();
         }
       }
     }
