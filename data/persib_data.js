@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-17T21:40:32+07:00",
-    "last_updated_formatted": "21:40:32 WIB",
+    "last_updated": "2026-12-19T17:27:43+07:00",
+    "last_updated_formatted": "17:27:43 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -15,6 +15,9 @@ window.PERSIB_DATA = {
       "Shopee Cup",
       "League Cup",
       "Piala Presiden"
+    ],
+    "retained_sections": [
+      "acl_player_stats"
     ]
   },
   "recent_form": [
@@ -53,11 +56,12 @@ window.PERSIB_DATA = {
     "id": "match-next-6011962",
     "competition": "Super League",
     "stage": null,
-    "is_home": null,
+    "is_home": false,
     "is_live": false,
     "is_halftime": false,
     "live_label": null,
     "score_str": null,
+    "halftime_score_str": null,
     "home_team": {
       "name": "Arema",
       "short_name": "AREMA",
@@ -92,6 +96,33 @@ window.PERSIB_DATA = {
     ],
     "ticket_url": "https://persib.co.id/tickets"
   },
+  "recent_finished_match": {
+    "id": "match-fin-1000014464",
+    "competition": "Shopee Cup",
+    "stage": "Fase Grup",
+    "is_home": true,
+    "is_finished_hero": true,
+    "score_str": "0 - 0",
+    "home_team": {
+      "name": "Persib Bandung",
+      "short_name": "PERSIB",
+      "id": 165196,
+      "logo": "assets/logos/persib.png"
+    },
+    "away_team": {
+      "name": "Johor Darul Ta'zim",
+      "short_name": "JDT",
+      "id": 165228,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165228.png"
+    },
+    "kickoff_utc": "2026-12-17T12:00:00.000Z",
+    "kickoff_wib": "19:00 WIB",
+    "date_formatted": "Kamis, 17 Desember 2026",
+    "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+    "city": "Bandung",
+    "finished_at_utc": "2026-12-17T13:55:00.000Z",
+    "display_until_utc": "2026-12-17T14:55:00.000Z"
+  },
   "matches": [
     {
       "id": "m-6011962",
@@ -107,7 +138,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Soepriadi, Blitar",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -235,7 +266,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Pakansari, Bogor",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -331,7 +362,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Tuah Pahoe, Palangka Raya",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -395,7 +426,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Mandala Krida, Yogyakarta",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -414,18 +445,18 @@ window.PERSIB_DATA = {
       ]
     },
     {
-      "id": "m-acl2-r16-leg1-2027",
+      "id": "m-1000026223",
       "competition": "ACL 2",
-      "stage": "16 Besar • Leg 1",
-      "date": "10–11 Feb 2027",
-      "time_wib": "TBA",
+      "stage": "Fase Grup",
+      "date": "11 Feb 2027",
+      "time_wib": "19:15 WIB",
       "home": "BG Pathum United",
       "away": "Persib Bandung",
       "home_id": 165250,
       "away_id": 165196,
       "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
       "away_logo": "assets/logos/persib.png",
-      "venue": "BG Stadium, Pathum Thani (Thailand)",
+      "venue": "Stadion Lawan",
       "status": "UPCOMING",
       "is_home": false,
       "score": null,
@@ -453,11 +484,11 @@ window.PERSIB_DATA = {
       ]
     },
     {
-      "id": "m-acl2-r16-leg2-2027",
+      "id": "m-1000026231",
       "competition": "ACL 2",
-      "stage": "16 Besar • Leg 2",
-      "date": "17–18 Feb 2027",
-      "time_wib": "TBA",
+      "stage": "Fase Grup",
+      "date": "18 Feb 2027",
+      "time_wib": "20:45 WIB",
       "home": "Persib Bandung",
       "away": "BG Pathum United",
       "home_id": 165196,
@@ -537,7 +568,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Morodok Techo National Stadium, Kamboja",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -576,7 +607,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Maguwoharjo, Sleman",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -679,7 +710,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Kapten I Wayan Dipta, Gianyar",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -743,7 +774,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Segiri / Batakan, Samarinda",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -807,7 +838,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Gelora B.J. Habibie / Batakan",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -871,7 +902,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Brawijaya, Kediri",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -903,7 +934,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Lawan",
       "status": "UPCOMING",
-      "is_home": null,
+      "is_home": false,
       "score": null,
       "broadcasts": [
         {
@@ -1038,7 +1069,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Jalan Besar Stadium, Singapura",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "3 - 0",
       "broadcasts": [
         {
@@ -1077,7 +1108,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Gelora Bung Tomo, Surabaya",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 3",
       "broadcasts": [
         {
@@ -1109,7 +1140,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "My Dinh National Stadium, Hanoi, Vietnam",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "0 - 1",
       "broadcasts": [
         {
@@ -1148,7 +1179,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Indomilk Arena, Tangerang",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "2 - 1",
       "broadcasts": [
         {
@@ -1290,7 +1321,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Maguwoharjo, Sleman",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "2 - 1",
       "broadcasts": [
         {
@@ -1322,7 +1353,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "AAMI Park, Melbourne, Australia",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 2",
       "broadcasts": [
         {
@@ -1432,7 +1463,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Pakansari, Bogor",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 2",
       "broadcasts": [
         {
@@ -1464,7 +1495,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Gelora Bangkalan, Madura",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 0",
       "broadcasts": [
         {
@@ -1599,7 +1630,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "PAT Stadium, Bangkok, Thailand",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 3",
       "broadcasts": [
         {
@@ -1638,7 +1669,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Jakarta International Stadium / GBK, Jakarta",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "1 - 2",
       "broadcasts": [
         {
@@ -1670,7 +1701,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Seoul World Cup Stadium, Seoul, Korsel",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "0 - 1",
       "broadcasts": [
         {
@@ -1709,7 +1740,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Jakarta International Stadium / GBK, Jakarta",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "2 - 1",
       "broadcasts": [
         {
@@ -1908,7 +1939,7 @@ window.PERSIB_DATA = {
       "away_logo": "assets/logos/persib.png",
       "venue": "Stadion Lawan",
       "status": "FINISHED",
-      "is_home": null,
+      "is_home": false,
       "score": "0 - 1",
       "broadcasts": [
         {
@@ -1996,18 +2027,33 @@ window.PERSIB_DATA = {
         "team": "Persita",
         "id": 165206,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 14,
-        "w": 8,
+        "m": 15,
+        "w": 9,
         "d": 4,
         "l": 2,
-        "gf": 29,
+        "gf": 30,
         "ga": 18,
-        "gd": "+11",
-        "pts": 28,
+        "gd": "+12",
+        "pts": 31,
         "is_persib": false
       },
       {
         "rank": 4,
+        "team": "Bali United FC",
+        "id": 185751,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
+        "m": 15,
+        "w": 8,
+        "d": 2,
+        "l": 5,
+        "gf": 35,
+        "ga": 19,
+        "gd": "+16",
+        "pts": 26,
+        "is_persib": false
+      },
+      {
+        "rank": 5,
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
@@ -2022,7 +2068,7 @@ window.PERSIB_DATA = {
         "is_persib": true
       },
       {
-        "rank": 5,
+        "rank": 6,
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
@@ -2037,32 +2083,17 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 6,
-        "team": "Bali United FC",
-        "id": 185751,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 14,
-        "w": 7,
-        "d": 2,
-        "l": 5,
-        "gf": 32,
-        "ga": 17,
-        "gd": "+15",
-        "pts": 23,
-        "is_persib": false
-      },
-      {
         "rank": 7,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 14,
+        "m": 15,
         "w": 6,
         "d": 5,
-        "l": 3,
-        "gf": 21,
-        "ga": 15,
-        "gd": "+6",
+        "l": 4,
+        "gf": 22,
+        "ga": 17,
+        "gd": "+5",
         "pts": 21,
         "is_persib": false
       },
@@ -2098,6 +2129,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 10,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 15,
+        "w": 6,
+        "d": 2,
+        "l": 7,
+        "gf": 24,
+        "ga": 25,
+        "gd": "-1",
+        "pts": 20,
+        "is_persib": false
+      },
+      {
+        "rank": 11,
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
@@ -2112,7 +2158,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 11,
+        "rank": 12,
         "team": "PSM Makassar",
         "id": 165198,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
@@ -2124,21 +2170,6 @@ window.PERSIB_DATA = {
         "ga": 23,
         "gd": "-6",
         "pts": 18,
-        "is_persib": false
-      },
-      {
-        "rank": 12,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 14,
-        "w": 5,
-        "d": 2,
-        "l": 7,
-        "gf": 22,
-        "ga": 24,
-        "gd": "-2",
-        "pts": 17,
         "is_persib": false
       },
       {
@@ -2176,13 +2207,13 @@ window.PERSIB_DATA = {
         "team": "PSIM Yogyakarta",
         "id": 585850,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 14,
+        "m": 15,
         "w": 4,
         "d": 3,
-        "l": 7,
-        "gf": 14,
-        "ga": 19,
-        "gd": "-5",
+        "l": 8,
+        "gf": 16,
+        "ga": 22,
+        "gd": "-6",
         "pts": 15,
         "is_persib": false
       },
@@ -2191,13 +2222,13 @@ window.PERSIB_DATA = {
         "team": "Persebaya Surabaya",
         "id": 930525,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 14,
+        "m": 15,
         "w": 3,
         "d": 5,
-        "l": 6,
+        "l": 7,
         "gf": 12,
-        "ga": 17,
-        "gd": "-5",
+        "ga": 18,
+        "gd": "-6",
         "pts": 14,
         "is_persib": false
       },
@@ -2206,14 +2237,14 @@ window.PERSIB_DATA = {
         "team": "PSS Sleman",
         "id": 585847,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 14,
-        "w": 2,
+        "m": 15,
+        "w": 3,
         "d": 2,
         "l": 10,
-        "gf": 20,
-        "ga": 32,
-        "gd": "-12",
-        "pts": 8,
+        "gf": 22,
+        "ga": 33,
+        "gd": "-11",
+        "pts": 11,
         "is_persib": false
       },
       {
@@ -2221,13 +2252,13 @@ window.PERSIB_DATA = {
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 14,
+        "m": 15,
         "w": 0,
         "d": 2,
-        "l": 12,
-        "gf": 9,
-        "ga": 32,
-        "gd": "-23",
+        "l": 13,
+        "gf": 10,
+        "ga": 34,
+        "gd": "-24",
         "pts": 2,
         "is_persib": false
       }
@@ -2268,18 +2299,33 @@ window.PERSIB_DATA = {
         "team": "Persita",
         "id": 165206,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165206.png",
-        "m": 14,
-        "w": 8,
+        "m": 15,
+        "w": 9,
         "d": 4,
         "l": 2,
-        "gf": 29,
+        "gf": 30,
         "ga": 18,
-        "gd": "+11",
-        "pts": 28,
+        "gd": "+12",
+        "pts": 31,
         "is_persib": false
       },
       {
         "rank": 4,
+        "team": "Bali United FC",
+        "id": 185751,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
+        "m": 15,
+        "w": 8,
+        "d": 2,
+        "l": 5,
+        "gf": 35,
+        "ga": 19,
+        "gd": "+16",
+        "pts": 26,
+        "is_persib": false
+      },
+      {
+        "rank": 5,
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
@@ -2294,7 +2340,7 @@ window.PERSIB_DATA = {
         "is_persib": true
       },
       {
-        "rank": 5,
+        "rank": 6,
         "team": "Madura United",
         "id": 165199,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165199.png",
@@ -2309,32 +2355,17 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 6,
-        "team": "Bali United FC",
-        "id": 185751,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
-        "m": 14,
-        "w": 7,
-        "d": 2,
-        "l": 5,
-        "gf": 32,
-        "ga": 17,
-        "gd": "+15",
-        "pts": 23,
-        "is_persib": false
-      },
-      {
         "rank": 7,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
-        "m": 14,
+        "m": 15,
         "w": 6,
         "d": 5,
-        "l": 3,
-        "gf": 21,
-        "ga": 15,
-        "gd": "+6",
+        "l": 4,
+        "gf": 22,
+        "ga": 17,
+        "gd": "+5",
         "pts": 21,
         "is_persib": false
       },
@@ -2370,6 +2401,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 10,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 15,
+        "w": 6,
+        "d": 2,
+        "l": 7,
+        "gf": 24,
+        "ga": 25,
+        "gd": "-1",
+        "pts": 20,
+        "is_persib": false
+      },
+      {
+        "rank": 11,
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
@@ -2384,7 +2430,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 11,
+        "rank": 12,
         "team": "PSM Makassar",
         "id": 165198,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165198.png",
@@ -2396,21 +2442,6 @@ window.PERSIB_DATA = {
         "ga": 23,
         "gd": "-6",
         "pts": 18,
-        "is_persib": false
-      },
-      {
-        "rank": 12,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 14,
-        "w": 5,
-        "d": 2,
-        "l": 7,
-        "gf": 22,
-        "ga": 24,
-        "gd": "-2",
-        "pts": 17,
         "is_persib": false
       },
       {
@@ -2448,13 +2479,13 @@ window.PERSIB_DATA = {
         "team": "PSIM Yogyakarta",
         "id": 585850,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png",
-        "m": 14,
+        "m": 15,
         "w": 4,
         "d": 3,
-        "l": 7,
-        "gf": 14,
-        "ga": 19,
-        "gd": "-5",
+        "l": 8,
+        "gf": 16,
+        "ga": 22,
+        "gd": "-6",
         "pts": 15,
         "is_persib": false
       },
@@ -2463,13 +2494,13 @@ window.PERSIB_DATA = {
         "team": "Persebaya Surabaya",
         "id": 930525,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
-        "m": 14,
+        "m": 15,
         "w": 3,
         "d": 5,
-        "l": 6,
+        "l": 7,
         "gf": 12,
-        "ga": 17,
-        "gd": "-5",
+        "ga": 18,
+        "gd": "-6",
         "pts": 14,
         "is_persib": false
       },
@@ -2478,14 +2509,14 @@ window.PERSIB_DATA = {
         "team": "PSS Sleman",
         "id": 585847,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585847.png",
-        "m": 14,
-        "w": 2,
+        "m": 15,
+        "w": 3,
         "d": 2,
         "l": 10,
-        "gf": 20,
-        "ga": 32,
-        "gd": "-12",
-        "pts": 8,
+        "gf": 22,
+        "ga": 33,
+        "gd": "-11",
+        "pts": 11,
         "is_persib": false
       },
       {
@@ -2493,13 +2524,13 @@ window.PERSIB_DATA = {
         "team": "Persijap Jepara",
         "id": 165194,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165194.png",
-        "m": 14,
+        "m": 15,
         "w": 0,
         "d": 2,
-        "l": 12,
-        "gf": 9,
-        "ga": 32,
-        "gd": "-23",
+        "l": 13,
+        "gf": 10,
+        "ga": 34,
+        "gd": "-24",
         "pts": 2,
         "is_persib": false
       }
@@ -2569,7 +2600,7 @@ window.PERSIB_DATA = {
     "acl_two_bracket": {
       "status": "drawn",
       "status_label": "16 Besar Resmi",
-      "source": "Hasil Drawing Resmi AFC (17 Des 2026)",
+      "source": "FotMob Live Playoff",
       "persib_possible_opponents": [
         "BG Pathum United",
         "Shanghai Shenhua",
@@ -2584,50 +2615,126 @@ window.PERSIB_DATA = {
         "date": "Mei 2027"
       },
       "east": {
-        "r16": [
+        "pot1": [
           {
-            "code": "R16-E1",
-            "is_persib": false,
-            "team_a": "Shanghai Shenhua FC",
-            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/6628.png",
-            "team_b": "Lion City Sailors FC",
-            "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
-            "score_a": "-",
-            "score_b": "-",
-            "date": "Feb 2027"
+            "name": "Persib Bandung",
+            "id": 165196,
+            "logo": "assets/logos/persib.png",
+            "group": "Grup E",
+            "pts": 18,
+            "is_persib": true
           },
           {
-            "code": "R16-E2",
+            "name": "Lion City Sailors FC",
+            "id": 67366,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+            "group": "Grup F",
+            "pts": 16,
+            "is_persib": false
+          },
+          {
+            "name": "Machida Zelvia",
+            "id": 194011,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/194011.png",
+            "group": "Grup G",
+            "pts": 15,
+            "is_persib": false
+          },
+          {
+            "name": "Gangwon FC",
+            "id": 164734,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/164734.png",
+            "group": "Grup H",
+            "pts": 10,
+            "is_persib": false
+          }
+        ],
+        "pot2": [
+          {
+            "name": "FC Seoul",
+            "id": 92630,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+            "group": "Grup E",
+            "pts": 7,
+            "is_persib": false
+          },
+          {
+            "name": "BG Pathum United",
+            "id": 165250,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+            "group": "Grup F",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Shanghai Shenhua",
+            "id": 6628,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/6628.png",
+            "group": "Grup G",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Phnom Penh",
+            "id": 202520,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/202520.png",
+            "group": "Grup H",
+            "pts": 9,
+            "is_persib": false
+          }
+        ],
+        "r16": [
+          {
             "is_persib": false,
             "team_a": "FC Seoul",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/92630.png",
+            "seed_a": "",
             "team_b": "Gangwon FC",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/164734.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-E1"
           },
           {
-            "code": "R16-E3",
+            "is_persib": false,
+            "team_a": "Shanghai Shenhua",
+            "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/6628.png",
+            "seed_a": "",
+            "team_b": "Lion City Sailors FC",
+            "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/67366.png",
+            "seed_b": "",
+            "score_a": "-",
+            "score_b": "-",
+            "date": "Feb 2027",
+            "code": "R16-E2"
+          },
+          {
             "is_persib": true,
             "team_a": "BG Pathum United",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/165250.png",
+            "seed_a": "",
             "team_b": "Persib Bandung",
             "logo_b": "assets/logos/persib.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-E3"
           },
           {
-            "code": "R16-E4",
             "is_persib": false,
-            "team_a": "Phnom Penh Crown FC",
+            "team_a": "Phnom Penh",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/202520.png",
-            "team_b": "FC Machida Zelvia",
+            "seed_a": "",
+            "team_b": "Machida Zelvia",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/194011.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-E4"
           }
         ],
         "qf": [
@@ -2655,7 +2762,7 @@ window.PERSIB_DATA = {
           }
         ],
         "sf": {
-          "code": "SF-TIMUR",
+          "code": "SF-E",
           "is_persib_path": true,
           "team_a": "Pemenang QF-E1",
           "logo_a": "",
@@ -2667,50 +2774,126 @@ window.PERSIB_DATA = {
         }
       },
       "west": {
+        "pot1": [
+          {
+            "name": "Al-Wahda",
+            "id": 102122,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/102122.png",
+            "group": "Grup A",
+            "pts": 15,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Jazira",
+            "id": 102101,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/102101.png",
+            "group": "Grup B",
+            "pts": 16,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Taawoun",
+            "id": 205686,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/205686.png",
+            "group": "Grup C",
+            "pts": 14,
+            "is_persib": false
+          },
+          {
+            "name": "Al Shorta",
+            "id": 101655,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101655.png",
+            "group": "Grup D",
+            "pts": 13,
+            "is_persib": false
+          }
+        ],
+        "pot2": [
+          {
+            "name": "Kuwait SC",
+            "id": 101713,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101713.png",
+            "group": "Grup A",
+            "pts": 7,
+            "is_persib": false
+          },
+          {
+            "name": "Arkadag",
+            "id": 1689659,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1689659.png",
+            "group": "Grup B",
+            "pts": 10,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Rayyan",
+            "id": 101898,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101898.png",
+            "group": "Grup C",
+            "pts": 12,
+            "is_persib": false
+          },
+          {
+            "name": "Al-Hussein SC",
+            "id": 101688,
+            "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/101688.png",
+            "group": "Grup D",
+            "pts": 8,
+            "is_persib": false
+          }
+        ],
         "r16": [
           {
-            "code": "R16-W1",
             "is_persib": false,
             "team_a": "Kuwait SC",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101713.png",
+            "seed_a": "",
             "team_b": "Al Shorta",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/101655.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-W1"
           },
           {
-            "code": "R16-W2",
             "is_persib": false,
-            "team_a": "Al Rayyan SC",
+            "team_a": "Al-Rayyan",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101898.png",
-            "team_b": "Al Jazira Club",
+            "seed_a": "",
+            "team_b": "Al-Jazira",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/102101.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-W2"
           },
           {
-            "code": "R16-W3",
             "is_persib": false,
-            "team_a": "FC Arkadag",
+            "team_a": "Arkadag",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/1689659.png",
-            "team_b": "Al Taawoun FC",
+            "seed_a": "",
+            "team_b": "Al-Taawoun",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/205686.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-W3"
           },
           {
-            "code": "R16-W4",
             "is_persib": false,
-            "team_a": "Al Hussein",
+            "team_a": "Al-Hussein SC",
             "logo_a": "https://images.fotmob.com/image_resources/logo/teamlogo/101688.png",
-            "team_b": "Al Wahda FC",
+            "seed_a": "",
+            "team_b": "Al-Wahda",
             "logo_b": "https://images.fotmob.com/image_resources/logo/teamlogo/102122.png",
+            "seed_b": "",
             "score_a": "-",
             "score_b": "-",
-            "date": "Feb 2027"
+            "date": "Feb 2027",
+            "code": "R16-W4"
           }
         ],
         "qf": [
@@ -2738,7 +2921,7 @@ window.PERSIB_DATA = {
           }
         ],
         "sf": {
-          "code": "SF-BARAT",
+          "code": "SF-W",
           "is_persib_path": false,
           "team_a": "Pemenang QF-W1",
           "logo_a": "",
@@ -2748,8 +2931,7 @@ window.PERSIB_DATA = {
           "score_b": "-",
           "date": "Apr 2027"
         }
-      },
-      "persib_draw_summary": "Persib Bandung bertemu <strong class=\"text-white\">BG Pathum United</strong> (Thailand) di Babak 16 Besar (Leg 1 <strong class=\"text-cyan-200\">AWAY</strong>, Leg 2 <strong class=\"text-cyan-200\">HOME</strong>). Jika lolos ke Perempat Final (QF-E2), Persib akan menghadapi pemenang <strong class=\"text-white\">Phnom Penh Crown FC vs FC Machida Zelvia</strong>."
+      }
     },
     "shopee_cup": [
       {
@@ -3064,7 +3246,7 @@ window.PERSIB_DATA = {
     "scenarios": {
       "super_league": {
         "title": "Skenario Dinamis Juara",
-        "badge": "Zona Kejar 4 Besar",
+        "badge": "Posisi Mengejar Puncak",
         "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 8 poin dari Dewa United FC di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Dewa United FC lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>2 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
         "next_action": "Laga Terdekat: vs Arema (20 Des)",
         "next_sub": "Menang ➔ Pangkas Jarak Riil ke Puncak"
@@ -3073,7 +3255,7 @@ window.PERSIB_DATA = {
         "title": "Skenario Lolos 16 Besar",
         "badge": "Pegang Kendali Penuh (Puncak Grup)",
         "summary": "Persib telah mengumpulkan 18 poin dan secara resmi <strong>mengunci tiket Babak 16 Besar</strong>!",
-        "next_action": "Laga Terdekat: vs BG Pathum United (10–11 Feb)",
+        "next_action": "Laga Terdekat: vs BG Pathum United (11 Feb)",
         "next_sub": "Menang vs Rival Terdekat ➔ Tiket 16 Besar di Depan Mata"
       },
       "shopee_cup": {
