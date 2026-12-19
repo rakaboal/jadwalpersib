@@ -44,7 +44,18 @@ Cara ini paling praktis karena file sudah tersedia langsung di dalam folder proy
    * **Jika ada pemain kena sanksi kartu/Komdis:** Tulis status `SUSPENDED`, tulis alasan sanksinya (contoh: *Akumulasi Kartu Kuning* atau *Sanksi Komdis 2 Laga*).
    * **Jika pemain sudah sembuh:** Ubah statusnya menjadi `FIT`, atau cukup hapus baris pemain tersebut dari file.
 4. Simpan file (`Cmd + S`).
-5. Jalankan shortcut **`Update-Data.command`** (klik 2 kali di Finder). Selesai! Web Anda langsung ter-update.
+5. Klik dua kali **`Update-Data.command`** di Finder. Tunggu pratinjau dan periksa pertandingan, jumlah pemain, serta perubahan data.
+6. Pilih tindakan di Terminal.
+
+   | Pilihan | Hasil |
+   | --- | --- |
+   | Tekan **Enter** | Simpan di Mac saja. Situs tetap seperti semula. |
+   | Ketik **BATAL** lalu Enter | Keluar tanpa mengganti file asli. |
+   | Ketik **TERBITKAN** lalu Enter | Kirim dua file data Persib dan CSV skuad yang berubah ke GitHub. Cloudflare dapat langsung memperbarui situs. |
+
+   Gunakan **TERBITKAN** hanya jika semua isi CSV boleh dilihat publik. Jika versi GitHub berbeda, ada perubahan yang sudah dipilih untuk commit, atau ada pembaruan bot saat pengiriman, periksa riwayat Git sebelum melanjutkan. Jangan paksa pengiriman. Jika pengiriman gagal setelah commit, perubahan mungkin sudah tersimpan dalam riwayat lokal. Periksa GitHub dan Cloudflare untuk memastikan hasilnya.
+
+   Saat file data lokal diganti, lokasi cadangan sementara akan muncul di Terminal. Bila hanya waktu pembaruan yang berubah, shortcut selesai tanpa mengirim apa pun.
 
 ---
 

@@ -4,3 +4,8 @@
 .vscode/
 Thumbs.db
 dist/
+remotion-teaser/node_modules/
+remotion-teaser/out/
+
+# Local HTTPS preview tools (never published)
+.preview-tools/

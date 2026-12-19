@@ -1,10 +1,10 @@
 # scripts/check_matchday_gate.rb
 # Menentukan apakah jadwal cron GitHub Actions perlu menarik data sekarang:
 # 1. Selalu jalan pada pemicu manual (workflow_dispatch) atau jam rutin (06:00, 12:00, 18:00 WIB)
-# 2. Pada jendela matchday (tiap 15 menit), HANYA jalan jika:
+# 2. Pada jendela matchday (tiap 10 menit), HANYA jalan jika:
 #    - Laga Persib sedang LIVE / HALFTIME, ATAU
 #    - Waktu sekarang berada di antara 20 menit sebelum kick-off s/d 3 jam setelah kick-off
-#      (mencakup Kick-off, Babak 1, Halftime, Babak 2, dan Fulltime!)
+#      (mencakup Kick-off, Halftime, Babak 2, dan Fulltime + update klasemen!)
 
 require 'json'
 require 'time'
@@ -21,10 +21,11 @@ now_wib = now_utc + (7 * 3600)
 wib_hour = now_wib.hour
 wib_min = now_wib.min
 
-# Jam rutin harian: 06:00, 12:00, 18:00 WIB
-# Jam 06 & 12 aman penuh 00..59 menit (tidak bentrok cron matchday 14:00-23:45 WIB);
-# Jam 18 diberi toleransi 00..29 menit untuk antisipasi antrean delay GitHub Actions.
-if [6, 12].include?(wib_hour) || (wib_hour == 18 && wib_min < 30)
+# Gunakan jadwal pemicu, bukan waktu mulai runner yang dapat terlambat.
+schedule = ENV['UPDATE_SCHEDULE'].to_s
+routine = ['0 23 * * *', '0 5 * * *', '0 11 * * *'].include?(schedule)
+local_window = [6, 12].include?(wib_hour) || (wib_hour == 18 && wib_min < 30)
+if routine || (schedule.empty? && local_window)
   puts "RUN: Jam rutin harian (#{format('%02d:%02d', wib_hour, wib_min)} WIB)"
   exit 0
 end
@@ -45,7 +46,7 @@ end
 
 kickoff_str = nm['kickoff_utc']
 if kickoff_str
-  kickoff_utc = Time.parse(kickoff_str).utc
+  kickoff_utc = Time.iso8601(kickoff_str).utc
   mins_since_kickoff = (now_utc - kickoff_utc) / 60.0
 
   # Aktif dari 20 menit sebelum kick-off (-20) sampai 180 menit setelah kick-off (+180 = 3 jam, mencakup HT & FT + update klasemen)
@@ -56,4 +57,4 @@ if kickoff_str
 end
 
 puts "SKIP: Bukan jam rutin dan bukan waktu tanding Persib (#{format('%02d:%02d', wib_hour, wib_min)} WIB)"
-exit 1
+exit 10 # Hanya kode ini berarti jadwal dilewati.

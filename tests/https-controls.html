@@ -1,0 +1,22 @@
+<section style="padding:14px 16px;background:#142747;border-bottom:1px solid #365373;color:white;font:14px/1.5 system-ui">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <strong style="color:#fde68a">JP Preview</strong>
+    <button style="background:#67e8f9;color:#082133;border-radius:10px;padding:10px 14px;font-weight:700" onclick="openReminderModal()">Tes notifikasi</button>
+  </div>
+  <p style="margin-top:6px;font-size:13px">Khusus perangkat ini · Tanpa pengingat otomatis</p>
+  <button hidden id="repeat-test" style="margin-top:8px;color:#67e8f9;text-decoration:underline;padding:6px 0" onclick="repeatTest(this)">Kirim tes dalam 8 detik</button>
+  <p role="status" id="test-result"></p>
+</section>
+<script>
+async function repeatTest(button) {
+  const result = document.getElementById('test-result');
+  button.disabled = true;
+  try {
+    const response = await fetch('./api/push/repeat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(pushState.subscription.toJSON())});
+    const data = await response.json();
+    result.innerText = data.ok ? 'Tes dijadwalkan. Kunci layar HP sekarang.' : data.error;
+  } catch { result.innerText = 'Tes gagal. Periksa koneksi ke Mac.'; }
+  finally { setTimeout(()=>button.disabled=false,10000); }
+}
+</script>

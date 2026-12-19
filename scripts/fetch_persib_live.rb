@@ -6,6 +6,8 @@
 
 require 'json'
 require 'date'
+require 'time'
+require_relative 'match_status'
 
 PROJECT_DIR = File.expand_path('..', __dir__)
 JSON_PATH = File.join(PROJECT_DIR, 'data', 'persib_data.json')
@@ -174,67 +176,74 @@ end
 
 puts "✅ Berhasil mengambil data mentah dari FotMob!"
 
-# 1. NEXT MATCH / LIVE MATCH (Laga Sedang Berlangsung atau Terdekat sebagai Highlight Utama)
-all_fx_preview = team.dig("fixtures", "allFixtures", "fixtures") || []
-ongoing_match = all_fx_preview.find do |f|
-  st = f["status"] || {}
-  st["started"] == true && st["finished"] != true && st["cancelled"] != true
+# Baca data lama (jika ada) untuk mempertahankan skor Halftime di Babak 2 & timestamp tepat saat Fulltime terdeteksi
+prev_data = {}
+if File.exist?(JSON_PATH)
+  begin
+    prev_data = JSON.parse(File.read(JSON_PATH))
+  rescue
+    prev_data = {}
+  end
+end
+prev_nm = prev_data["next_match"] || {}
+prev_rfm = prev_data["recent_finished_match"] || {}
+# Jangan hapus hasil yang sudah ada jika sumber sementara tidak mengirim skor.
+saved_scores = {}
+Array(prev_data["matches"]).each do |match|
+  saved_scores[match["id"]] = match["score"] if match["status"] == "FINISHED"
 end
 
-nm = ongoing_match || team.dig("overview", "nextMatch") || {}
+# 1. NEXT MATCH / LIVE MATCH (Highlight Utama: Upcoming -> Sedang Berlangsung -> Halftime -> Babak 2)
+all_fx_preview = team.dig("fixtures", "allFixtures", "fixtures") || []
+nm = MatchStatus.featured(all_fx_preview, team.dig("overview", "nextMatch"))
 nm_status = nm["status"] || {}
-is_live = !ongoing_match.nil? || (nm_status["started"] == true && nm_status["finished"] != true && nm_status["cancelled"] != true)
-live_short = nm_status.dig("liveTime", "short").to_s.strip
-live_long = nm_status.dig("liveTime", "long").to_s.strip
-is_halftime = is_live && (live_short =~ /\AHT\z/i || live_long =~ /half\s*time/i)
+nm_match_id = "match-next-#{nm["id"] || 'live'}"
+is_live = nm_status["started"] == true
+is_halftime = MatchStatus.halftime?(nm_status)
+
+# Simpan skor jeda hanya untuk pertandingan yang sama, jangan pakai skor berjalan.
+halftime_score_str = MatchStatus.score(nm) if is_halftime
+same_live_match = is_live && nm["id"] && prev_nm["id"] == nm_match_id
+if same_live_match
+  halftime_score_str ||= prev_nm["halftime_score_str"]
+end
+
 live_label = if is_halftime
                "HT"
-             elsif !live_short.empty?
-               live_short
+             elsif is_live && (halftime_score_str || (same_live_match && %w[HT 2H].include?(prev_nm["live_label"])) || nm_status.dig("liveTime", "short") == "2H")
+               "2H"
              elsif is_live
                "LIVE"
              else
                nil
              end
-live_score_str = if is_live
-                   s = nm_status["scoreStr"].to_s.strip
-                   if s.empty?
-                     hs = nm.dig("home", "score")
-                     as = nm.dig("away", "score")
-                     (!hs.nil? && !as.nil?) ? "#{hs} - #{as}" : "0 - 0"
-                   else
-                     s
-                   end
-                 else
-                   nil
-                 end
+
+# Hanya tampilkan score_str resmi saat Halftime (Fulltime ditangani di recent_finished_match)
+live_score_str = is_halftime ? halftime_score_str : nil
 
 utc_str = nm_status["utcTime"]
-if utc_str
-  utc_dt = DateTime.parse(utc_str)
-  wib_dt = utc_dt.new_offset("+07:00")
-else
-  wib_dt = DateTime.now
-  utc_dt = DateTime.now
-end
+utc_dt = DateTime.parse(utc_str).new_offset(0) unless utc_str.to_s.empty?
+wib_dt = utc_dt&.new_offset("+07:00")
 
-is_home = (nm.dig("home", "id") == 165196 || nm.dig("home", "name") =~ /persib/i)
+is_home = (nm.dig("home", "id") == 165196 || nm.dig("home", "name").to_s.match?(/persib/i))
 home_name = nm.dig("home", "name") || "Persib Bandung"
 away_name = nm.dig("away", "name") || "Lawan"
 home_id = nm.dig("home", "id") || 165196
-away_id = nm.dig("away", "id") || 165197
+away_id = nm.dig("away", "id")
 home_logo = (home_id == 165196 || home_name =~ /persib/i) ? "assets/logos/persib.png" : "https://images.fotmob.com/image_resources/logo/teamlogo/#{home_id}.png"
-away_logo = (away_id == 165196 || away_name =~ /persib/i) ? "assets/logos/persib.png" : "https://images.fotmob.com/image_resources/logo/teamlogo/#{away_id}.png"
+away_logo = if away_id == 165196 || away_name.match?(/persib/i)
+              "assets/logos/persib.png"
+            elsif away_id
+              "https://images.fotmob.com/image_resources/logo/teamlogo/#{away_id}.png"
+            end
 opponent_name = is_home ? away_name : home_name
 comp = resolve_competition(nm.dig("tournament", "name"))
 
-wday_str = ID_DAYS[wib_dt.wday]
-month_str = ID_MONTHS[wib_dt.month]
-date_formatted = "#{wday_str}, #{wib_dt.day} #{month_str} #{wib_dt.year}"
-time_wib = "#{wib_dt.strftime('%H:%M')} WIB"
+date_formatted = wib_dt ? "#{ID_DAYS[wib_dt.wday]}, #{wib_dt.day} #{ID_MONTHS[wib_dt.month]} #{wib_dt.year}" : "Jadwal belum dikonfirmasi"
+time_wib = wib_dt && "#{wib_dt.strftime('%H:%M')} WIB"
 
 next_match_data = {
-  "id" => "match-next-#{nm["id"] || 'live'}",
+  "id" => nm_match_id,
   "competition" => comp,
   "stage" => comp == "Super League" ? nil : "Fase Grup",
   "is_home" => is_home,
@@ -242,6 +251,7 @@ next_match_data = {
   "is_halftime" => is_halftime,
   "live_label" => live_label,
   "score_str" => live_score_str,
+  "halftime_score_str" => halftime_score_str,
   "home_team" => {
     "name" => home_name,
     "short_name" => resolve_short_name(home_name),
@@ -254,7 +264,7 @@ next_match_data = {
     "id" => away_id,
     "logo" => away_logo
   },
-  "kickoff_utc" => utc_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+  "kickoff_utc" => utc_dt&.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
   "kickoff_wib" => time_wib,
   "date_formatted" => date_formatted,
   "stadium" => resolve_venue(is_home, opponent_name),
@@ -280,7 +290,7 @@ end
 fixtures = team.dig("fixtures", "allFixtures", "fixtures") || []
 
 # Urutkan berdasarkan waktu
-sorted_fixtures = fixtures.sort_by { |f| f.dig("status", "utcTime") || "" }
+sorted_fixtures = fixtures.reject { |f| MatchStatus.unavailable?(f) }.sort_by { |f| f.dig("status", "utcTime") || "" }
 
 upcoming_fixtures = sorted_fixtures.select do |f|
   st = f["status"] || {}
@@ -290,6 +300,73 @@ end
 finished_fixtures = sorted_fixtures.select do |f|
   st = f["status"] || {}
   st["finished"] == true
+end
+
+# 3b. RECENT FINISHED MATCH (Hasil Fulltime Terbaru untuk Ditampilkan di Hero Card Selama 1 Jam Pasca-FT)
+recent_finished_match_data = nil
+latest_fin = finished_fixtures.last
+if latest_fin && latest_fin.dig("status", "utcTime")
+  rf_id = "match-fin-#{latest_fin["id"]}"
+  rf_utc_dt = DateTime.parse(latest_fin.dig("status", "utcTime"))
+  rf_wib_dt = rf_utc_dt.new_offset("+07:00")
+  rf_kickoff_time = Time.parse(latest_fin.dig("status", "utcTime")).utc
+  now_utc_time = Time.now.utc
+
+  if prev_rfm["id"] == rf_id && !prev_rfm["finished_at_utc"].to_s.empty? && !prev_rfm["display_until_utc"].to_s.empty?
+    rf_finished_at_utc = prev_rfm["finished_at_utc"]
+    rf_display_until_utc = prev_rfm["display_until_utc"]
+  else
+    mins_since_rf_ko = (now_utc_time - rf_kickoff_time) / 60.0
+    # Jika baru saja selesai di jendela matchday (<= 165 mnt dari kick-off), hitung 1 jam tepat sejak FT terdeteksi
+    ft_time = mins_since_rf_ko <= 165 ? now_utc_time : (rf_kickoff_time + (115 * 60))
+    rf_finished_at_utc = ft_time.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    rf_display_until_utc = (ft_time + 3600).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+  end
+
+  rf_home_id = latest_fin.dig("home", "id")
+  rf_away_id = latest_fin.dig("away", "id")
+  rf_home_name = latest_fin.dig("home", "name") || "Persib Bandung"
+  rf_away_name = latest_fin.dig("away", "name") || "Lawan"
+  rf_is_home = (rf_home_id == 165196 || rf_home_name.to_s.match?(/persib/i))
+  rf_opp_name = rf_is_home ? rf_away_name : rf_home_name
+  rf_comp = resolve_competition(latest_fin.dig("tournament", "name"))
+  rf_home_logo = rf_is_home ? "assets/logos/persib.png" : "https://images.fotmob.com/image_resources/logo/teamlogo/#{rf_home_id}.png"
+  rf_away_logo = (rf_away_id == 165196 || rf_away_name =~ /persib/i) ? "assets/logos/persib.png" : "https://images.fotmob.com/image_resources/logo/teamlogo/#{rf_away_id}.png"
+  rf_score_str = MatchStatus.score(latest_fin)
+  rf_score_str ||= saved_scores["m-fin-#{latest_fin["id"]}"] if latest_fin["id"]
+
+  rf_wday_str = ID_DAYS[rf_wib_dt.wday]
+  rf_month_str = ID_MONTHS[rf_wib_dt.month]
+  rf_date_formatted = "#{rf_wday_str}, #{rf_wib_dt.day} #{rf_month_str} #{rf_wib_dt.year}"
+  rf_time_wib = "#{rf_wib_dt.strftime('%H:%M')} WIB"
+
+  recent_finished_match_data = {
+    "id" => rf_id,
+    "competition" => rf_comp,
+    "stage" => rf_comp == "Super League" ? nil : "Fase Grup",
+    "is_home" => rf_is_home,
+    "is_finished_hero" => true,
+    "score_str" => rf_score_str,
+    "home_team" => {
+      "name" => rf_home_name,
+      "short_name" => resolve_short_name(rf_home_name),
+      "id" => rf_home_id,
+      "logo" => rf_home_logo
+    },
+    "away_team" => {
+      "name" => rf_away_name,
+      "short_name" => resolve_short_name(rf_away_name),
+      "id" => rf_away_id,
+      "logo" => rf_away_logo
+    },
+    "kickoff_utc" => rf_utc_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+    "kickoff_wib" => rf_time_wib,
+    "date_formatted" => rf_date_formatted,
+    "stadium" => resolve_venue(rf_is_home, rf_opp_name),
+    "city" => rf_is_home ? "Bandung" : "Away",
+    "finished_at_utc" => rf_finished_at_utc,
+    "display_until_utc" => rf_display_until_utc
+  }
 end
 
 matches_data = []
@@ -304,7 +381,7 @@ upcoming_fixtures.each_with_index do |f, idx|
 
   m_home_id = f.dig("home", "id")
   m_away_id = f.dig("away", "id")
-  m_is_home = (m_home_id == 165196 || f.dig("home", "name") =~ /persib/i)
+  m_is_home = (m_home_id == 165196 || f.dig("home", "name").to_s.match?(/persib/i))
   m_home_name = f.dig("home", "name")
   m_away_name = f.dig("away", "name")
   m_opp_name = m_is_home ? m_away_name : m_home_name
@@ -437,7 +514,7 @@ finished_fixtures.reverse.each_with_index do |f, idx|
 
   m_home_id = f.dig("home", "id")
   m_away_id = f.dig("away", "id")
-  m_is_home = (m_home_id == 165196 || f.dig("home", "name") =~ /persib/i)
+  m_is_home = (m_home_id == 165196 || f.dig("home", "name").to_s.match?(/persib/i))
   m_home_name = f.dig("home", "name")
   m_away_name = f.dig("away", "name")
   m_opp_name = m_is_home ? m_away_name : m_home_name
@@ -450,7 +527,8 @@ finished_fixtures.reverse.each_with_index do |f, idx|
   date_str = "#{day_str} #{short_m_str} #{m_wib_dt.year}"
   m_time_wib = "#{m_wib_dt.strftime('%H:%M')} WIB"
 
-  score_str = f.dig("status", "scoreStr") || ""
+  score_str = MatchStatus.score(f)
+  score_str ||= saved_scores["m-fin-#{f["id"]}"] if f["id"]
 
   stage_label = if m_comp == "Super League"
                   nil
@@ -1422,7 +1500,11 @@ begin
       "top_assists" => assisters.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "assists" => p["acl_stats"]["assists"], "matches" => p["acl_stats"]["matches"] } },
       "top_goalkeepers" => gk_players.map { |p| { "name" => p["name"], "number" => p["number"], "position" => p["position"], "photo_url" => p["photo_url"], "clean_sheets" => p["acl_stats"]["clean_sheets"], "saves" => p["acl_stats"]["saves"], "matches" => p["acl_stats"]["matches"] } }
     }
-    puts "  ✅ Sukses memuat statistik ACL 2 untuk #{rated_players.size} pemain Persib!"
+    if rated_players.empty?
+      warn "  ⚠️ Rating pemain ACL 2 belum tersedia."
+    else
+      puts "  ✅ Sukses memuat statistik ACL 2 untuk #{rated_players.size} pemain Persib!"
+    end
   end
 rescue => e
   warn "  ⚠️ Gagal memuat statistik ACL 2: #{e.message}"
@@ -1451,6 +1533,7 @@ final_data = {
   },
   "recent_form" => recent_form_data,
   "next_match" => next_match_data,
+  "recent_finished_match" => recent_finished_match_data,
   "matches" => matches_data,
   "standings" => {
     "super_league" => standings_super_league,

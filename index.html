@@ -150,7 +150,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-extrabold text-[15px] tracking-tight text-white leading-none">JadwalPersib</h1>
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" title="Live Data Sync"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" title="JadwalPersib"></span>
             <!-- Tombol Teks "Info" (Touch Target Lebih Nyaman) -->
             <button onclick="openAboutModal()" aria-label="Info & Tentang JadwalPersib" class="ml-0.5 px-2.5 py-1 min-h-[26px] rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 active:scale-95 border border-cyan-400/40 text-cyan-300 font-bold text-[11px] leading-none transition-all shadow-sm shrink-0">
               Info
@@ -173,11 +173,12 @@
           2026/27
         </span>
         <span class="text-[10px] text-slate-400 mt-1 font-medium leading-none whitespace-nowrap">
-          update <span class="text-slate-200 font-semibold tabular-nums" id="last-update-time">--:--:--</span>
+          <span class="text-slate-200 font-semibold tabular-nums" id="last-update-time" title="Perubahan data terakhir">—</span>
         </span>
       </div>
     </header>
 
+    <p id="data-notice" role="status" class="hidden px-4 py-2 text-xs text-amber-200 bg-amber-950/40"></p>
     <!-- Recent Form Guide (5 Laga Terakhir ala FotMob) -->
     <section class="px-4 py-2.5 flex items-center justify-between text-xs border-b border-slate-800/60 bg-persib-navy/40">
       <span class="text-slate-300 font-semibold text-[11px] flex items-center gap-1.5">
@@ -287,7 +288,7 @@
           </div>
 
           <!-- Baris Tiket Resmi (Simetris & Terpisah dari Siaran) -->
-          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+          <div id="hero-ticket-row" class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium min-w-0">
               <i data-lucide="ticket" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
               <span class="truncate">Tiket Pertandingan Resmi</span>
@@ -1208,22 +1209,6 @@
               <span>Cek Status Bot</span>
             </button>
           </div>
-
-          <!-- 4. Status API Live Score Otomatis (API-Football v3) -->
-          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 inline-flex items-center gap-1.5">
-                <i data-lucide="radio" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
-                <span>Live Score Otomatis (API-Football)</span>
-              </span>
-              <button onclick="checkAdminLiveScoreApi()" id="btn-admin-check-live" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-cyan-200 font-bold text-[10px] active:scale-95 transition-all shrink-0">
-                Cek Koneksi
-              </button>
-            </div>
-            <p id="admin-live-api-status" class="text-[10px] text-slate-400 leading-relaxed">
-              Otomatis aktif saat hari laga Persib (-10 mnt s/d FT, cache global 90 detik). Klik <strong class="text-slate-200">Cek Koneksi</strong> untuk tes kunci API.
-            </p>
-          </div>
         </div>
 
         <!-- TAB ADMIN 2: KELOLA CEDERA & SANKSI PER KOMPETISI (INSTANT D1 LIVE) -->
@@ -1429,19 +1414,32 @@
       }).join('');
     }
 
-    // Render Waktu Terakhir Update (jam:menit:detik)
+    function formatDataTime(timestamp) {
+      const date = new Date(timestamp);
+      if (!timestamp || !Number.isFinite(date.getTime())) return '—';
+      const parts = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(date);
+      const get = type => parts.find(part => part.type === type).value;
+      return `${get('day')} ${get('month')} · ${get('hour')}:${get('minute')} WIB`;
+    }
+
     function renderLastUpdated(meta) {
       const el = document.getElementById('last-update-time');
+      if (el) el.innerText = formatDataTime(meta?.last_updated);
+    }
+
+    function showDataNotice(message = '') {
+      const el = document.getElementById('data-notice');
       if (!el) return;
-      if (meta && meta.last_updated_formatted) {
-        el.innerText = meta.last_updated_formatted.replace(' WIB', '');
-      } else if (meta && meta.last_updated) {
-        const d = new Date(meta.last_updated);
-        const hh = String(d.getHours()).padStart(2, '0');
-        const mm = String(d.getMinutes()).padStart(2, '0');
-        const ss = String(d.getSeconds()).padStart(2, '0');
-        el.innerText = `${hh}:${mm}:${ss}`;
-      }
+      const labels = {super_league:'klasemen Super League', acl_two:'klasemen ACL 2',
+        shopee_cup:'klasemen Shopee Cup', recent_form:'tren laga', acl_player_stats:'statistik ACL 2'};
+      const retained = currentData?.meta?.retained_sections || [];
+      const note = retained.length ? 'Masih memakai data sebelumnya untuk ' +
+        retained.map(key => labels[key] || key).join(', ') + '.' : '';
+      el.textContent = [message, note].filter(Boolean).join(' ');
+      el.classList.toggle('hidden', !el.textContent);
     }
 
     // Render Siaran Hero (TV, Streaming, & YouTube RANS Entertainment)
@@ -1505,6 +1503,10 @@
           hEl.innerText = "00";
           mEl.innerText = "00";
           sEl.innerText = "00";
+          // Saat waktu kick-off tiba sementara halaman terbuka, otomatis beralih ke status Sedang Berlangsung
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          if (currentData) renderActiveHeroCard();
           return;
         }
 
@@ -1519,8 +1521,8 @@
         sEl.innerText = String(s).padStart(2, '0');
       }
 
-      update();
       countdownInterval = setInterval(update, 1000);
+      update();
     }
 
     // Filter Pertandingan Lintas 5 Kompetisi + Status (Akan Datang / Selesai / Semua)
@@ -1748,7 +1750,7 @@
             </div>
             ${isFinished && m.score 
               ? `<span class="px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-white font-score font-extrabold text-base tracking-wider border border-white/15 shadow-sm shrink-0">${m.score}</span>`
-              : `<span class="font-score text-cyan-300/90 font-extrabold text-sm tracking-wider px-2 shrink-0">VS</span>`
+              : `<span class="font-score text-cyan-300/90 font-extrabold text-sm tracking-wider px-2 shrink-0">${isFinished ? "—" : "VS"}</span>`
             }
             <div class="flex-1 min-w-0 text-right font-bold text-xs ${!isHome ? 'text-white' : 'text-slate-300'} flex items-center justify-end gap-2 leading-snug">
               <span>${m.away}</span>
@@ -2131,17 +2133,66 @@
       refreshIcons();
     }
 
-    // Render Hero Match (Laga Terdekat yang Tampil Paling Besar di Depan)
-    function renderHeroMatch(nextMatch) {
-      if (!nextMatch) return;
+    // Gunakan waktu yang sama untuk memilih kartu dan menghitung mundur.
+    function matchMode(match, now) {
+      const kickoff = Date.parse(match.kickoff_utc);
+      if (!Number.isFinite(kickoff)) return 'UNCONFIRMED';
+      const minutes = (now - kickoff) / 60000;
+      if (minutes > 150) return 'WAITING';
+      // Data lama dari Ruby kadang mengirim angka 0 untuk HT.
+      if (match.is_halftime === true || match.live_label === 'HT' || match.is_halftime === 0) return 'HALFTIME';
+      if (match.is_live || minutes >= 0) {
+        return match.halftime_score_str || match.live_label === '2H' ? 'SECOND_HALF' : 'ONGOING';
+      }
+      return 'UPCOMING';
+    }
+
+    let displayedMode = null;
+    let resultExpiryTimer;
+    function renderActiveHeroCard(force = true) {
+      if (!currentData || !currentData.next_match) return;
+      const now = Date.now();
+      const next = currentData.next_match;
+      const result = currentData.recent_finished_match;
+      const hold = result && Date.parse(result.display_until_utc) > now &&
+        !next.is_live && !next.is_halftime && !(Date.parse(next.kickoff_utc) <= now);
+      const mode = hold ? 'POST_FT_HOLD' : matchMode(next, now);
+      if (!force && mode === displayedMode && !hold) return;
+      clearTimeout(resultExpiryTimer);
+      if (hold) {
+        resultExpiryTimer = setTimeout(() => renderActiveHeroCard(), Date.parse(result.display_until_utc) - now);
+      }
+      displayedMode = mode;
+      renderHeroMatch(hold ? result : next, mode);
+    }
+
+    const HERO_COUNTDOWN_HTML = `
+      <div class="flex items-center gap-1.5 text-slate-300 text-[11px] font-semibold whitespace-nowrap shrink-0">
+        <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+        <span>Kick-off</span>
+      </div>
+      <div class="flex items-center gap-1 font-score text-lg font-extrabold text-white leading-none shrink-0">
+        <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-days">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">h</span></span>
+        <span class="text-cyan-400/70">:</span>
+        <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-hours">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">j</span></span>
+        <span class="text-cyan-400/70">:</span>
+        <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-minutes">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">m</span></span>
+        <span class="text-cyan-400/70">:</span>
+        <span class="bg-slate-900 border border-white/10 px-2 py-1 rounded-lg text-white tracking-wide"><span id="cd-seconds">00</span><span class="text-[10px] text-slate-400 font-sans ml-0.5 font-semibold">d</span></span>
+      </div>
+    `;
+
+    // Render Hero Match (Upcoming -> Sedang Berlangsung -> Halftime -> Babak 2 -> Fulltime 1 Jam -> Next Match)
+    function renderHeroMatch(match, mode) {
+      if (!match) return;
 
       const compBadge = document.getElementById('hero-comp-badge');
       if (compBadge) {
-        const comp = nextMatch.competition || 'SUPER LEAGUE';
+        const comp = match.competition || 'SUPER LEAGUE';
         const isSuperLeague = comp.includes('Super League') || comp.includes('Liga 1');
-        const stageStr = (isSuperLeague || !nextMatch.stage || nextMatch.stage.toLowerCase().includes('lanjutan'))
+        const stageStr = (isSuperLeague || !match.stage || match.stage.toLowerCase().includes('lanjutan'))
           ? ''
-          : ` • ${nextMatch.stage.toUpperCase()}`;
+          : ` • ${match.stage.toUpperCase()}`;
         compBadge.innerText = `${comp.toUpperCase()}${stageStr}`;
 
         if (isSuperLeague) {
@@ -2158,47 +2209,93 @@
       const kickoffTime = document.getElementById('hero-kickoff-time');
       const vsBadge = document.getElementById('hero-vs-badge');
       const cdStrip = document.getElementById('hero-countdown-strip');
+      const reminderBtn = document.getElementById('hero-reminder-btn');
+      const broadcastRow = document.getElementById('hero-broadcast-container');
+      const ticketRow = document.getElementById('hero-ticket-row');
 
-      if (nextMatch.is_live || nextMatch.is_finished_live) {
-        if (typeof countdownInterval !== 'undefined' && countdownInterval) {
-          clearInterval(countdownInterval);
+      if (mode !== 'UPCOMING' && typeof countdownInterval !== 'undefined' && countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      if (mode === 'WAITING' || mode === 'UNCONFIRMED') {
+        const pending = mode === 'UNCONFIRMED';
+        if (kickoffTime) kickoffTime.innerText = pending ? 'JADWAL BELUM PASTI' : 'MENUNGGU HASIL';
+        if (vsBadge) vsBadge.innerText = '—';
+        if (cdStrip) cdStrip.innerText = pending ? 'Menunggu konfirmasi jadwal' : 'Menunggu hasil pertandingan terbaru';
+        for (const row of [reminderBtn, broadcastRow, ticketRow]) {
+          if (row) row.classList.add('hidden');
         }
-        const checkedWib = nextMatch.live_checked_wib ? ` • ${nextMatch.live_checked_wib}` : '';
+        renderHeroGoals([]);
+      } else if (mode === 'POST_FT_HOLD') {
+        const remainMins = Math.max(1, Math.ceil((Date.parse(match.display_until_utc) - Date.now()) / 60000));
         if (kickoffTime) {
-          if (nextMatch.is_finished_live) {
-            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-extrabold text-[10px] tracking-wider">FULLTIME (FT)</span>`;
-          } else if (nextMatch.is_halftime) {
-            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-extrabold text-[10px] tracking-wider">HALFTIME (HT)</span>`;
-          } else {
-            kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/90 border border-red-400/60 text-white font-extrabold text-[10px] tracking-wider animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>LIVE ${nextMatch.live_label && nextMatch.live_label !== 'LIVE' ? nextMatch.live_label : ''}</span>`;
-          }
+          kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-extrabold text-[10px] tracking-wider">FULLTIME (FT)</span>`;
+        }
+        if (vsBadge) {
+          vsBadge.className = "px-3.5 py-1 rounded-xl bg-slate-950/95 border border-emerald-400/60 flex items-center justify-center font-score font-extrabold text-2xl text-white tracking-wider shadow-lg shadow-black/50";
+          vsBadge.innerText = match.score_str || '—';
+        }
+        if (cdStrip) {
+          cdStrip.innerHTML = `<span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${match.score_str ? 'Hasil Akhir (Fulltime)' : 'Menunggu skor akhir'}</span><span class="text-[10px] text-slate-300 font-semibold tabular-nums">Hasil tampil ${remainMins} mnt lagi</span>`;
+        }
+        if (reminderBtn) reminderBtn.classList.add('hidden');
+        if (broadcastRow) broadcastRow.classList.add('hidden');
+        if (ticketRow) ticketRow.classList.add('hidden');
+        renderHeroGoals([]);
+      } else if (mode === 'HALFTIME') {
+        if (kickoffTime) {
+          kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-extrabold text-[10px] tracking-wider">HALFTIME (HT)</span>`;
         }
         if (vsBadge) {
           vsBadge.className = "px-3.5 py-1 rounded-xl bg-slate-950/95 border border-cyan-400/65 flex items-center justify-center font-score font-extrabold text-2xl text-white tracking-wider shadow-lg shadow-black/50";
-          vsBadge.innerText = nextMatch.score_str || '0 - 0';
+          vsBadge.innerText = match.score_str || match.halftime_score_str || '—';
         }
         if (cdStrip) {
-          if (nextMatch.is_finished_live) {
-            cdStrip.innerHTML = `<span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Pertandingan Selesai</span><span class="text-[10px] text-slate-300 font-semibold">Full-Time${checkedWib}</span>`;
-          } else if (nextMatch.is_halftime) {
-            cdStrip.innerHTML = `<span class="text-[11px] font-bold text-cyan-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Turun Minum (Halftime)</span><span class="text-[10px] text-slate-300 font-semibold">Auto 90 dtk${checkedWib}</span>`;
-          } else {
-            cdStrip.innerHTML = `<span class="text-[11px] font-bold text-rose-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>Live Score Aktif</span><span class="text-[10px] text-cyan-200 font-semibold tabular-nums">Auto 90 dtk${checkedWib}</span>`;
-          }
+          cdStrip.innerHTML = `<span class="text-[11px] font-bold text-cyan-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>${match.score_str || match.halftime_score_str ? 'Skor Babak 1 (Halftime)' : 'Menunggu skor jeda'}</span><span class="text-[10px] text-slate-300 font-semibold">Update saat Fulltime</span>`;
         }
-        renderHeroGoals(nextMatch.live_goals || []);
-      } else {
+        if (reminderBtn) reminderBtn.classList.add('hidden');
+        if (broadcastRow) broadcastRow.classList.remove('hidden');
+        if (ticketRow) ticketRow.classList.add('hidden');
+        renderHeroGoals([]);
+      } else if (mode === 'SECOND_HALF' || mode === 'ONGOING') {
+        const is2H = mode === 'SECOND_HALF';
         if (kickoffTime) {
-          kickoffTime.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i> KICK-OFF ${nextMatch.kickoff_wib}`;
+          kickoffTime.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-600/85 border border-rose-400/55 text-white font-extrabold text-[10px] tracking-wider animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${is2H ? 'BABAK KEDUA' : 'SEDANG BERLANGSUNG'}</span>`;
         }
         if (vsBadge) {
           vsBadge.className = "w-9 h-9 rounded-full bg-slate-950/90 border border-cyan-400/50 flex items-center justify-center font-score font-extrabold text-sm tracking-wider text-cyan-300 shadow-md shadow-black/40";
           vsBadge.innerText = 'VS';
         }
+        if (cdStrip) {
+          if (is2H) {
+            cdStrip.innerHTML = `<span class="text-[11px] font-bold text-cyan-200 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Skor HT: ${match.halftime_score_str || '—'}</span><span class="text-[10px] text-slate-300 font-semibold">Menunggu Fulltime</span>`;
+          } else {
+            cdStrip.innerHTML = `<span class="text-[11px] font-bold text-rose-200 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>Laga Berlangsung</span><span class="text-[10px] text-slate-300 font-semibold">Skor tampil saat HT &amp; FT</span>`;
+          }
+        }
+        if (reminderBtn) reminderBtn.classList.add('hidden');
+        if (broadcastRow) broadcastRow.classList.remove('hidden');
+        if (ticketRow) ticketRow.classList.add('hidden');
+        renderHeroGoals([]);
+      } else {
+        if (kickoffTime) {
+          kickoffTime.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i> KICK-OFF ${match.kickoff_wib}`;
+        }
+        if (vsBadge) {
+          vsBadge.className = "w-9 h-9 rounded-full bg-slate-950/90 border border-cyan-400/50 flex items-center justify-center font-score font-extrabold text-sm tracking-wider text-cyan-300 shadow-md shadow-black/40";
+          vsBadge.innerText = 'VS';
+        }
+        if (cdStrip && !document.getElementById('cd-days')) {
+          cdStrip.innerHTML = HERO_COUNTDOWN_HTML;
+        }
+        if (reminderBtn) reminderBtn.classList.remove('hidden');
+        if (broadcastRow) broadcastRow.classList.remove('hidden');
+        if (ticketRow) ticketRow.classList.remove('hidden');
         renderHeroGoals([]);
       }
 
-      const isHomePersib = nextMatch.is_home;
+      const isHomePersib = match.is_home;
 
       const renderHeroLogo = (badgeEl, team, isPersib) => {
         if (!badgeEl) return;
@@ -2217,17 +2314,17 @@
 
       const homeBadge = document.getElementById('hero-home-badge');
       if (homeBadge) {
-        renderHeroLogo(homeBadge, nextMatch.home_team, isHomePersib);
+        renderHeroLogo(homeBadge, match.home_team, isHomePersib);
       }
 
       const homeName = document.getElementById('hero-home-name');
       if (homeName) {
-        homeName.innerText = nextMatch.home_team.name;
+        homeName.innerText = match.home_team.name;
       }
 
       const matchDate = document.getElementById('hero-match-date');
       if (matchDate) {
-        let formatted = nextMatch.date_formatted || '';
+        let formatted = match.date_formatted || '';
         formatted = formatted.replace('Oktober', 'Okt')
                              .replace('November', 'Nov')
                              .replace('Desember', 'Des')
@@ -2243,26 +2340,29 @@
 
       const awayBadge = document.getElementById('hero-away-badge');
       if (awayBadge) {
-        renderHeroLogo(awayBadge, nextMatch.away_team, !isHomePersib);
+        renderHeroLogo(awayBadge, match.away_team, !isHomePersib);
       }
 
       const awayName = document.getElementById('hero-away-name');
       if (awayName) {
-        awayName.innerText = nextMatch.away_team.name;
+        awayName.innerText = match.away_team.name;
       }
 
       const venueEl = document.getElementById('hero-venue');
       if (venueEl) {
-        venueEl.innerText = nextMatch.stadium;
+        venueEl.innerText = match.stadium;
       }
 
-      if (!nextMatch.is_live && !nextMatch.is_finished_live) {
-        startCountdown(nextMatch.kickoff_utc);
+      if (mode === 'UPCOMING') {
+        startCountdown(match.kickoff_utc);
       }
-      renderHeroBroadcast(nextMatch.broadcasts);
+      if (['UPCOMING', 'HALFTIME', 'SECOND_HALF', 'ONGOING'].includes(mode)) {
+        renderHeroBroadcast(match.broadcasts);
+      }
+      refreshIcons();
     }
 
-    // Render Daftar Pencetak Gol di Hero Card saat Live / FT
+    // Render Daftar Pencetak Gol di Hero Card (jika tersedia)
     function renderHeroGoals(goals) {
       const strip = document.getElementById('hero-goals-strip');
       const homeEl = document.getElementById('hero-goals-home');
@@ -2285,104 +2385,6 @@
       homeEl.innerHTML = homeGoals.map(formatGoal).join('');
       awayEl.innerHTML = awayGoals.map(formatGoal).join('');
       strip.classList.remove('hidden');
-    }
-
-    // Polling Live Score Otomatis Tiap 90 Detik Saat Jendela Matchday Aktif (Sinkron dengan Cache Global D1)
-    let liveScorePollTimer = null;
-
-    function isInMatchdayLiveWindow() {
-      const nm = currentData && currentData.next_match;
-      if (!nm) return false;
-      if (nm.is_live) return true;
-      if (!nm.kickoff_utc) return false;
-      const diffMin = (Date.now() - Date.parse(nm.kickoff_utc)) / 60000;
-      // Aktif mulai 10 menit sebelum kick-off s/d 165 menit setelah kick-off
-      return diffMin >= -10 && diffMin <= 165;
-    }
-
-    async function pollLiveScore() {
-      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
-      if (!currentData || !currentData.next_match) return;
-      try {
-        const res = await fetch('/api/live-score', { cache: 'no-store' });
-        if (!res.ok) return;
-        const live = await res.json();
-        if (!live || !live.ok || !live.hasMatch) return;
-
-        const nm = currentData.next_match;
-        const checkedWib = formatWibShort(live.fetchedAt || new Date().toISOString());
-
-        // Pastikan urutan Home/Away skor & gol selaras dengan tampilan Hero Card
-        const needSwap = typeof live.persibIsHome === 'boolean' && live.persibIsHome !== Boolean(nm.is_home);
-        const hScore = needSwap ? live.awayScore : live.homeScore;
-        const aScore = needSwap ? live.homeScore : live.awayScore;
-        const alignedScoreStr = `${hScore} - ${aScore}`;
-        const alignedGoals = (live.goals || []).map(g => ({
-          ...g,
-          isHome: needSwap ? !g.isHome : Boolean(g.isHome)
-        }));
-
-        if (live.isLive) {
-          nm.is_live = true;
-          nm.is_finished_live = false;
-          nm.is_halftime = Boolean(live.isHalftime);
-          nm.live_label = live.liveLabel || 'LIVE';
-          nm.score_str = alignedScoreStr;
-          nm.live_goals = alignedGoals;
-          nm.live_checked_wib = checkedWib;
-          renderHeroMatch(nm);
-        } else if (live.finished && live.started) {
-          nm.is_live = false;
-          nm.is_finished_live = true;
-          nm.is_halftime = false;
-          nm.live_label = live.liveLabel || 'FT';
-          nm.score_str = alignedScoreStr;
-          nm.live_goals = alignedGoals;
-          nm.live_checked_wib = checkedWib;
-          renderHeroMatch(nm);
-          if (liveScorePollTimer) {
-            clearInterval(liveScorePollTimer);
-            liveScorePollTimer = null;
-          }
-        }
-      } catch (_) {
-        // Silent retry on next 90s tick
-      }
-    }
-
-    let liveScoreVisibilityBound = false;
-    function initLiveScorePolling() {
-      const nm = currentData && currentData.next_match;
-      if (!nm) return;
-
-      if (!isInMatchdayLiveWindow()) {
-        // Jika Bobotoh membuka web 10 menit - 2 jam sebelum kick-off (misal pas terima notif H-1 jam),
-        // jadwalkan otomatis agar Live Score langsung aktif begitu masuk H-10 menit tanpa perlu refresh!
-        if (nm.kickoff_utc) {
-          const msUntilWindow = Date.parse(nm.kickoff_utc) - 10 * 60 * 1000 - Date.now();
-          if (msUntilWindow > 0 && msUntilWindow <= 120 * 60 * 1000) {
-            setTimeout(() => initLiveScorePolling(), msUntilWindow + 1500);
-          }
-        }
-        return;
-      }
-
-      pollLiveScore();
-      if (liveScorePollTimer) clearInterval(liveScorePollTimer);
-      liveScorePollTimer = setInterval(() => {
-        if (!document.hidden && isInMatchdayLiveWindow()) {
-          pollLiveScore();
-        }
-      }, 90000);
-
-      if (!liveScoreVisibilityBound) {
-        liveScoreVisibilityBound = true;
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden && isInMatchdayLiveWindow()) {
-            pollLiveScore();
-          }
-        });
-      }
     }
 
     // Render Klasemen dengan Format "M W D L GF GA GD Pts" untuk 3 Kompetisi Aktif
@@ -3167,9 +3169,77 @@
       }
     }
 
+    function usableMatchData(data) {
+      const validTeams = m => m?.home_team?.name && m?.away_team?.name;
+      return validTeams(data?.next_match) &&
+        (!data.recent_finished_match || validTeams(data.recent_finished_match)) &&
+        Array.isArray(data.matches) && data.matches.length > 0 &&
+        Array.isArray(data.recent_form) && Array.isArray(data.standings?.super_league) &&
+        data.standings.super_league.length > 0 && Array.isArray(data.players) &&
+        (!data.meta?.retained_sections || Array.isArray(data.meta.retained_sections));
+    }
+
+    // Ambil file publik, bukan API skor per menit. Pertahankan koreksi skuad D1.
+    let refreshingMatch = false;
+    async function refreshMatchData() {
+      if (refreshingMatch || document.hidden || location.protocol === 'file:') return;
+      refreshingMatch = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch('./data/persib_data.json', { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!usableMatchData(data)) throw new Error('Data tidak lengkap');
+        const updated = Date.parse(data.meta?.last_updated);
+        if (!Number.isFinite(updated) || updated < Date.parse(currentData.meta?.last_updated)) {
+          throw new Error('Data tidak valid atau lebih lama');
+        }
+        showDataNotice();
+        const keys = ['meta', 'next_match', 'recent_finished_match', 'recent_form', 'matches', 'standings'];
+        if (keys.every(key => JSON.stringify(data[key]) === JSON.stringify(currentData[key]))) return;
+        for (const key of keys) currentData[key] = data[key];
+        renderActiveHeroCard();
+        renderLastUpdated(data.meta);
+        showDataNotice();
+        renderForm(data.recent_form);
+        renderMatches();
+        renderStandings();
+      } catch (err) {
+        showDataNotice('Pembaruan tertunda. Menampilkan data terakhir.');
+        console.warn('Pembaruan pertandingan tertunda', err);
+      } finally {
+        clearTimeout(timeout);
+        refreshingMatch = false;
+      }
+    }
+
+    function startMatchUpdates() {
+      // Periksa batas waktu walaupun koneksi terputus atau data belum berubah.
+      setInterval(() => {
+        if (!document.hidden) renderActiveHeroCard(false);
+      }, 30000);
+      let lastCheck = 0;
+      function check(force) {
+        if (document.hidden) return;
+        renderActiveHeroCard(false);
+        const now = Date.now();
+        const minutes = (now - Date.parse(currentData.next_match?.kickoff_utc)) / 60000;
+        const matchday = (minutes >= -20 && minutes <= 180) || displayedMode === 'POST_FT_HOLD';
+        if (force || now - lastCheck >= (matchday ? 60000 : 900000)) {
+          lastCheck = now;
+          refreshMatchData();
+        }
+      }
+      setInterval(() => check(false), 60000);
+      document.addEventListener('visibilitychange', () => check(true));
+      window.addEventListener('online', () => check(true));
+      check(true);
+    }
+
     // Inisialisasi Aplikasi (Prioritas window.PERSIB_DATA untuk anti-CORS di browser lokal)
     async function initApp() {
-      if (window.PERSIB_DATA) {
+      if (usableMatchData(window.PERSIB_DATA)) {
         currentData = window.PERSIB_DATA;
       } else {
         try {
@@ -3182,24 +3252,22 @@
         }
       }
 
-      if (currentData) {
-        // Ambil override Cedera & Sanksi instan langsung dari Cloudflare D1
-        await fetchAndApplyLiveSquadOverrides();
-
-        if (currentData.meta) {
-          renderLastUpdated(currentData.meta);
-        }
-        renderForm(currentData.recent_form);
-        if (currentData.next_match) {
-          renderHeroMatch(currentData.next_match);
-        }
-        renderMatches();
-        renderPlayers();
-        renderStandings();
-        refreshIcons();
-        initPushReminder();
-        initLiveScorePolling();
+      if (!usableMatchData(currentData)) {
+        currentData = null;
+        showDataNotice('Data belum tersedia. Periksa koneksi dan muat ulang halaman.');
+        return;
       }
+      showDataNotice();
+      renderLastUpdated(currentData.meta);
+      renderForm(currentData.recent_form);
+      renderActiveHeroCard();
+      renderMatches();
+      renderPlayers();
+      renderStandings();
+      refreshIcons();
+      startMatchUpdates();
+      fetchAndApplyLiveSquadOverrides();
+      initPushReminder();
     }
 
     // =========================================================================
@@ -3290,10 +3358,11 @@
       updateAdminHeaderBadge();
 
       const isActive = Boolean(pushState.subscription);
+      const keepHidden = Boolean(heroBtn && heroBtn.classList.contains('hidden'));
 
       if (isActive) {
         if (heroBtn) {
-          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/22 active:scale-[0.98] border border-emerald-400/45 text-emerald-100 font-bold text-[11px] flex items-center justify-between gap-2 transition-all relative z-10 shadow-sm';
+          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/22 active:scale-[0.98] border border-emerald-400/45 text-emerald-100 font-bold text-[11px] flex items-center justify-between gap-2 transition-all relative z-10 shadow-sm' + (keepHidden ? ' hidden' : '');
         }
         if (heroLabel) heroLabel.innerText = 'Pengingat 1 Jam Kick-off Aktif';
         if (heroBadge) {
@@ -3310,7 +3379,7 @@
         if (toggleText) toggleText.innerText = 'Matikan Notifikasi Otomatis';
       } else {
         if (heroBtn) {
-          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/22 active:scale-[0.98] border border-cyan-400/45 text-cyan-100 font-bold text-[11px] flex items-center justify-between gap-2 transition-all relative z-10 shadow-sm';
+          heroBtn.className = 'w-full min-h-[42px] mb-3 py-2 px-3 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/22 active:scale-[0.98] border border-cyan-400/45 text-cyan-100 font-bold text-[11px] flex items-center justify-between gap-2 transition-all relative z-10 shadow-sm' + (keepHidden ? ' hidden' : '');
         }
         if (heroLabel) heroLabel.innerText = 'Ingatkan 1 Jam Sebelum Kick-off';
         if (heroBadge) {
@@ -3845,63 +3914,6 @@
       }
     }
 
-    async function checkAdminLiveScoreApi() {
-      const pin = getSavedAdminPin();
-      const statusEl = document.getElementById('admin-live-api-status');
-      const btn = document.getElementById('btn-admin-check-live');
-      if (!pin) {
-        if (statusEl) {
-          statusEl.className = 'text-[10px] text-rose-300 leading-relaxed font-medium';
-          statusEl.innerText = 'Masukkan dan klik "Simpan" PIN Admin dulu di bagian atas.';
-        }
-        return;
-      }
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'Mengecek...';
-      }
-      try {
-        const res = await fetch('/api/admin/live-score-test', {
-          headers: { 'X-Admin-Pin': pin },
-          cache: 'no-store'
-        });
-        const data = await res.json();
-        if (!statusEl) return;
-
-        if (res.status === 401) {
-          statusEl.className = 'text-[10px] text-rose-300 leading-relaxed font-medium';
-          statusEl.innerText = '❌ PIN Admin salah. Periksa PIN kamu.';
-          return;
-        }
-        if (data && data.configured === false) {
-          statusEl.className = 'text-[10px] text-cyan-200 leading-relaxed font-medium';
-          statusEl.innerText = '⚙️ Secret APIFOOTBALL_KEY belum dipasang di Cloudflare Workers → Settings → Variables and Secrets.';
-          return;
-        }
-        if (!res.ok || !data.ok) {
-          statusEl.className = 'text-[10px] text-rose-300 leading-relaxed font-medium';
-          statusEl.innerText = '❌ ' + (data.error || `Gagal cek API-Football (HTTP ${res.status}).`);
-          return;
-        }
-
-        const nmInfo = data.window && data.window.nextMatch
-          ? ` Laga berikut: ${data.window.nextMatch.home} vs ${data.window.nextMatch.away}.`
-          : '';
-        statusEl.className = 'text-[10px] text-emerald-300 leading-relaxed font-medium';
-        statusEl.innerText = `✅ API-Football Aktif! Paket ${data.plan} • Kuota terpakai ${data.requestsCurrent}/${data.requestsLimit} hari ini.${nmInfo}`;
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'text-[10px] text-rose-300 leading-relaxed font-medium';
-          statusEl.innerText = '❌ Gagal menghubungi server: ' + (err.message || err);
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerText = 'Cek Koneksi';
-        }
-      }
-    }
-
     async function checkAdminBotStatus(verbose = false) {
       const pin = getSavedAdminPin();
       if (!pin) {
@@ -3940,8 +3952,8 @@
           setAdminBotPill('Sedang Jalan...', 'running');
           showAdminFeedback(`🔄 Bot sedang berjalan (${run.status === 'queued' ? 'dalam antrean' : 'menarik data FotMob & Transfermarkt'})...`, false, false, run.htmlUrl);
         } else if (run.conclusion === 'success') {
-          setAdminBotPill('Sukses ✓', 'success');
-          showAdminFeedback(`✅ Update terakhir sukses pukul ${formatWibShort(run.updatedAt)}. Tunggu ±30 detik untuk deploy Cloudflare lalu klik Refresh.`, false, true, run.htmlUrl);
+          setAdminBotPill('Proses selesai', 'success');
+          showAdminFeedback(`Proses GitHub selesai ${formatDataTime(run.updatedAt)}. Lihat ringkasan untuk memastikan data diperiksa, berubah, atau dilewati.`, false, true, run.htmlUrl);
         } else {
           setAdminBotPill(run.conclusion || 'Selesai', 'error');
           showAdminFeedback(`⚠️ Run terakhir selesai dengan status "${run.conclusion}" (${formatWibShort(run.updatedAt)}).`, true, false, run.htmlUrl);
