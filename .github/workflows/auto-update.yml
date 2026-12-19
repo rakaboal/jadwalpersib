@@ -6,9 +6,10 @@ on:
     - cron: '0 23 * * *'
     - cron: '0 5 * * *'
     - cron: '0 11 * * *'
-    # Cek tiap 15 menit pada jam tanding 14:00 - 23:45 WIB (07:00 - 16:45 UTC)
-    # Skrip check_matchday_gate.rb otomatis hanya jalan saat Persib sedang tanding (Live/HT/FT)
-    - cron: '*/15 7-16 * * *'
+    # Cek tiap 10 menit pada jam tanding 14:00 - 23:50 WIB (07:00 - 16:50 UTC)
+    # Pemeriksaan bisa tertunda jika antrean GitHub sibuk.
+    # Di luar hari laga Persib, check_matchday_gate.rb otomatis skip dalam 2 detik.
+    - cron: '*/10 7-16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,9 +18,10 @@ permissions:
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -28,11 +30,19 @@ jobs:
 
       - name: Cek apakah jam rutin atau jendela matchday Persib
         id: gate
+        env:
+          UPDATE_SCHEDULE: ${{ github.event.schedule }}
         run: |
           if ruby scripts/check_matchday_gate.rb; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
+            result=$?
+            if [ "$result" -ne 10 ]; then
+              echo "::error::Pemeriksaan jadwal gagal."
+              exit "$result"
+            fi
             echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Dilewati karena di luar jadwal. Sumber data tidak diperiksa." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Tarik data terbaru FotMob & Transfermarkt
@@ -41,17 +51,24 @@ jobs:
           ruby scripts/fetch_persib_live.rb
           ruby scripts/sync_squad.rb
 
-      - name: Commit & push hanya jika ada perubahan skor/jadwal/klasemen
+      - name: Periksa data dan bandingkan dengan versi terakhir
+        id: quality
         if: steps.gate.outputs.run == 'true'
+        run: ruby scripts/has_real_data_change.rb
+
+      - name: Kirim perubahan data
+        if: github.ref == 'refs/heads/main' && steps.quality.outputs.changed == 'true'
         run: |
-          if ruby scripts/has_real_data_change.rb; then
-            git config user.name "JadwalPersib Bot"
-            git config user.email "bot@jadwalpersib.com"
-            git add data/persib_data.json data/persib_data.js
-            TIMESTAMP=$(TZ='Asia/Jakarta' date '+%Y-%m-%d %H:%M WIB')
-            git commit -m "chore(auto): update data live/klasemen ($TIMESTAMP)"
-            git pull --rebase origin main
-            git push origin main
-          else
-            echo "Data tidak berubah, melewati commit."
-          fi
+          git config user.name "JadwalPersib Bot"
+          git config user.email "bot@jadwalpersib.com"
+          git add data/persib_data.json data/persib_data.js
+          TIMESTAMP=$(TZ='Asia/Jakarta' date '+%Y-%m-%d %H:%M WIB')
+          git commit -m "chore(auto): update data live/klasemen ($TIMESTAMP)"
+          git push origin HEAD:main
+          echo "Data dikirim ke GitHub. Periksa publikasi di Cloudflare." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Laporkan kegagalan
+        if: failure()
+        run: |
+          echo "::error::Pembaruan JadwalPersib gagal. Periksa langkah merah sebelum mencoba lagi."
+          echo "Pembaruan gagal. Periksa langkah yang gagal dan versi terakhir di GitHub." >> "$GITHUB_STEP_SUMMARY"

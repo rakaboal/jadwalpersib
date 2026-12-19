@@ -1,0 +1,31 @@
+name: JadwalPersib checks
+on:
+  pull_request:
+  push:
+    paths:
+      - 'index.html'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'src/**'
+      - '*.command'
+      - '.github/workflows/**'
+      - 'sw.js'
+      - 'manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: bash scripts/test.sh
