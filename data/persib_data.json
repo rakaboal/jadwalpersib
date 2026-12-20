@@ -6,8 +6,8 @@
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-19T17:27:43+07:00",
-    "last_updated_formatted": "17:27:43 WIB",
+    "last_updated": "2026-12-20T17:34:20+07:00",
+    "last_updated_formatted": "17:34:20 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -21,12 +21,6 @@
     ]
   },
   "recent_form": [
-    {
-      "result": "W",
-      "score": "0 - 1",
-      "opponent": "Viettel",
-      "competition": "ACL 2"
-    },
     {
       "result": "W",
       "score": "1 - 3",
@@ -50,35 +44,41 @@
       "score": "0 - 0",
       "opponent": "Johor Darul Ta'zim",
       "competition": "Shopee Cup"
+    },
+    {
+      "result": "W",
+      "score": "3 - 6",
+      "opponent": "Arema",
+      "competition": "Super League"
     }
   ],
   "next_match": {
-    "id": "match-next-6011962",
+    "id": "match-next-6011971",
     "competition": "Super League",
     "stage": null,
-    "is_home": false,
+    "is_home": true,
     "is_live": false,
     "is_halftime": false,
     "live_label": null,
     "score_str": null,
     "halftime_score_str": null,
     "home_team": {
-      "name": "Arema",
-      "short_name": "AREMA",
-      "id": 165200,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png"
-    },
-    "away_team": {
       "name": "Persib Bandung",
       "short_name": "PERSIB",
       "id": 165196,
       "logo": "assets/logos/persib.png"
     },
-    "kickoff_utc": "2026-12-20T08:30:00.000Z",
-    "kickoff_wib": "15:30 WIB",
-    "date_formatted": "Minggu, 20 Desember 2026",
-    "stadium": "Stadion Soepriadi, Blitar",
-    "city": "Away",
+    "away_team": {
+      "name": "Bhayangkara Presisi Lampung FC",
+      "short_name": "BHAYANGKARA",
+      "id": 185749,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png"
+    },
+    "kickoff_utc": "2026-12-23T12:00:00.000Z",
+    "kickoff_wib": "19:00 WIB",
+    "date_formatted": "Rabu, 23 Desember 2026",
+    "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+    "city": "Bandung",
     "broadcasts": [
       {
         "channel": "Indosiar",
@@ -97,65 +97,33 @@
     "ticket_url": "https://persib.co.id/tickets"
   },
   "recent_finished_match": {
-    "id": "match-fin-1000014464",
-    "competition": "Shopee Cup",
-    "stage": "Fase Grup",
-    "is_home": true,
+    "id": "match-fin-6011962",
+    "competition": "Super League",
+    "stage": null,
+    "is_home": false,
     "is_finished_hero": true,
-    "score_str": "0 - 0",
+    "score_str": "3 - 6",
     "home_team": {
+      "name": "Arema",
+      "short_name": "AREMA",
+      "id": 165200,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png"
+    },
+    "away_team": {
       "name": "Persib Bandung",
       "short_name": "PERSIB",
       "id": 165196,
       "logo": "assets/logos/persib.png"
     },
-    "away_team": {
-      "name": "Johor Darul Ta'zim",
-      "short_name": "JDT",
-      "id": 165228,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165228.png"
-    },
-    "kickoff_utc": "2026-12-17T12:00:00.000Z",
-    "kickoff_wib": "19:00 WIB",
-    "date_formatted": "Kamis, 17 Desember 2026",
-    "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-    "city": "Bandung",
-    "finished_at_utc": "2026-12-17T13:55:00.000Z",
-    "display_until_utc": "2026-12-17T14:55:00.000Z"
+    "kickoff_utc": "2026-12-20T08:30:00.000Z",
+    "kickoff_wib": "15:30 WIB",
+    "date_formatted": "Minggu, 20 Desember 2026",
+    "stadium": "Stadion Soepriadi, Blitar",
+    "city": "Away",
+    "finished_at_utc": "2026-12-20T10:34:17.000Z",
+    "display_until_utc": "2026-12-20T11:34:17.000Z"
   },
   "matches": [
-    {
-      "id": "m-6011962",
-      "competition": "Super League",
-      "stage": null,
-      "date": "20 Des 2026",
-      "time_wib": "15:30 WIB",
-      "home": "Arema",
-      "away": "Persib Bandung",
-      "home_id": 165200,
-      "away_id": 165196,
-      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-      "away_logo": "assets/logos/persib.png",
-      "venue": "Stadion Soepriadi, Blitar",
-      "status": "UPCOMING",
-      "is_home": false,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
     {
       "id": "m-6011971",
       "competition": "Super League",
@@ -968,6 +936,38 @@
       "status": "UPCOMING",
       "is_home": true,
       "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011962",
+      "competition": "Super League",
+      "stage": null,
+      "date": "20 Des 2026",
+      "time_wib": "15:30 WIB",
+      "home": "Arema",
+      "away": "Persib Bandung",
+      "home_id": 165200,
+      "away_id": 165196,
+      "home_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
+      "away_logo": "assets/logos/persib.png",
+      "venue": "Stadion Soepriadi, Blitar",
+      "status": "FINISHED",
+      "is_home": false,
+      "score": "3 - 6",
       "broadcasts": [
         {
           "channel": "Indosiar",
@@ -2039,6 +2039,21 @@
       },
       {
         "rank": 4,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 14,
+        "w": 9,
+        "d": 1,
+        "l": 4,
+        "gf": 32,
+        "ga": 19,
+        "gd": "+13",
+        "pts": 28,
+        "is_persib": true
+      },
+      {
+        "rank": 5,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
@@ -2051,21 +2066,6 @@
         "gd": "+16",
         "pts": 26,
         "is_persib": false
-      },
-      {
-        "rank": 5,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 13,
-        "w": 8,
-        "d": 1,
-        "l": 4,
-        "gf": 26,
-        "ga": 16,
-        "gd": "+10",
-        "pts": 25,
-        "is_persib": true
       },
       {
         "rank": 6,
@@ -2084,6 +2084,21 @@
       },
       {
         "rank": 7,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 15,
+        "w": 5,
+        "d": 8,
+        "l": 2,
+        "gf": 17,
+        "ga": 16,
+        "gd": "+1",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2098,29 +2113,14 @@
         "is_persib": false
       },
       {
-        "rank": 8,
+        "rank": 9,
         "team": "Borneo Samarinda",
         "id": 585858,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 13,
+        "m": 14,
         "w": 6,
         "d": 2,
-        "l": 5,
-        "gf": 16,
-        "ga": 15,
-        "gd": "+1",
-        "pts": 20,
-        "is_persib": false
-      },
-      {
-        "rank": 9,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 14,
-        "w": 4,
-        "d": 8,
-        "l": 2,
+        "l": 6,
         "gf": 16,
         "ga": 16,
         "gd": "0",
@@ -2147,13 +2147,13 @@
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 14,
+        "m": 15,
         "w": 5,
         "d": 3,
-        "l": 6,
-        "gf": 25,
-        "ga": 27,
-        "gd": "-2",
+        "l": 7,
+        "gf": 28,
+        "ga": 33,
+        "gd": "-5",
         "pts": 18,
         "is_persib": false
       },
@@ -2311,6 +2311,21 @@
       },
       {
         "rank": 4,
+        "team": "Persib Bandung",
+        "id": 165196,
+        "logo": "assets/logos/persib.png",
+        "m": 14,
+        "w": 9,
+        "d": 1,
+        "l": 4,
+        "gf": 32,
+        "ga": 19,
+        "gd": "+13",
+        "pts": 28,
+        "is_persib": true
+      },
+      {
+        "rank": 5,
         "team": "Bali United FC",
         "id": 185751,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185751.png",
@@ -2323,21 +2338,6 @@
         "gd": "+16",
         "pts": 26,
         "is_persib": false
-      },
-      {
-        "rank": 5,
-        "team": "Persib Bandung",
-        "id": 165196,
-        "logo": "assets/logos/persib.png",
-        "m": 13,
-        "w": 8,
-        "d": 1,
-        "l": 4,
-        "gf": 26,
-        "ga": 16,
-        "gd": "+10",
-        "pts": 25,
-        "is_persib": true
       },
       {
         "rank": 6,
@@ -2356,6 +2356,21 @@
       },
       {
         "rank": 7,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 15,
+        "w": 5,
+        "d": 8,
+        "l": 2,
+        "gf": 17,
+        "ga": 16,
+        "gd": "+1",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2370,29 +2385,14 @@
         "is_persib": false
       },
       {
-        "rank": 8,
+        "rank": 9,
         "team": "Borneo Samarinda",
         "id": 585858,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 13,
+        "m": 14,
         "w": 6,
         "d": 2,
-        "l": 5,
-        "gf": 16,
-        "ga": 15,
-        "gd": "+1",
-        "pts": 20,
-        "is_persib": false
-      },
-      {
-        "rank": 9,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 14,
-        "w": 4,
-        "d": 8,
-        "l": 2,
+        "l": 6,
         "gf": 16,
         "ga": 16,
         "gd": "0",
@@ -2419,13 +2419,13 @@
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 14,
+        "m": 15,
         "w": 5,
         "d": 3,
-        "l": 6,
-        "gf": 25,
-        "ga": 27,
-        "gd": "-2",
+        "l": 7,
+        "gf": 28,
+        "ga": 33,
+        "gd": "-5",
         "pts": 18,
         "is_persib": false
       },
@@ -3246,9 +3246,9 @@
     "scenarios": {
       "super_league": {
         "title": "Skenario Dinamis Juara",
-        "badge": "Posisi Mengejar Puncak",
-        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 8 poin dari Dewa United FC di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Dewa United FC lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>2 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
-        "next_action": "Laga Terdekat: vs Arema (20 Des)",
+        "badge": "Zona Kejar 4 Besar",
+        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 5 poin dari Dewa United FC di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Dewa United FC lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>1 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 2 poin.",
+        "next_action": "Laga Terdekat: vs Bhayangkara Presisi Lampung FC (23 Des)",
         "next_sub": "Menang ➔ Pangkas Jarak Riil ke Puncak"
       },
       "acl_two": {
