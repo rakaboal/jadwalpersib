@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-22T19:24:09+07:00",
-    "last_updated_formatted": "19:24:09 WIB",
+    "last_updated": "2026-12-23T00:45:15+07:00",
+    "last_updated_formatted": "00:45:15 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -2001,9 +2001,9 @@ window.PERSIB_DATA = {
         "w": 11,
         "d": 2,
         "l": 3,
-        "gf": 30,
-        "ga": 11,
-        "gd": "+19",
+        "gf": 33,
+        "ga": 12,
+        "gd": "+21",
         "pts": 35,
         "is_persib": false
       },
@@ -2084,6 +2084,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 7,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 16,
+        "w": 7,
+        "d": 2,
+        "l": 7,
+        "gf": 26,
+        "ga": 25,
+        "gd": "+1",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Bhayangkara Presisi Lampung FC",
         "id": 185749,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
@@ -2098,7 +2113,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 8,
+        "rank": 9,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2110,21 +2125,6 @@ window.PERSIB_DATA = {
         "ga": 20,
         "gd": "+5",
         "pts": 22,
-        "is_persib": false
-      },
-      {
-        "rank": 9,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 16,
-        "w": 6,
-        "d": 3,
-        "l": 7,
-        "gf": 24,
-        "ga": 25,
-        "gd": "-1",
-        "pts": 21,
         "is_persib": false
       },
       {
@@ -2224,12 +2224,12 @@ window.PERSIB_DATA = {
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
         "m": 16,
         "w": 3,
-        "d": 6,
-        "l": 7,
+        "d": 5,
+        "l": 8,
         "gf": 12,
-        "ga": 18,
-        "gd": "-6",
-        "pts": 15,
+        "ga": 20,
+        "gd": "-8",
+        "pts": 14,
         "is_persib": false
       },
       {
@@ -2256,9 +2256,9 @@ window.PERSIB_DATA = {
         "w": 0,
         "d": 2,
         "l": 14,
-        "gf": 10,
-        "ga": 35,
-        "gd": "-25",
+        "gf": 11,
+        "ga": 38,
+        "gd": "-27",
         "pts": 2,
         "is_persib": false
       }
@@ -2273,9 +2273,9 @@ window.PERSIB_DATA = {
         "w": 11,
         "d": 2,
         "l": 3,
-        "gf": 30,
-        "ga": 11,
-        "gd": "+19",
+        "gf": 33,
+        "ga": 12,
+        "gd": "+21",
         "pts": 35,
         "is_persib": false
       },
@@ -2356,6 +2356,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 7,
+        "team": "Persik",
+        "id": 165197,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
+        "m": 16,
+        "w": 7,
+        "d": 2,
+        "l": 7,
+        "gf": 26,
+        "ga": 25,
+        "gd": "+1",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Bhayangkara Presisi Lampung FC",
         "id": 185749,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
@@ -2370,7 +2385,7 @@ window.PERSIB_DATA = {
         "is_persib": false
       },
       {
-        "rank": 8,
+        "rank": 9,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2382,21 +2397,6 @@ window.PERSIB_DATA = {
         "ga": 20,
         "gd": "+5",
         "pts": 22,
-        "is_persib": false
-      },
-      {
-        "rank": 9,
-        "team": "Persik",
-        "id": 165197,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
-        "m": 16,
-        "w": 6,
-        "d": 3,
-        "l": 7,
-        "gf": 24,
-        "ga": 25,
-        "gd": "-1",
-        "pts": 21,
         "is_persib": false
       },
       {
@@ -2496,12 +2496,12 @@ window.PERSIB_DATA = {
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/930525.png",
         "m": 16,
         "w": 3,
-        "d": 6,
-        "l": 7,
+        "d": 5,
+        "l": 8,
         "gf": 12,
-        "ga": 18,
-        "gd": "-6",
-        "pts": 15,
+        "ga": 20,
+        "gd": "-8",
+        "pts": 14,
         "is_persib": false
       },
       {
@@ -2528,9 +2528,9 @@ window.PERSIB_DATA = {
         "w": 0,
         "d": 2,
         "l": 14,
-        "gf": 10,
-        "ga": 35,
-        "gd": "-25",
+        "gf": 11,
+        "ga": 38,
+        "gd": "-27",
         "pts": 2,
         "is_persib": false
       }
