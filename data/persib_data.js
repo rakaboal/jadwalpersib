@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-23T18:58:30+07:00",
-    "last_updated_formatted": "18:58:30 WIB",
+    "last_updated": "2026-12-23T21:40:24+07:00",
+    "last_updated_formatted": "21:40:24 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -21,12 +21,6 @@ window.PERSIB_DATA = {
     ]
   },
   "recent_form": [
-    {
-      "result": "W",
-      "score": "1 - 3",
-      "opponent": "Persebaya Surabaya",
-      "competition": "Super League"
-    },
     {
       "result": "L",
       "score": "3 - 0",
@@ -50,10 +44,16 @@ window.PERSIB_DATA = {
       "score": "3 - 6",
       "opponent": "Arema",
       "competition": "Super League"
+    },
+    {
+      "result": "D",
+      "score": "0 - 0",
+      "opponent": "Bhayangkara Presisi Lampung FC",
+      "competition": "Super League"
     }
   ],
   "next_match": {
-    "id": "match-next-6011971",
+    "id": "match-next-6011980",
     "competition": "Super League",
     "stage": null,
     "is_home": true,
@@ -69,14 +69,14 @@ window.PERSIB_DATA = {
       "logo": "assets/logos/persib.png"
     },
     "away_team": {
-      "name": "Bhayangkara Presisi Lampung FC",
-      "short_name": "BHAYANGKARA",
-      "id": 185749,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png"
+      "name": "PSIM Yogyakarta",
+      "short_name": "PSIM",
+      "id": 585850,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585850.png"
     },
-    "kickoff_utc": "2026-12-23T12:00:00.000Z",
+    "kickoff_utc": "2026-12-27T12:00:00.000Z",
     "kickoff_wib": "19:00 WIB",
-    "date_formatted": "Rabu, 23 Desember 2026",
+    "date_formatted": "Minggu, 27 Desember 2026",
     "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
     "city": "Bandung",
     "broadcasts": [
@@ -97,65 +97,33 @@ window.PERSIB_DATA = {
     "ticket_url": "https://persib.co.id/tickets"
   },
   "recent_finished_match": {
-    "id": "match-fin-6011962",
+    "id": "match-fin-6011971",
     "competition": "Super League",
     "stage": null,
-    "is_home": false,
+    "is_home": true,
     "is_finished_hero": true,
-    "score_str": "3 - 6",
+    "score_str": "0 - 0",
     "home_team": {
-      "name": "Arema",
-      "short_name": "AREMA",
-      "id": 165200,
-      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png"
-    },
-    "away_team": {
       "name": "Persib Bandung",
       "short_name": "PERSIB",
       "id": 165196,
       "logo": "assets/logos/persib.png"
     },
-    "kickoff_utc": "2026-12-20T08:30:00.000Z",
-    "kickoff_wib": "15:30 WIB",
-    "date_formatted": "Minggu, 20 Desember 2026",
-    "stadium": "Stadion Soepriadi, Blitar",
-    "city": "Away",
-    "finished_at_utc": "2026-12-20T10:34:17.000Z",
-    "display_until_utc": "2026-12-20T11:34:17.000Z"
+    "away_team": {
+      "name": "Bhayangkara Presisi Lampung FC",
+      "short_name": "BHAYANGKARA",
+      "id": 185749,
+      "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png"
+    },
+    "kickoff_utc": "2026-12-23T12:00:00.000Z",
+    "kickoff_wib": "19:00 WIB",
+    "date_formatted": "Rabu, 23 Desember 2026",
+    "stadium": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+    "city": "Bandung",
+    "finished_at_utc": "2026-12-23T14:40:21.000Z",
+    "display_until_utc": "2026-12-23T15:40:21.000Z"
   },
   "matches": [
-    {
-      "id": "m-6011971",
-      "competition": "Super League",
-      "stage": null,
-      "date": "23 Des 2026",
-      "time_wib": "19:00 WIB",
-      "home": "Persib Bandung",
-      "away": "Bhayangkara Presisi Lampung FC",
-      "home_id": 165196,
-      "away_id": 185749,
-      "home_logo": "assets/logos/persib.png",
-      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
-      "status": "UPCOMING",
-      "is_home": true,
-      "score": null,
-      "broadcasts": [
-        {
-          "channel": "Indosiar",
-          "type": "TV",
-          "is_stream": false,
-          "label": "Siaran TV (Gratis)"
-        },
-        {
-          "channel": "Vidio",
-          "type": "STREAMING",
-          "is_stream": true,
-          "url": "https://www.vidio.com/live",
-          "label": "Live Streaming"
-        }
-      ]
-    },
     {
       "id": "m-6011980",
       "competition": "Super League",
@@ -936,6 +904,38 @@ window.PERSIB_DATA = {
       "status": "UPCOMING",
       "is_home": true,
       "score": null,
+      "broadcasts": [
+        {
+          "channel": "Indosiar",
+          "type": "TV",
+          "is_stream": false,
+          "label": "Siaran TV (Gratis)"
+        },
+        {
+          "channel": "Vidio",
+          "type": "STREAMING",
+          "is_stream": true,
+          "url": "https://www.vidio.com/live",
+          "label": "Live Streaming"
+        }
+      ]
+    },
+    {
+      "id": "m-fin-6011971",
+      "competition": "Super League",
+      "stage": null,
+      "date": "23 Des 2026",
+      "time_wib": "19:00 WIB",
+      "home": "Persib Bandung",
+      "away": "Bhayangkara Presisi Lampung FC",
+      "home_id": 165196,
+      "away_id": 185749,
+      "home_logo": "assets/logos/persib.png",
+      "away_logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+      "venue": "Stadion Gelora Bandung Lautan Api (GBLA), Bandung",
+      "status": "FINISHED",
+      "is_home": true,
+      "score": "0 - 0",
       "broadcasts": [
         {
           "channel": "Indosiar",
@@ -2042,14 +2042,14 @@ window.PERSIB_DATA = {
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
-        "m": 14,
+        "m": 15,
         "w": 9,
-        "d": 1,
+        "d": 2,
         "l": 4,
         "gf": 32,
         "ga": 19,
         "gd": "+13",
-        "pts": 28,
+        "pts": 29,
         "is_persib": true
       },
       {
@@ -2084,6 +2084,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 7,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 16,
+        "w": 5,
+        "d": 9,
+        "l": 2,
+        "gf": 17,
+        "ga": 16,
+        "gd": "+1",
+        "pts": 24,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -2093,21 +2108,6 @@ window.PERSIB_DATA = {
         "l": 7,
         "gf": 26,
         "ga": 25,
-        "gd": "+1",
-        "pts": 23,
-        "is_persib": false
-      },
-      {
-        "rank": 8,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 15,
-        "w": 5,
-        "d": 8,
-        "l": 2,
-        "gf": 17,
-        "ga": 16,
         "gd": "+1",
         "pts": 23,
         "is_persib": false
@@ -2314,14 +2314,14 @@ window.PERSIB_DATA = {
         "team": "Persib Bandung",
         "id": 165196,
         "logo": "assets/logos/persib.png",
-        "m": 14,
+        "m": 15,
         "w": 9,
-        "d": 1,
+        "d": 2,
         "l": 4,
         "gf": 32,
         "ga": 19,
         "gd": "+13",
-        "pts": 28,
+        "pts": 29,
         "is_persib": true
       },
       {
@@ -2356,6 +2356,21 @@ window.PERSIB_DATA = {
       },
       {
         "rank": 7,
+        "team": "Bhayangkara Presisi Lampung FC",
+        "id": 185749,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+        "m": 16,
+        "w": 5,
+        "d": 9,
+        "l": 2,
+        "gf": 17,
+        "ga": 16,
+        "gd": "+1",
+        "pts": 24,
+        "is_persib": false
+      },
+      {
+        "rank": 8,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -2365,21 +2380,6 @@ window.PERSIB_DATA = {
         "l": 7,
         "gf": 26,
         "ga": 25,
-        "gd": "+1",
-        "pts": 23,
-        "is_persib": false
-      },
-      {
-        "rank": 8,
-        "team": "Bhayangkara Presisi Lampung FC",
-        "id": 185749,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
-        "m": 15,
-        "w": 5,
-        "d": 8,
-        "l": 2,
-        "gf": 17,
-        "ga": 16,
         "gd": "+1",
         "pts": 23,
         "is_persib": false
@@ -3247,8 +3247,8 @@ window.PERSIB_DATA = {
       "super_league": {
         "title": "Skenario Dinamis Juara",
         "badge": "Zona Kejar 4 Besar",
-        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 7 poin dari Persija Jakarta di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Persija Jakarta lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>2 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 1 poin.",
-        "next_action": "Laga Terdekat: vs Bhayangkara Presisi Lampung FC (23 Des)",
+        "summary": "Persib berada di posisi mengejar (<em>chasing pack</em>) dengan selisih 6 poin dari Persija Jakarta di puncak. Kabar baiknya, jarak riil sangat rapat: Persib berpeluang langsung menyalip Persija Jakarta lewat <strong>kemenangan di duel head-to-head langsung</strong>, tanpa harus sepenuhnya pasrah menunggu hasil tim lain. Keuntungan taktis Persib ada pada <strong>1 laga tunda</strong>: jika dikonversi menjadi 3 poin, jarak riil ke puncak langsung terpangkas menjadi 3 poin.",
+        "next_action": "Laga Terdekat: vs PSIM Yogyakarta (27 Des)",
         "next_sub": "Menang ➔ Pangkas Jarak Riil ke Puncak"
       },
       "acl_two": {
