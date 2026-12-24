@@ -6,8 +6,8 @@
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2026-12-23T21:40:24+07:00",
-    "last_updated_formatted": "21:40:24 WIB",
+    "last_updated": "2026-12-24T19:06:27+07:00",
+    "last_updated_formatted": "19:06:27 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -2099,6 +2099,21 @@
       },
       {
         "rank": 8,
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+        "m": 15,
+        "w": 7,
+        "d": 2,
+        "l": 6,
+        "gf": 20,
+        "ga": 16,
+        "gd": "+4",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 9,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -2113,7 +2128,7 @@
         "is_persib": false
       },
       {
-        "rank": 9,
+        "rank": 10,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2125,21 +2140,6 @@
         "ga": 20,
         "gd": "+5",
         "pts": 22,
-        "is_persib": false
-      },
-      {
-        "rank": 10,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 14,
-        "w": 6,
-        "d": 2,
-        "l": 6,
-        "gf": 16,
-        "ga": 16,
-        "gd": "0",
-        "pts": 20,
         "is_persib": false
       },
       {
@@ -2177,13 +2177,13 @@
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 15,
+        "m": 16,
         "w": 5,
         "d": 3,
-        "l": 7,
+        "l": 8,
         "gf": 28,
-        "ga": 33,
-        "gd": "-5",
+        "ga": 37,
+        "gd": "-9",
         "pts": 18,
         "is_persib": false
       },
@@ -2371,6 +2371,21 @@
       },
       {
         "rank": 8,
+        "team": "Borneo Samarinda",
+        "id": 585858,
+        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+        "m": 15,
+        "w": 7,
+        "d": 2,
+        "l": 6,
+        "gf": 20,
+        "ga": 16,
+        "gd": "+4",
+        "pts": 23,
+        "is_persib": false
+      },
+      {
+        "rank": 9,
         "team": "Persik",
         "id": 165197,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165197.png",
@@ -2385,7 +2400,7 @@
         "is_persib": false
       },
       {
-        "rank": 9,
+        "rank": 10,
         "team": "Java United F.C.",
         "id": 1665351,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/1665351.png",
@@ -2397,21 +2412,6 @@
         "ga": 20,
         "gd": "+5",
         "pts": 22,
-        "is_persib": false
-      },
-      {
-        "rank": 10,
-        "team": "Borneo Samarinda",
-        "id": 585858,
-        "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
-        "m": 14,
-        "w": 6,
-        "d": 2,
-        "l": 6,
-        "gf": 16,
-        "ga": 16,
-        "gd": "0",
-        "pts": 20,
         "is_persib": false
       },
       {
@@ -2449,13 +2449,13 @@
         "team": "Arema",
         "id": 165200,
         "logo": "https://images.fotmob.com/image_resources/logo/teamlogo/165200.png",
-        "m": 15,
+        "m": 16,
         "w": 5,
         "d": 3,
-        "l": 7,
+        "l": 8,
         "gf": 28,
-        "ga": 33,
-        "gd": "-5",
+        "ga": 37,
+        "gd": "-9",
         "pts": 18,
         "is_persib": false
       },
