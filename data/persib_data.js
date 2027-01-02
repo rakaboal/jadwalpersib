@@ -6,8 +6,8 @@ window.PERSIB_DATA = {
     "nickname": "Maung Bandung",
     "stadium_primary": "Stadion Gelora Bandung Lautan Api (GBLA)",
     "head_coach": "Bojan Hodak",
-    "last_updated": "2027-01-02T01:36:34+07:00",
-    "last_updated_formatted": "01:36:34 WIB",
+    "last_updated": "2027-01-02T10:00:00+07:00",
+    "last_updated_formatted": "10:00:00 WIB",
     "season": "2026/2027",
     "competitions": [
       "Super League",
@@ -3279,8 +3279,8 @@ window.PERSIB_DATA = {
       "photo_url": "https://img.a.transfermarkt.technology/portrait/medium/474524-1737430429.png",
       "note": null,
       "tm_id": "474524",
-      "contract_until": "2027-05-31",
-      "contract_formatted": "31 Mei 2027",
+      "contract_until": "2029-12-31",
+      "contract_formatted": "31 Des 2029",
       "acl_stats": {
         "rating": 8.05,
         "goals": 0,
